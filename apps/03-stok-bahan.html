@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Stok Bahan &amp; Pengingat Belanja — Lapak Dapur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#D7261E; --red-dark:#9E1410; --yellow:#FFC530; --white:#FFFFFF;
+    --char:#1F1410; --bg:#FFF8F2; --card:#FFFFFF; --line:#F0DDD2;
+    --muted:#7A5F55; --ok:#1E7D46; --ok-bg:#E4F5EA; --warn:#9A6A00; --warn-bg:#FFF3D1;
+    --bad:#B3261E; --bad-bg:#FDE8E6; --chip:#FDECEA;
+    --bottom-padding:0px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#1B100D; --card:#2A1A15; --line:#4A2E26; --muted:#C9A99C; --char:#FBEFE9;
+      --ok-bg:#14351F; --warn-bg:#3D2E08; --bad-bg:#3D1512; --chip:#3A201B; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--char);
+    font-size:17.5px;line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  button,[role="button"],select,input,textarea{font-family:inherit;min-height:3.25rem}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--yellow);outline-offset:2px;border-radius:6px}
+  ::selection{background:var(--yellow);color:var(--char)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px 48px}
+
+  /* Header brand */
+  .brandbar{background:var(--red);color:#fff;border-radius:0 0 22px 22px;padding:18px 16px 20px;
+    background-image:radial-gradient(circle at 88% 18%, rgba(255,197,48,.35), transparent 42%);}
+  .brand-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo svg{flex:none}
+  .wordmark{font-family:'Lilita One',cursive;line-height:.95;font-size:30px;letter-spacing:.3px}
+  .wordmark span{display:block}
+  .brand-sub{margin-left:auto;max-width:340px;font-size:14px;line-height:1.55;opacity:.95}
+  @media(max-width:640px){.brand-sub{margin-left:0;max-width:none}}
+
+  h1{font-family:'Lilita One',cursive;font-weight:400;font-size:clamp(30px,5vw,42px);margin:26px 0 6px;color:var(--red-dark)}
+  @media (prefers-color-scheme: dark){h1{color:var(--yellow)}}
+  .lede{color:var(--muted);font-size:17px;margin:0 0 20px;max-width:640px;line-height:1.7}
+
+  /* Cara pakai */
+  .guide{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:20px}
+  .guide h2{font-family:'Lilita One',cursive;font-weight:400;font-size:22px;margin:0 0 12px;color:var(--red-dark)}
+  @media (prefers-color-scheme: dark){.guide h2{color:var(--yellow)}}
+  .guide ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .guide li{display:flex;gap:14px;align-items:flex-start;font-size:16.5px;line-height:1.65}
+  .guide .num{flex:none;width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;
+    font-family:'Lilita One',cursive;font-size:22px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .guide li b{color:var(--char)}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+  @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px}
+  .stat b{font-family:'Lilita One',cursive;font-weight:400;font-size:42px;display:block;line-height:1}
+  .stat span{font-size:15px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:7px;margin-top:6px;line-height:1.45}
+  .stat .dot{flex:none;width:11px;height:11px;border-radius:50%;background:var(--muted)}
+  .stat.red b{color:var(--red)} .stat.red .dot{background:var(--red)}
+  .stat.amber b{color:#B97A06} .stat.amber .dot{background:#D9930D}
+  .stat.green b{color:var(--ok)} .stat.green .dot{background:var(--ok)}
+
+  /* Alert banner */
+  .alert{display:none;background:var(--warn-bg);border:2px solid #D9930D;border-radius:16px;
+    padding:18px 20px;font-size:16.5px;line-height:1.7;margin-bottom:20px}
+  .alert.show{display:block}
+  .alert .alert-title{display:block;font-family:'Lilita One',cursive;font-weight:400;font-size:21px;color:var(--warn);margin-bottom:4px}
+  .alert b{color:var(--warn)}
+  .alert .btn{margin-top:12px}
+
+  /* Tabs — menempel di atas layar supaya selalu kelihatan */
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;position:sticky;top:0;z-index:30;
+    background:var(--bg);padding:10px 0 12px}
+  .tab{flex:1 1 200px;border:2.5px solid var(--red);background:var(--card);color:var(--red);border-radius:999px;
+    padding:14px 20px;font-weight:700;font-size:18px;min-height:4rem}
+  .tab.active{background:var(--red);color:#fff}
+  .panel{display:none}.panel.active{display:block}
+
+  /* Toolbar */
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:flex-end}
+  .toolbar .field{flex:1;min-width:160px}
+  .toolbar .field>span{display:block;font-size:15px;font-weight:700;color:var(--char);margin-bottom:6px}
+  .toolbar input[type=search],.toolbar select{width:100%;padding:12px 14px;border:1.5px solid var(--line);
+    border-radius:12px;background:var(--card);color:var(--char);font-size:17px;min-height:3.5rem}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:2px solid var(--line);background:var(--card);color:var(--char);border-radius:999px;
+    padding:10px 20px;font-weight:700;font-size:16px;min-height:3.5rem}
+  .chip.active{background:var(--red);border-color:var(--red);color:#fff}
+  .btn{border:none;border-radius:14px;padding:14px 26px;font-weight:700;font-size:17px;min-height:3.5rem}
+  a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{background:var(--red-dark)}
+  .btn-yellow{background:var(--yellow);color:#1F1410}
+  .btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--char)}
+  .btn-small{padding:12px 20px;min-height:3.25rem;font-size:16px;border-radius:12px}
+
+  /* Stock grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .item{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px}
+  .item-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .item h3{margin:0;font-size:22px;font-weight:700}
+  .cat{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:600}
+  .badge{font-size:15px;font-weight:700;padding:9px 15px;border-radius:999px;white-space:nowrap;
+    display:inline-flex;align-items:center;gap:8px}
+  .badge::before{content:"";width:11px;height:11px;border-radius:50%;background:currentColor;flex:none}
+  .badge.ok{background:var(--ok-bg);color:var(--ok)}
+  .badge.warn{background:var(--warn-bg);color:var(--warn)}
+  .badge.bad{background:var(--bad-bg);color:var(--bad)}
+  .stockrow{display:flex;align-items:baseline;gap:7px;margin:12px 0 2px}
+  .stocknum{font-family:'Lilita One',cursive;font-size:46px;line-height:1;font-variant-numeric:tabular-nums}
+  .unit{color:var(--muted);font-size:17px;font-weight:600}
+  .status-line{font-size:16.5px;font-weight:700;margin:2px 0 0}
+  .status-line.ok{color:var(--ok)} .status-line.warn{color:var(--warn)} .status-line.bad{color:var(--bad)}
+  .min-note{font-size:14.5px;color:var(--muted);margin-top:4px;line-height:1.55}
+  .bar{height:12px;border-radius:99px;background:var(--chip);overflow:hidden;margin:12px 0}
+  .bar i{display:block;height:100%;border-radius:99px;background:var(--ok)}
+  .bar i.warn{background:#E8A812}.bar i.bad{background:var(--red)}
+  .exp{font-size:15px;margin:4px 0}
+  .exp.soon{color:var(--bad);font-weight:700}
+  .price{font-size:14.5px;color:var(--muted)}
+  .item-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+  .stepper{display:flex;align-items:center;gap:6px}
+  .stepper button{width:58px;height:58px;min-height:58px;border-radius:14px;border:2px solid var(--red);
+    background:var(--card);color:var(--red);font-size:27px;font-weight:700;line-height:1}
+  .stepper button:active{background:var(--red);color:#fff}
+  .stepper input{width:84px;text-align:center;padding:10px 4px;border:1.5px solid var(--line);border-radius:12px;
+    background:var(--card);color:var(--char);font-size:19px;font-weight:700;min-height:58px;font-variant-numeric:tabular-nums}
+  .icon-btn{background:var(--card);border:1.5px solid var(--line);color:var(--char);font-size:16px;font-weight:600;
+    padding:12px 20px;min-height:3.25rem;border-radius:12px}
+  .icon-btn.confirm{background:var(--bad);border-color:var(--bad);color:#fff;font-weight:700}
+  .icon-btn:hover{border-color:var(--red);color:var(--red)}
+  .icon-btn.danger:hover{border-color:var(--bad);color:var(--bad)}
+  .empty{display:none;text-align:center;color:var(--muted);padding:36px 16px;font-size:16.5px;line-height:1.7}
+  .empty.show{display:block}
+
+  /* Form */
+  .form-toggle{width:100%;margin-bottom:18px;font-size:19px;min-height:4.25rem;border-radius:16px;
+    display:flex;align-items:center;justify-content:center;gap:10px}
+  .form-toggle .chev{font-size:15px;transition:transform .2s}
+  .form-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .form-card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px}
+  .form-card[hidden]{display:none}
+  .form-card h2{font-family:'Lilita One',cursive;font-weight:400;margin:0 0 6px;font-size:23px;color:var(--red-dark)}
+  @media (prefers-color-scheme: dark){.form-card h2{color:var(--yellow)}}
+  .form-intro{font-size:15.5px;color:var(--muted);margin:0 0 16px;line-height:1.65}
+  .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+  label.f{display:block;font-size:16px;font-weight:600;margin-bottom:4px}
+  label.f span{display:block;margin-bottom:6px;color:var(--char)}
+  label.f .hint{display:block;font-size:14px;font-weight:400;color:var(--muted);margin:-2px 0 6px;line-height:1.5}
+  label.f input,label.f select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;
+    background:var(--card);color:var(--char);font-size:17px;min-height:3.5rem}
+  .form-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+
+  /* Shopping list */
+  .shop-item{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);
+    border-radius:16px;padding:16px;margin-bottom:10px}
+  .shop-item .check{display:flex;padding:6px;margin:-6px 0 -6px -6px;cursor:pointer}
+  .shop-item input[type=checkbox]{width:42px;height:42px;min-height:42px;accent-color:var(--red);flex:none;cursor:pointer}
+  .shop-item .grow{flex:1}
+  .shop-item b{font-size:18px}
+  .shop-item .meta{font-size:15px;color:var(--muted);margin-top:2px;line-height:1.55}
+  .shop-item.done{opacity:.55}
+  .shop-item.done b{text-decoration:line-through}
+  .auto-tag{font-size:11.5px;font-weight:700;background:var(--chip);color:var(--red-dark);border-radius:99px;padding:3px 9px;margin-left:6px;vertical-align:middle}
+  @media (prefers-color-scheme: dark){.auto-tag{color:var(--yellow)}}
+  .total-box{background:var(--red);color:#fff;border-radius:16px;padding:18px 20px;margin:18px 0;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:17px}
+  .total-box b{font-family:'Lilita One',cursive;font-weight:400;font-size:32px}
+  .wa-details{margin-top:14px}
+  .wa-details summary{cursor:pointer;font-weight:700;font-size:16px;color:var(--red-dark);padding:12px 4px;min-height:3.25rem}
+  @media (prefers-color-scheme: dark){.wa-details summary{color:var(--yellow)}}
+  textarea.wa{width:100%;min-height:180px;padding:14px;border:1.5px solid var(--line);border-radius:14px;
+    background:var(--card);color:var(--char);font-size:15.5px;line-height:1.65;resize:vertical;margin-top:6px}
+  .note{font-size:15px;color:var(--muted);line-height:1.7;margin-top:12px}
+  .toast{position:fixed;left:50%;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);
+    transform:translateX(-50%) translateY(20px);background:var(--char);color:var(--bg);padding:16px 24px;border-radius:999px;
+    font-size:16.5px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  footer{margin-top:34px;font-size:13px;color:var(--muted);text-align:center;line-height:1.7}
+</style>
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brand-in">
+    <div class="logo" aria-label="Lapak Dapur">
+      <svg width="62" height="52" viewBox="0 0 62 52" role="img" aria-label="Ikon tenda Lapak Dapur">
+        <path d="M6 16 Q10 6 18 9 Q22 3 31 7 Q40 3 44 9 Q52 6 56 16 L54 20 Q48 15 42 20 Q36 15 31 20 Q26 15 20 20 Q14 15 8 20 Z" fill="#fff"/>
+        <rect x="10" y="20" width="42" height="28" rx="5" fill="#fff"/>
+        <g fill="#D7261E">
+          <path d="M22 26 v6.5 c0 1.8 1.2 3 2.6 3.3 V44 h2.4 v-8.2 c1.4-.3 2.6-1.5 2.6-3.3 V26 h-1.7 v5.4 h-1.2 V26 h-1.5 v5.4 h-1.2 V26 Z"/>
+          <path d="M40 25.6 c-2.4.6-3.8 3-3.8 5.6 0 2.2 1.1 3.9 2.6 4.4 V44 h2.4 v-8.4 c1.5-.5 2.6-2.2 2.6-4.4 0-2.6-1.4-5-3.8-5.6z"/>
+        </g>
+      </svg>
+      <div class="wordmark"><span>Lapak</span><span>Dapur</span></div>
+    </div>
+    <p class="brand-sub">Aplikasi pendukung penjual makanan rumahan — biar stok nggak pernah kehabisan pas lagi ramai orderan.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1>Stok Bahan &amp; Pengingat Belanja</h1>
+  <p class="lede">Catat bahan dapur yang kamu punya. Kalau ada yang hampir habis, aplikasi ini mengingatkan dan menyiapkan daftar belanjanya untukmu.</p>
+
+  <div class="guide">
+    <h2>Cara Pakai — Cuma 3 Langkah</h2>
+    <ol>
+      <li><span class="num">1</span><div><b>Catat bahanmu.</b> Tekan tombol merah besar &ldquo;Tambah Bahan Baru&rdquo;, tulis nama bahan dan jumlah stoknya, lalu tekan Simpan.</div></li>
+      <li><span class="num">2</span><div><b>Lihat yang perlu dibeli.</b> Bahan yang menipis atau habis ditandai warna kuning dan merah, lalu otomatis masuk ke Daftar Belanja — tidak perlu kamu catat lagi.</div></li>
+      <li><span class="num">3</span><div><b>Kirim daftar belanja.</b> Buka tab &ldquo;Daftar Belanja&rdquo;, tekan tombol merah &ldquo;Kirim ke WhatsApp&rdquo;, pilih pasar atau toko langgananmu, lalu kirim.</div></li>
+    </ol>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b id="stTotal">0</b><span>jenis bahan tercatat</span></div>
+    <div class="stat green"><b id="stOk">0</b><span><i class="dot"></i>stok aman</span></div>
+    <div class="stat amber"><b id="stLow">0</b><span><i class="dot"></i>menipis — perlu dibeli</span></div>
+    <div class="stat red"><b id="stOut">0</b><span><i class="dot"></i>habis — beli sekarang</span></div>
+  </div>
+
+  <div class="alert" id="alertBox" role="status"><span class="alert-title">Perlu perhatian</span><span id="alertBody"></span><br><button type="button" class="btn btn-red" id="alertGoShop">Lihat Daftar Belanja →</button></div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="stok" role="tab">Stok Bahan</button>
+    <button class="tab" data-tab="belanja" role="tab">Daftar Belanja <span id="shopCount"></span></button>
+  </div>
+
+  <!-- ===== PANEL STOK ===== -->
+  <section class="panel active" id="panel-stok">
+    <button type="button" class="btn btn-red form-toggle" id="formToggle" aria-expanded="false" aria-controls="formCard">
+      <span id="formToggleText">+ Tambah Bahan Baru</span><span class="chev" aria-hidden="true">▾</span>
+    </button>
+    <div class="form-card" id="formCard" hidden>
+      <h2 id="formTitle">Tambah Bahan Baru</h2>
+      <p class="form-intro">Isi kolom di bawah ini. Yang wajib diisi hanya <b>nama bahan</b> dan <b>stok sekarang</b> — sisanya boleh dikosongkan.</p>
+      <form id="itemForm">
+        <div class="form-grid">
+          <label class="f"><span>Nama bahan *</span><input id="fName" required placeholder="cth: Ayam fillet"></label>
+          <label class="f"><span>Kategori</span>
+            <select id="fCat">
+              <option>Daging &amp; Protein</option><option>Sayur &amp; Buah</option><option>Bumbu &amp; Rempah</option>
+              <option>Bahan Kering</option><option>Susu &amp; Olahan</option><option>Kemasan</option><option>Lainnya</option>
+            </select></label>
+          <label class="f"><span>Stok sekarang *</span><span class="hint">Berapa banyak bahan ini yang ada di dapurmu saat ini?</span><input id="fStock" type="number" inputmode="decimal" min="0" step="any" required placeholder="0"></label>
+          <label class="f"><span>Satuan</span><span class="hint">Stoknya dihitung pakai apa? Kilogram, butir, botol, dan lain-lain.</span>
+            <select id="fUnit"><option>kg</option><option>gram</option><option>liter</option><option>ml</option><option>butir</option><option>pcs</option><option>pack</option><option>ikat</option><option>botol</option><option>kaleng</option></select></label>
+          <label class="f"><span>Batas stok paling sedikit</span><span class="hint">Kalau stok turun sampai angka ini, bahan otomatis masuk Daftar Belanja.</span><input id="fMin" type="number" inputmode="decimal" min="0" step="any" placeholder="cth: 2"></label>
+          <label class="f"><span>Harga per satuan (Rp)</span><span class="hint">Harga beli terakhir, untuk memperkirakan total belanja.</span><input id="fPrice" type="number" inputmode="numeric" min="0" step="any" placeholder="cth: 38000"></label>
+          <label class="f"><span>Tanggal kedaluwarsa</span><span class="hint">Boleh kosong kalau bahannya tidak ada tanggal kedaluwarsa.</span><input id="fExp" type="date"></label>
+          <label class="f"><span>Tempat beli biasa</span><input id="fStore" placeholder="cth: Pasar Pagi / Bu Tini"></label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-red" id="submitBtn">Simpan Bahan</button>
+          <button type="button" class="btn btn-ghost" id="cancelEdit" style="display:none">Batal Ubah</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="toolbar">
+      <label class="field"><span>Cari bahan</span><input type="search" id="search" placeholder="Ketik nama bahan…"></label>
+      <label class="field"><span>Kategori</span><select id="filterCat" aria-label="Filter kategori"><option value="">Semua kategori</option></select></label>
+      <div class="field" style="flex-basis:100%">
+        <span>Tampilkan bahan</span>
+        <div class="chips" id="statusChips" role="group" aria-label="Tampilkan bahan berdasarkan status">
+          <button type="button" class="chip active" data-status="">Semua</button>
+          <button type="button" class="chip" data-status="ok">Aman</button>
+          <button type="button" class="chip" data-status="warn">Menipis</button>
+          <button type="button" class="chip" data-status="bad">Habis</button>
+          <button type="button" class="chip" data-status="exp">Mau kedaluwarsa</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" id="stockGrid"></div>
+    <div class="empty" id="emptyStock">Belum ada bahan yang cocok. Coba ubah kata kunci / filter, atau tambah bahan baru di formulir di atas.</div>
+  </section>
+
+  <!-- ===== PANEL BELANJA ===== -->
+  <section class="panel" id="panel-belanja">
+    <p class="lede" style="margin-bottom:14px">Bahan yang stoknya menipis atau habis <b>sudah masuk ke daftar ini sendiri</b> — kamu tidak perlu mengetiknya lagi. Centang kotak di sebelah kiri kalau barangnya sudah kamu beli.</p>
+
+    <button type="button" class="btn btn-red form-toggle" id="shopFormToggle" aria-expanded="false" aria-controls="shopFormCard">
+      <span id="shopFormToggleText">+ Tambah Belanjaan Lain</span><span class="chev" aria-hidden="true">▾</span>
+    </button>
+    <div class="form-card" id="shopFormCard" hidden>
+      <h2>Tambah Belanjaan Lain</h2>
+      <p class="form-intro">Untuk barang yang bukan bahan stok, misalnya gas atau sabun cuci. Yang wajib diisi hanya <b>nama barang</b>.</p>
+      <form id="shopForm">
+        <div class="form-grid">
+          <label class="f"><span>Nama barang *</span><input id="sName" required placeholder="cth: Gas LPG 3 kg"></label>
+          <label class="f"><span>Jumlah</span><input id="sQty" placeholder="cth: 1 tabung"></label>
+          <label class="f"><span>Perkiraan harga (Rp)</span><input id="sPrice" type="number" inputmode="numeric" min="0" step="any" placeholder="cth: 22000"></label>
+          <label class="f"><span>Tempat beli</span><input id="sStore" placeholder="cth: Agen gas"></label>
+        </div>
+        <div class="form-actions"><button type="submit" class="btn btn-red">Tambah ke Daftar</button></div>
+      </form>
+    </div>
+
+    <div id="shopList"></div>
+    <div class="empty" id="emptyShop">Daftar belanja kosong — semua stok masih aman. Kerja bagus!</div>
+
+    <div class="total-box">
+      <span>Perkiraan total belanja (yang belum dibeli)</span>
+      <b id="shopTotal">Rp0</b>
+    </div>
+
+    <h3 style="font-family:'Lilita One',cursive;font-weight:400;font-size:24px;margin:22px 0 6px">Kirim Daftar Belanja</h3>
+    <p class="note" style="margin:0 0 12px">Cara paling gampang: tekan tombol merah <b>&ldquo;Kirim ke WhatsApp&rdquo;</b> di bawah, pilih pasar atau toko langgananmu, lalu tekan kirim di WhatsApp.</p>
+    <div class="form-actions" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:0">
+      <a class="btn btn-red" id="waSendBtn" href="https://wa.me/" target="_blank" rel="noopener">Kirim ke WhatsApp</a>
+      <button class="btn btn-yellow" id="copyBtn">Salin Daftar Belanja</button>
+      <button class="btn btn-ghost" id="dlBtn">Simpan sebagai File Teks</button>
+      <button class="btn btn-ghost" id="clearDoneBtn">Bersihkan yang Sudah Dibeli</button>
+    </div>
+    <details class="wa-details">
+      <summary>Lihat teks daftar belanjanya</summary>
+      <textarea class="wa" id="waText" readonly aria-label="Teks daftar belanja siap kirim"></textarea>
+    </details>
+    <p class="note">Sesudah belanja, kembali ke tab <b>Stok Bahan</b> dan tekan tombol <b>+</b> besar di kartu bahan untuk menambah stoknya — daftar belanja akan berkurang sendiri. Perhatian: data hanya tersimpan selama halaman ini terbuka, jadi salin atau simpan daftar belanjamu sebelum menutup halaman.</p>
+  </section>
+
+  <footer>
+    Stok Bahan &amp; Pengingat Belanja — aplikasi pendukung untuk pembeli Lapak Dapur.<br>
+    Dibuka dengan bahan contoh agar bisa langsung dicoba — ubah atau hapus saja, ganti dengan stok dapurmu sendiri.
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  var idSeq = 100;
+  function nid(){ return ++idSeq; }
+  function todayStr(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+  function daysUntil(dateStr){
+    if(!dateStr) return null;
+    var a=new Date(todayStr()+"T00:00:00"), b=new Date(dateStr+"T00:00:00");
+    return Math.round((b-a)/86400000);
+  }
+  function fmtRp(n){ return "Rp"+Math.round(n||0).toLocaleString("id-ID"); }
+  function fmtNum(n){ return (Math.round(n*100)/100).toLocaleString("id-ID"); }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+
+  // ---- Sample stock (contoh) ----
+  var items = [
+    {id:nid(), name:"Ayam fillet", cat:"Daging & Protein", stock:1.5, unit:"kg", min:3, price:38000, exp:addDays(2), store:"Bu Tini — Pasar Pagi"},
+    {id:nid(), name:"Telur ayam", cat:"Daging & Protein", stock:28, unit:"butir", min:15, price:1800, exp:addDays(9), store:"Toko Sembako Jaya"},
+    {id:nid(), name:"Beras pulen", cat:"Bahan Kering", stock:12, unit:"kg", min:5, price:14500, exp:"", store:"Toko Sembako Jaya"},
+    {id:nid(), name:"Cabai merah keriting", cat:"Sayur & Buah", stock:0.2, unit:"kg", min:0.5, price:42000, exp:addDays(1), store:"Pasar Pagi"},
+    {id:nid(), name:"Bawang merah", cat:"Bumbu & Rempah", stock:0, unit:"kg", min:1, price:36000, exp:"", store:"Pasar Pagi"},
+    {id:nid(), name:"Santan instan 65 ml", cat:"Bahan Kering", stock:8, unit:"pcs", min:10, price:4500, exp:addDays(45), store:"Toko Sembako Jaya"},
+    {id:nid(), name:"Kecap manis 520 ml", cat:"Bumbu & Rempah", stock:2, unit:"botol", min:1, price:24000, exp:addDays(120), store:"Toko Sembako Jaya"},
+    {id:nid(), name:"Box makanan 650 ml", cat:"Kemasan", stock:35, unit:"pcs", min:50, price:950, exp:"", store:"Toko Plastik Berkah"},
+    {id:nid(), name:"Daun bawang", cat:"Sayur & Buah", stock:3, unit:"ikat", min:2, price:3000, exp:addDays(3), store:"Pasar Pagi"},
+    {id:nid(), name:"Minyak goreng", cat:"Bahan Kering", stock:4, unit:"liter", min:2, price:17500, exp:addDays(90), store:"Toko Sembako Jaya"}
+  ];
+  function addDays(n){ var d=new Date(); d.setDate(d.getDate()+n); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+
+  // Manual shopping entries: {id, name, qtyText, price, store, done}
+  var manualShop = [];
+  var doneAuto = {}; // auto item id -> true when checked bought
+
+  var editingId = null;
+
+  function statusOf(it){
+    if(it.stock <= 0) return "bad";
+    if(it.min > 0 && it.stock <= it.min) return "warn";
+    return "ok";
+  }
+  function statusLabel(s){ return s==="bad" ? "HABIS" : s==="warn" ? "MENIPIS" : "AMAN"; }
+  function statusLine(s){ return s==="bad" ? "Stok habis — beli sekarang ya." : s==="warn" ? "Stok menipis — waktunya beli lagi." : "Stok masih aman."; }
+
+  var grid = document.getElementById("stockGrid");
+  var toastEl = document.getElementById("toast"), toastT=null;
+  function toast(msg){ toastEl.textContent=msg; toastEl.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(function(){toastEl.classList.remove("show");},3200); }
+
+  var statusFilter = "";
+
+  function render(){
+    // stats
+    var low=0,out=0,expSoon=[];
+    items.forEach(function(it){
+      var s=statusOf(it); if(s==="warn")low++; if(s==="bad")out++;
+      var d=daysUntil(it.exp); if(d!==null && d<=3) expSoon.push(it);
+    });
+    document.getElementById("stTotal").textContent = items.length;
+    document.getElementById("stOk").textContent = items.length-low-out;
+    document.getElementById("stLow").textContent = low;
+    document.getElementById("stOut").textContent = out;
+
+    // alert banner
+    var alertBox=document.getElementById("alertBox");
+    var msgs=[];
+    var needBuy=items.filter(function(it){return statusOf(it)!=="ok";});
+    if(needBuy.length) msgs.push("<b>"+needBuy.length+" bahan perlu dibeli:</b> "+needBuy.map(function(it){return esc(it.name);}).join(", ")+". Semuanya sudah masuk sendiri ke Daftar Belanja.");
+    if(expSoon.length) msgs.push("<b>"+expSoon.length+" bahan mau kedaluwarsa (3 hari lagi atau kurang):</b> "+expSoon.map(function(it){var d=daysUntil(it.exp);return esc(it.name)+" ("+(d<0?"sudah lewat":d===0?"hari ini":d+" hari lagi")+")";}).join(", ")+". Pakai bahan ini duluan ya.");
+    if(msgs.length){ document.getElementById("alertBody").innerHTML=msgs.join("<br>"); alertBox.classList.add("show"); } else alertBox.classList.remove("show");
+
+    // category filter options
+    var catSel=document.getElementById("filterCat"), curCat=catSel.value;
+    var cats=[]; items.forEach(function(it){ if(cats.indexOf(it.cat)<0) cats.push(it.cat); });
+    catSel.innerHTML='<option value="">Semua kategori</option>'+cats.map(function(c){return '<option'+(c===curCat?' selected':'')+'>'+esc(c)+'</option>';}).join("");
+
+    // stock cards
+    var q=document.getElementById("search").value.trim().toLowerCase();
+    var fs=statusFilter;
+    var shown=items.filter(function(it){
+      if(q && it.name.toLowerCase().indexOf(q)<0) return false;
+      if(curCat && it.cat!==curCat) return false;
+      if(fs==="exp"){ var d=daysUntil(it.exp); if(d===null||d>7) return false; }
+      else if(fs && statusOf(it)!==fs) return false;
+      return true;
+    });
+    // sort: bad, warn, expiring, ok; then name
+    var rank={bad:0,warn:1,ok:2};
+    shown.sort(function(a,b){
+      var r=rank[statusOf(a)]-rank[statusOf(b)]; if(r) return r;
+      var da=daysUntil(a.exp), db=daysUntil(b.exp);
+      if(da!==null&&db!==null&&da!==db) return da-db;
+      return a.name.localeCompare(b.name,"id");
+    });
+    grid.innerHTML = shown.map(function(it){
+      var s=statusOf(it), d=daysUntil(it.exp);
+      var pct = it.min>0 ? Math.min(100, Math.round(it.stock/(it.min*2)*100)) : (it.stock>0?100:0);
+      var expHtml="";
+      if(it.exp){
+        var label = d<0 ? "Sudah kedaluwarsa "+Math.abs(d)+" hari lalu!" : d===0 ? "Kedaluwarsa HARI INI" : "Kedaluwarsa "+d+" hari lagi ("+it.exp+")";
+        expHtml='<p class="exp'+(d<=3?" soon":"")+'">'+esc(label)+'</p>';
+      }
+      return '<article class="item">'
+        +'<div class="item-top"><div><div class="cat">'+esc(it.cat)+'</div><h3>'+esc(it.name)+'</h3></div>'
+        +'<span class="badge '+s+'">'+statusLabel(s)+'</span></div>'
+        +'<div class="stockrow"><span class="stocknum">'+fmtNum(it.stock)+'</span><span class="unit">'+esc(it.unit)+'</span></div>'
+        +'<p class="status-line '+s+'">'+statusLine(s)+'</p>'
+        +'<div class="min-note">Batas paling sedikit: '+fmtNum(it.min)+' '+esc(it.unit)+(it.store?' · Biasa beli di: '+esc(it.store):'')+'</div>'
+        +'<div class="bar"><i class="'+(s==="ok"?"":s)+'" style="width:'+Math.max(pct,3)+'%"></i></div>'
+        + expHtml
+        +(it.price?'<p class="price">Harga acuan: '+fmtRp(it.price)+' / '+esc(it.unit)+'</p>':'')
+        +'<div class="item-actions">'
+        +'<div class="stepper"><button data-act="minus" data-id="'+it.id+'" aria-label="Kurangi stok '+esc(it.name)+'">−</button>'
+        +'<input type="number" inputmode="decimal" min="0" step="any" value="'+it.stock+'" data-stock-input="'+it.id+'" aria-label="Jumlah stok '+esc(it.name)+'">'
+        +'<button data-act="plus" data-id="'+it.id+'" aria-label="Tambah stok '+esc(it.name)+'">+</button></div>'
+        +'<button class="icon-btn" data-act="edit" data-id="'+it.id+'">Ubah</button>'
+        +'<button class="icon-btn danger" data-act="del" data-id="'+it.id+'">Hapus</button>'
+        +'</div></article>';
+    }).join("");
+    document.getElementById("emptyStock").classList.toggle("show", shown.length===0);
+
+    renderShop(needBuy);
+  }
+
+  function autoEntries(needBuy){
+    return needBuy.map(function(it){
+      var needQty = Math.max(it.min*1.5 - it.stock, it.min - it.stock, 0);
+      if(needQty<=0) needQty = it.min>0? it.min : 1;
+      needQty = Math.round(needQty*100)/100;
+      return { key:"auto-"+it.id, itemId:it.id, name:it.name, qtyText:fmtNum(needQty)+" "+it.unit,
+        est:(it.price||0)*needQty, store:it.store||"", auto:true, done:!!doneAuto[it.id] };
+    });
+  }
+
+  function renderShop(needBuy){
+    if(!needBuy) needBuy = items.filter(function(it){return statusOf(it)!=="ok";});
+    var entries = autoEntries(needBuy).concat(manualShop.map(function(m){
+      return { key:"man-"+m.id, manualId:m.id, name:m.name, qtyText:m.qtyText, est:m.price||0, store:m.store||"", auto:false, done:m.done };
+    }));
+    var list=document.getElementById("shopList");
+    list.innerHTML = entries.map(function(e){
+      return '<div class="shop-item'+(e.done?" done":"")+'">'
+        +'<label class="check"><input type="checkbox" data-shop="'+e.key+'" '+(e.done?"checked":"")+' aria-label="Tandai sudah dibeli: '+esc(e.name)+'"></label>'
+        +'<div class="grow"><b>'+esc(e.name)+'</b>'+(e.auto?'<span class="auto-tag">DARI STOK</span>':'')
+        +'<div class="meta">Beli: '+esc(e.qtyText||"secukupnya")+(e.store?' · di '+esc(e.store):'')+(e.est?' · kira-kira '+fmtRp(e.est):'')+'</div></div>'
+        +(!e.auto?'<button class="icon-btn danger" data-del-shop="'+e.manualId+'">Hapus</button>':'')
+        +'</div>';
+    }).join("");
+    document.getElementById("emptyShop").classList.toggle("show", entries.length===0);
+    document.getElementById("shopCount").textContent = entries.filter(function(e){return !e.done;}).length ? "("+entries.filter(function(e){return !e.done;}).length+")" : "";
+
+    var total=0;
+    entries.forEach(function(e){ if(!e.done) total+=e.est||0; });
+    document.getElementById("shopTotal").textContent = fmtRp(total);
+
+    // WA text
+    var lines=["*DAFTAR BELANJA — LAPAK DAPUR*","Tanggal: "+todayStr(),""];
+
+    var pending=entries.filter(function(e){return !e.done;});
+    if(pending.length===0) lines.push("(Semua sudah dibeli — daftar kosong)");
+    pending.forEach(function(e,i){
+      lines.push((i+1)+". "+e.name+" — "+(e.qtyText||"secukupnya")+(e.store?" ("+e.store+")":"")+(e.est?" kira-kira "+fmtRp(e.est):""));
+    });
+    lines.push("","Perkiraan total: "+fmtRp(total));
+    var waFullText = lines.join("\n");
+    document.getElementById("waText").value = waFullText;
+    document.getElementById("waSendBtn").href = "https://wa.me/?text="+encodeURIComponent(waFullText);
+    list._entries = entries;
+  }
+
+  // ---- Stock grid actions (delegation) ----
+  grid.addEventListener("click", function(ev){
+    var btn=ev.target.closest("[data-act]"); if(!btn) return;
+    var id=+btn.dataset.id, act=btn.dataset.act;
+    var it=items.find(function(x){return x.id===id;}); if(!it) return;
+    if(act==="plus"){ it.stock=Math.round((it.stock+stepFor(it))*100)/100; if(doneAuto[id]&&statusOf(it)==="ok") delete doneAuto[id]; render(); }
+    if(act==="minus"){ it.stock=Math.max(0, Math.round((it.stock-stepFor(it))*100)/100); render(); }
+    if(act==="edit"){ startEdit(it); }
+    if(act==="del"){
+      if(!btn.dataset.confirm){
+        btn.dataset.confirm="1"; btn.textContent="Yakin hapus?"; btn.classList.add("confirm");
+        toast("Tekan sekali lagi untuk menghapus \""+it.name+"\".");
+        setTimeout(function(){ if(btn.isConnected){ delete btn.dataset.confirm; btn.textContent="Hapus"; btn.classList.remove("confirm"); } },3500);
+        return;
+      }
+      items=items.filter(function(x){return x.id!==id;}); delete doneAuto[id];
+      if(editingId===id) resetForm();
+      render(); toast("Bahan \""+it.name+"\" dihapus.");
+    }
+  });
+  grid.addEventListener("change", function(ev){
+    var inp=ev.target.closest("[data-stock-input]"); if(!inp) return;
+    var id=+inp.dataset.stockInput;
+    var it=items.find(function(x){return x.id===id;}); if(!it) return;
+    var v=parseFloat(inp.value); if(isNaN(v)||v<0) v=0;
+    it.stock=v; if(statusOf(it)==="ok") delete doneAuto[id];
+    render(); toast("Stok "+it.name+" diubah jadi "+fmtNum(v)+" "+it.unit+".");
+  });
+  function stepFor(it){ return (it.unit==="kg"||it.unit==="liter") ? 0.5 : 1; }
+
+  // ---- Formulir buka-tutup ----
+  var formCard=document.getElementById("formCard"), formToggle=document.getElementById("formToggle");
+  function setFormOpen(open){
+    formCard.hidden=!open;
+    formToggle.setAttribute("aria-expanded", open?"true":"false");
+    document.getElementById("formToggleText").textContent = open ? "Tutup Formulir" : "+ Tambah Bahan Baru";
+  }
+  formToggle.addEventListener("click", function(){ setFormOpen(formCard.hidden); });
+  var shopFormCard=document.getElementById("shopFormCard"), shopFormToggle=document.getElementById("shopFormToggle");
+  function setShopFormOpen(open){
+    shopFormCard.hidden=!open;
+    shopFormToggle.setAttribute("aria-expanded", open?"true":"false");
+    document.getElementById("shopFormToggleText").textContent = open ? "Tutup Formulir" : "+ Tambah Belanjaan Lain";
+  }
+  shopFormToggle.addEventListener("click", function(){ setShopFormOpen(shopFormCard.hidden); });
+
+  // ---- Item form ----
+  var form=document.getElementById("itemForm");
+  function startEdit(it){
+    editingId=it.id;
+    setFormOpen(true);
+    document.getElementById("fName").value=it.name;
+    document.getElementById("fCat").value=it.cat;
+    document.getElementById("fStock").value=it.stock;
+    document.getElementById("fUnit").value=it.unit;
+    document.getElementById("fMin").value=it.min||"";
+    document.getElementById("fPrice").value=it.price||"";
+    document.getElementById("fExp").value=it.exp||"";
+    document.getElementById("fStore").value=it.store||"";
+    document.getElementById("formTitle").textContent="Ubah Bahan — "+it.name;
+    document.getElementById("submitBtn").textContent="Simpan Perubahan";
+    document.getElementById("cancelEdit").style.display="";
+    document.getElementById("fName").focus();
+    window.scrollTo({top:document.getElementById("formTitle").offsetTop-140, behavior:"smooth"});
+  }
+  function resetForm(){
+    editingId=null; form.reset();
+    document.getElementById("formTitle").textContent="Tambah Bahan Baru";
+    document.getElementById("submitBtn").textContent="Simpan Bahan";
+    document.getElementById("cancelEdit").style.display="none";
+  }
+  document.getElementById("cancelEdit").addEventListener("click", function(){ resetForm(); setFormOpen(false); });
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var data={
+      name:document.getElementById("fName").value.trim(),
+      cat:document.getElementById("fCat").value,
+      stock:parseFloat(document.getElementById("fStock").value)||0,
+      unit:document.getElementById("fUnit").value,
+      min:parseFloat(document.getElementById("fMin").value)||0,
+      price:parseFloat(document.getElementById("fPrice").value)||0,
+      exp:document.getElementById("fExp").value,
+      store:document.getElementById("fStore").value.trim()
+    };
+    if(!data.name) return;
+    if(editingId){
+      var it=items.find(function(x){return x.id===editingId;});
+      Object.assign(it, data);
+      toast("Bahan \""+data.name+"\" diperbarui.");
+    } else {
+      data.id=nid(); items.push(data);
+      toast("Bahan \""+data.name+"\" ditambahkan ke stok.");
+    }
+    resetForm(); setFormOpen(false); render();
+  });
+
+  // ---- Filters ----
+  ["search","filterCat"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", render);
+    document.getElementById(id).addEventListener("change", render);
+  });
+  document.getElementById("statusChips").addEventListener("click", function(ev){
+    var chip=ev.target.closest("[data-status]"); if(!chip) return;
+    statusFilter=chip.dataset.status;
+    document.querySelectorAll("#statusChips .chip").forEach(function(c){ c.classList.toggle("active", c===chip); });
+    render();
+  });
+
+  // ---- Shopping list ----
+  document.getElementById("shopForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var name=document.getElementById("sName").value.trim(); if(!name) return;
+    manualShop.push({ id:nid(), name:name,
+      qtyText:document.getElementById("sQty").value.trim(),
+      price:parseFloat(document.getElementById("sPrice").value)||0,
+      store:document.getElementById("sStore").value.trim(), done:false });
+    ev.target.reset(); setShopFormOpen(false); render(); toast("\""+name+"\" masuk daftar belanja.");
+  });
+  document.getElementById("shopList").addEventListener("change", function(ev){
+    var cb=ev.target.closest("[data-shop]"); if(!cb) return;
+    var key=cb.dataset.shop;
+    if(key.indexOf("auto-")===0){ doneAuto[+key.slice(5)] = cb.checked; }
+    else { var m=manualShop.find(function(x){return "man-"+x.id===key;}); if(m) m.done=cb.checked; }
+    render();
+  });
+  document.getElementById("shopList").addEventListener("click", function(ev){
+    var btn=ev.target.closest("[data-del-shop]"); if(!btn) return;
+    if(!btn.dataset.confirm){
+      btn.dataset.confirm="1"; btn.textContent="Yakin hapus?"; btn.classList.add("confirm");
+      setTimeout(function(){ if(btn.isConnected){ delete btn.dataset.confirm; btn.textContent="Hapus"; btn.classList.remove("confirm"); } },3500);
+      return;
+    }
+    manualShop=manualShop.filter(function(x){return x.id!==+btn.dataset.delShop;});
+    render(); toast("Belanjaan dihapus dari daftar.");
+  });
+  document.getElementById("clearDoneBtn").addEventListener("click", function(){
+    manualShop=manualShop.filter(function(m){return !m.done;});
+    Object.keys(doneAuto).forEach(function(k){ if(doneAuto[k]) delete doneAuto[k]; });
+    render(); toast("Daftar dibersihkan dari yang sudah dibeli.");
+  });
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var txt=document.getElementById("waText").value;
+    function done(){ toast("Daftar belanja tersalin — tinggal tempel ke WhatsApp."); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, function(){ fallback(); }); }
+    else fallback();
+    function fallback(){ var ta=document.getElementById("waText"); var det=ta.closest("details"); if(det) det.open=true; ta.select(); try{ document.execCommand("copy"); done(); }catch(e){ toast("Gagal menyalin otomatis — seleksi teksnya lalu salin manual ya."); } }
+  });
+  document.getElementById("dlBtn").addEventListener("click", function(){
+    var blob=new Blob([document.getElementById("waText").value],{type:"text/plain;charset=utf-8"});
+    var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+    a.download="daftar-belanja-"+todayStr()+".txt"; document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },400);
+    toast("Daftar belanja diunduh.");
+  });
+
+  // ---- Tabs ----
+  document.querySelectorAll(".tab").forEach(function(t){
+    t.addEventListener("click", function(){
+      document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("active");});
+      document.querySelectorAll(".panel").forEach(function(x){x.classList.remove("active");});
+      t.classList.add("active");
+      document.getElementById("panel-"+t.dataset.tab).classList.add("active");
+    });
+  });
+  document.getElementById("alertGoShop").addEventListener("click", function(){
+    document.querySelector('.tab[data-tab="belanja"]').click();
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

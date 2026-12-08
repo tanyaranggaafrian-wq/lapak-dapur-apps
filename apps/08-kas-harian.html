@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Kas Harian — Pisah Uang Modal & Untung — Lapak Dapur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#D7261E; --red-dark:#9E1410; --red-soft:#FFF1F0; --red-mid:#FCE8E6;
+  --yellow:#FFC530; --yellow-soft:#FFF7D6; --yellow-dark:#6E4E00;
+  --white:#FFFFFF; --charcoal:#1F1410; --muted:#59453E; --line:#EFD5CF;
+  --bg:#FFF9F7; --card:#FFFFFF; --green:#14663E; --green-bg:#E6F4EC;
+  --shadow:0 2px 6px rgba(158,20,16,.05),0 12px 28px rgba(158,20,16,.07);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#1A1210; --card:#261A17; --charcoal:#FFF4F1; --muted:#D8BDB4; --line:#453029; --red-soft:#331714; --red-mid:#3D1B17; --yellow-soft:#332A0E; --yellow-dark:#FFD34D; --green-bg:#123524; --shadow:0 2px 6px rgba(0,0,0,.25),0 12px 28px rgba(0,0,0,.3); }
+}
+*{box-sizing:border-box}
+html{font-size:17px;scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--charcoal);line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-tap-highlight-color:rgba(215,38,30,.15)}
+strong,b{font-variant-numeric:tabular-nums}
+section[id],div[id="formCard"]{scroll-margin-top:76px}
+button,input,select,textarea{font-family:inherit;min-height:48px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:6px}
+::selection{background:var(--yellow);color:#231900}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+h1,h2,h3,.lilita{font-family:'Lilita One',cursive;font-weight:400;letter-spacing:.02em}
+a{color:var(--red)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 40px}
+
+/* HEADER */
+.topbar{background:var(--red);color:#fff;padding:14px 0 0;overflow:hidden;position:relative}
+.topbar-inner{max-width:1080px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{width:52px;height:52px;background:#fff;border-radius:14px;display:grid;place-items:center;flex-shrink:0}
+.logo-text{line-height:.95}
+.logo-text .l1{font-family:'Lilita One',cursive;font-size:26px;letter-spacing:.02em}
+.logo-text .l2{font-family:'Lilita One',cursive;font-size:26px;letter-spacing:.02em}
+.badge-hari{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:8px 12px;border-radius:999px;font-size:12px;font-weight:600;text-align:right}
+.badge-hari strong{display:block;font-size:13px}
+.hero{max-width:1080px;margin:0 auto;padding:18px 16px 22px;display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:end}
+.hero h1{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 10px}
+.hero h1 span{color:var(--yellow)}
+.hero p{margin:0;opacity:.95;font-size:15.5px;line-height:1.65;max-width:540px}
+.hero-card{background:#fff;color:var(--charcoal);border-radius:18px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.hero-card label{font-size:14px;font-weight:700;color:#59453E}
+.hero-card .total{font-family:'Lilita One',cursive;font-size:40px;color:var(--red);line-height:1.1;margin:4px 0 2px}
+.hero-card .boleh{font-size:16px;font-weight:700;color:var(--charcoal);background:var(--yellow-soft);border-radius:10px;padding:9px 12px;margin:10px 0}
+.hero-card .boleh b{color:var(--red-dark)}
+.hero-card p{color:#59453E;font-size:14px;line-height:1.65;margin:0}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.quick .btn{flex:1 1 100%}}
+
+/* ALERT */
+.alert{margin:16px 0 0;background:var(--yellow-soft);border:2px solid #E6A800;border-radius:16px;padding:16px;display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.65}
+.alert b{color:var(--yellow-dark)}
+.alert .btn{flex-shrink:0}
+@media(max-width:640px){.alert{flex-wrap:wrap}.alert .btn{width:100%}}
+
+/* PANDUAN SINGKAT */
+.guide{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.guide-item{flex:1 1 200px;display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.guide-item .gn{width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:'Lilita One',cursive;font-size:16px;flex-shrink:0}
+.guide-item p{margin:0;font-size:14.5px;line-height:1.6}
+.guide-item p b{display:block;font-size:15.5px;margin-bottom:2px}
+
+/* ENVELOPES */
+.envelopes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+@media(max-width:640px){.envelopes{grid-template-columns:1fr}}
+.env{border-radius:20px;padding:20px;position:relative;overflow:hidden}
+.env-modal{background:var(--red);color:#fff}
+.env-untung{background:var(--yellow);color:#3D2E00}
+.env-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.env-label{font-size:16px;font-weight:800;line-height:1.35}
+.env-label small{display:block;font-size:13px;font-weight:600;opacity:.9;margin-top:2px}
+.env-icon{font-size:30px;line-height:1}
+.env-amount{font-family:'Lilita One',cursive;font-size:clamp(34px,5vw,44px);line-height:1.05;margin:10px 0 6px}
+.env-desc{font-size:15px;line-height:1.65;opacity:.97;margin:0}
+.env-meta{margin-top:14px;background:rgba(255,255,255,.18);border-radius:12px;padding:12px 14px;font-size:14.5px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.env-untung .env-meta{background:rgba(0,0,0,.08)}
+.progress{height:10px;background:rgba(255,255,255,.25);border-radius:999px;overflow:hidden;margin-top:12px}
+.progress i{display:block;height:100%;background:#fff;border-radius:999px;transition:width .4s}
+.env-untung .progress{background:rgba(0,0,0,.12)}
+.env-untung .progress i{background:var(--red)}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:var(--shadow)}
+.stat label{font-size:14px;font-weight:700;color:var(--muted)}
+.stat strong{display:block;font-size:22px;margin-top:4px}
+.stat small{color:var(--muted);font-size:13.5px;line-height:1.55;display:block}
+
+/* LAYOUT */
+.grid{display:grid;grid-template-columns:380px 1fr;gap:16px;margin-top:16px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 4px;font-size:24px;color:var(--red-dark)}
+@media(prefers-color-scheme:dark){.card h2{color:#FF8A80}}
+.card h3{margin:0 0 6px;font-size:18px}
+.card .sub{color:var(--muted);font-size:15.5px;line-height:1.65;margin:0 0 14px}
+.step-label{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:800;margin:22px 0 10px}
+.step-label:first-of-type{margin-top:4px}
+.step-label .sn{width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:'Lilita One',cursive;font-size:15px;flex-shrink:0}
+.step-label .sn.y{background:var(--yellow);color:#231900}
+.hint{font-size:14.5px;color:var(--muted);line-height:1.65;margin:0 0 10px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:15.5px;font-weight:700;margin-bottom:7px}
+.field label .opt{font-weight:500;color:var(--muted);font-size:14px}
+.field input,.field select,.field textarea{width:100%;border:2px solid var(--line);border-radius:14px;padding:13px 14px;font-size:16.5px;background:var(--card);color:var(--charcoal);min-height:54px}
+.field input#txAmount{font-size:22px;font-weight:800;padding:14px}
+.field textarea{min-height:64px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid var(--red);outline-offset:1px;border-color:transparent}
+.field input::placeholder{color:var(--muted);opacity:.75;font-weight:400}
+.modal-box{background:var(--red-soft);border-radius:14px;padding:14px;margin-bottom:4px}
+.modal-box .field{margin-bottom:0}
+.amount-chips{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 14px}
+.amount-chips button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:12px 18px;font-size:15.5px;font-weight:700;cursor:pointer;min-height:54px;color:var(--charcoal)}
+.amount-chips button:active{border-color:var(--red);background:var(--red-soft)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.type-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+@media(max-width:560px){.type-grid{grid-template-columns:1fr}}
+.type-btn{border:2.5px solid var(--line);background:var(--card);border-radius:16px;padding:16px;cursor:pointer;text-align:left;display:flex;gap:12px;align-items:flex-start;min-height:72px;width:100%}
+.type-btn .tic{font-size:28px;line-height:1.2;flex-shrink:0}
+.type-btn strong{display:block;font-size:17px;line-height:1.3}
+.type-btn small{font-size:14px;color:var(--muted);line-height:1.5;display:block;margin-top:2px}
+.type-btn .tick{margin-left:auto;font-weight:800;color:var(--red);font-size:18px;visibility:hidden;flex-shrink:0}
+.type-btn.active{border-color:var(--red);background:var(--red-soft)}
+.type-btn.active .tick{visibility:visible}
+.type-btn.active-untung{border-color:#D9A400;background:var(--yellow-soft)}
+.type-btn.active-untung .tick{visibility:visible;color:var(--yellow-dark)}
+.btn{border:none;cursor:pointer;border-radius:999px;padding:14px 20px;font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px}
+.btn-red{background:var(--red);color:#fff;width:100%;font-size:17px}
+.btn-red:hover{background:var(--red-dark)}
+.btn-yellow{background:var(--yellow);color:#231900}
+.btn-green{background:#128C4B;color:#fff}
+.btn-outline{background:transparent;border:2px solid var(--line);color:var(--charcoal)}
+.btn-sm{padding:10px 16px;min-height:48px;font-size:14.5px;width:auto}
+.hpp-presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.hpp-presets button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:12px 16px;font-size:15px;font-weight:700;cursor:pointer;min-height:54px;color:var(--charcoal);flex:1 1 150px}
+.hpp-presets button.on{border-color:var(--red);background:var(--red-soft);color:var(--red-dark)}
+@media(prefers-color-scheme:dark){.hpp-presets button.on{color:#FF9D97}}
+.split-preview{background:var(--red-soft);border-radius:14px;padding:16px;margin:12px 0}
+.split-preview h4{margin:0 0 6px;font-size:16px}
+.split-preview .split-sentence{font-size:15.5px;line-height:1.65;margin:0 0 12px}
+.split-bars{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.split-bars{grid-template-columns:1fr}}
+.split-box{border-radius:12px;padding:14px;text-align:center}
+.split-box.modal{background:#fff;border:1.5px solid #F3B8B2}
+.split-box.untung{background:var(--yellow-soft);border:1.5px solid var(--yellow)}
+@media(prefers-color-scheme:dark){.split-box.modal{background:#261A17}}
+.split-box small{font-size:13.5px;font-weight:700;line-height:1.45;display:block}
+.split-box strong{display:block;font-size:21px;margin-top:2px}
+input[type=range]{width:100%;accent-color:var(--red);min-height:48px}
+details.atur{border:2px dashed var(--line);border-radius:14px;padding:6px 14px;margin-bottom:6px}
+details.atur summary{cursor:pointer;font-weight:700;font-size:15px;padding:12px 0;min-height:48px;color:var(--red-dark)}
+@media(prefers-color-scheme:dark){details.atur summary{color:#FF9D97}}
+
+/* TX LIST */
+.tx-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer;min-height:48px;color:var(--charcoal)}
+.chip.active{background:var(--charcoal);color:var(--bg);border-color:var(--charcoal)}
+.tx{display:flex;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.tx:last-child{border-bottom:none}
+.tx-ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:22px;flex-shrink:0}
+.ic-jual{background:var(--green-bg)} .ic-belanja{background:var(--red-soft)} .ic-biaya{background:#FFF0E0} .ic-ambil{background:var(--yellow-soft)} .ic-tambah{background:#E8EEFF}
+@media(prefers-color-scheme:dark){.ic-biaya{background:#3A2A14}.ic-tambah{background:#1E2A4A}}
+.tx-main{flex:1;min-width:0}
+.tx-main strong{font-size:16px;display:block;line-height:1.5}
+.tx-main small{color:var(--muted);font-size:14px;line-height:1.55;display:block}
+.tx-split{font-size:13.5px;margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+.pill{padding:4px 10px;border-radius:999px;font-weight:600}
+.pill-m{background:var(--red-soft);color:var(--red-dark)} .pill-u{background:var(--yellow-soft);color:var(--yellow-dark)}
+@media(prefers-color-scheme:dark){.pill-m{color:#FF9D97}.pill-u{color:#FFD34D}}
+.tx-amt{text-align:right;flex-shrink:0}
+.tx-amt strong{font-size:15.5px;display:block}
+.tx-amt button{background:var(--red-soft);border:1.5px solid #F3B8B2;color:var(--red-dark);cursor:pointer;font-size:14px;font-weight:700;padding:10px 16px;min-height:48px;border-radius:999px;margin-top:6px}
+@media(prefers-color-scheme:dark){.tx-amt button{color:#FF9D97;border-color:#5A2B25}}
+.empty{text-align:center;padding:28px 10px;color:var(--muted);font-size:14.5px;line-height:1.7}
+
+/* CHART + REKAP */
+.section{margin-top:16px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:190px;padding-top:10px;width:100%}
+.bar-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bar-stack{width:100%;max-width:44px;display:flex;flex-direction:column-reverse;border-radius:8px 8px 0 0;overflow:hidden;flex-shrink:0}
+.bar-stack .bm{background:var(--red)} .bar-stack .bu{background:var(--yellow)}
+.bar-col small{font-size:12px;color:var(--muted);text-align:center;line-height:1.4;max-width:100%}
+.bar-col small b{font-size:13px;color:var(--charcoal)}
+.legend{display:flex;gap:14px;font-size:14.5px;color:var(--muted);margin-top:12px;flex-wrap:wrap}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:middle}
+textarea.rekap{width:100%;min-height:190px;border:2px solid var(--line);border-radius:14px;padding:14px;font-size:15px;line-height:1.8;background:var(--bg);color:var(--charcoal);font-family:inherit}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 84px);background:var(--charcoal);color:var(--bg);padding:14px 20px;border-radius:16px;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:60;max-width:92vw;text-align:center;line-height:1.5}
+@media(min-width:861px){.toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px)}}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.foot{text-align:center;color:var(--muted);font-size:14px;line-height:1.7;margin-top:22px}
+.quick{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.quick .btn{flex:1 1 200px}
+
+/* BAR BAWAH HP */
+.stickybar{display:none}
+@media(max-width:860px){
+  body{padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 76px)}
+  .stickybar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--card);border-top:2px solid var(--line);padding:10px 12px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 10px);box-shadow:0 -6px 20px rgba(31,20,16,.10)}
+  .stickybar .btn{flex:1;font-size:15.5px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="logo">
+      <div class="logo-icon" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="5" y="6" width="38" height="10" rx="3" fill="#D7261E"/><circle cx="10" cy="16" r="3.2" fill="#D7261E"/><circle cx="17" cy="16" r="3.2" fill="#D7261E"/><circle cx="24" cy="16" r="3.2" fill="#D7261E"/><circle cx="31" cy="16" r="3.2" fill="#D7261E"/><circle cx="38" cy="16" r="3.2" fill="#D7261E"/><rect x="9" y="19" width="30" height="22" rx="3" fill="#D7261E"/><rect x="16.6" y="24" width="1.8" height="5" fill="#fff"/><rect x="19.4" y="24" width="1.8" height="5" fill="#fff"/><rect x="22.2" y="24" width="1.8" height="5" fill="#fff"/><rect x="18.2" y="29" width="4.2" height="7" rx="1" fill="#fff"/><ellipse cx="31" cy="27.5" rx="2.8" ry="3.6" fill="#fff"/><rect x="30" y="31" width="2" height="5" rx="1" fill="#fff"/></svg>
+      </div>
+      <div class="logo-text"><div class="l1">Lapak</div><div class="l2">Dapur</div></div>
+    </div>
+    <div class="badge-hari"><span>Kas hari ini</span><strong id="tglLabel">—</strong></div>
+  </div>
+  <div class="hero">
+    <div>
+      <h1>Uang <span>Modal</span> &amp; <span>Untung</span> Dipisah, Biar Nggak Kecampur.</h1>
+      <p>Tiap ada yang beli, uangnya langsung dibagi dua: yang buat modal balik ke amplop merah, sisanya untung masuk amplop kuning. Yang boleh kamu pakai buat keperluan lain cuma isi amplop kuning.</p>
+      <div class="quick">
+        <button class="btn btn-yellow" onclick="quickType('jual')">＋ Ada Penjualan — Catat</button>
+        <button class="btn" style="background:#fff;color:var(--red-dark)" onclick="quickType('belanja')">🧺 Habis Belanja Bahan</button>
+      </div>
+    </div>
+    <div class="hero-card">
+      <label>Semua uangmu hari ini (2 amplop)</label>
+      <div class="total" id="totalKas">Rp0</div>
+      <div class="boleh">💛 Yang boleh kamu pakai: <b id="heroUntung">Rp0</b></div>
+      <p id="totalNote">Modal aman + untung bersih hari ini. Kalau total ini lebih kecil dari modal awal, artinya modal lagi kepakai — cek amplop merah.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="alert"><span style="font-size:20px">👋</span><div><b>Ini masih angka contoh</b> punya “Dapur Bu Sari”, buat belajar cara pakainya. Kalau sudah paham, tekan tombol di samping — semua contoh hilang dan kamu mulai dari uangmu sendiri.</div><button class="btn btn-red btn-sm" onclick="resetDay()">Mulai dari Nol — Hapus Contoh</button></div>
+
+  <div class="guide" aria-label="Cara pakai singkat">
+    <div class="guide-item"><span class="gn">1</span><p><b>Pagi: isi uang modalmu</b>Tulis di formulir bawah, berapa uang yang kamu siapkan buat belanja hari ini.</p></div>
+    <div class="guide-item"><span class="gn">2</span><p><b>Tiap ada penjualan, catat</b>Uangnya otomatis dibagi: modal ke amplop merah, untung ke amplop kuning.</p></div>
+    <div class="guide-item"><span class="gn">3</span><p><b>Malam: tutup kas</b>Salin rekap paling bawah, kirim ke WhatsApp keluarga. Selesai!</p></div>
+  </div>
+
+  <!-- AMPLOP -->
+  <section class="envelopes" id="amplop" aria-label="Dua amplop kas">
+    <article class="env env-modal">
+      <div class="env-top"><span class="env-label">🔴 Amplop Merah — Uang Modal<small>Jangan dipakai buat jajan!</small></span><span class="env-icon">🏪</span></div>
+      <div class="env-amount" id="saldoModal">Rp0</div>
+      <p class="env-desc">Uang ini buat belanja bahan &amp; jualan lagi besok. Isinya bertambah tiap ada penjualan, berkurang tiap kamu belanja bahan.</p>
+      <div class="progress"><i id="progModal" style="width:0%"></i></div>
+      <div class="env-meta"><span>Modal awal: <b id="modalAwalLabel">Rp0</b></span><span id="progLabel">0% kembali aman</span></div>
+    </article>
+    <article class="env env-untung">
+      <div class="env-top"><span class="env-label">🟡 Amplop Kuning — Uang Untung<small>Ini uangmu, boleh dipakai</small></span><span class="env-icon">🎉</span></div>
+      <div class="env-amount" id="saldoUntung">Rp0</div>
+      <p class="env-desc">Untung bersih hari ini, sudah dipotong biaya kecil-kecil (gas, plastik, ongkir). Dari sini kamu boleh ambil buat jajan atau nabung.</p>
+      <div class="progress"><i id="progUntung" style="width:0%"></i></div>
+      <div class="env-meta"><span>Diambil hari ini: <b id="diambilLabel">Rp0</b></span><span>Sisa untung: <b id="sisaUntungLabel">Rp0</b></span></div>
+    </article>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><label>💰 Jualan hari ini</label><strong id="stJual">Rp0</strong><small id="stJualCount">0 kali penjualan</small></div>
+    <div class="stat"><label>🧺 Belanja bahan</label><strong id="stBelanja">Rp0</strong><small>diambil dari amplop merah</small></div>
+    <div class="stat"><label>🧾 Biaya kecil-kecil</label><strong id="stBiaya">Rp0</strong><small>gas, plastik, bensin, ongkir</small></div>
+    <div class="stat"><label>🎉 Bagian untung</label><strong id="stMargin">0%</strong><small>rata-rata dari tiap penjualan</small></div>
+  </section>
+
+  <div class="grid">
+    <!-- FORM -->
+    <section class="card" id="formCard">
+      <h2>✏️ Catat Uang Masuk / Keluar</h2>
+      <p class="sub">Ikuti 3 langkah di bawah. Nggak perlu hafal apa-apa — tinggal tekan tombolnya.</p>
+
+      <div class="modal-box">
+        <div class="field">
+          <label for="modalAwalInput">💼 Uang modal yang kamu bawa pagi ini (Rp)</label>
+          <input type="number" id="modalAwalInput" min="0" step="1000" value="500000" inputmode="numeric" oninput="setModalAwal()">
+        </div>
+        <p class="hint" style="margin:8px 0 0">Diisi sekali saja tiap pagi. Malam nanti, amplop merah minimal harus balik ke angka ini.</p>
+      </div>
+
+      <div class="step-label"><span class="sn">1</span> Uang apa ini?</div>
+      <div class="type-grid" role="group" aria-label="Jenis transaksi">
+        <button type="button" class="type-btn active" data-type="jual" onclick="pickType('jual',this)"><span class="tic">💰</span><span><strong>Ada Penjualan</strong><small>Ada yang beli — uangnya dibagi ke 2 amplop</small></span><span class="tick">✓</span></button>
+        <button type="button" class="type-btn" data-type="belanja" onclick="pickType('belanja',this)"><span class="tic">🧺</span><span><strong>Belanja Bahan</strong><small>Beli ayam, beras, cabai — dari amplop merah</small></span><span class="tick">✓</span></button>
+        <button type="button" class="type-btn" data-type="biaya" onclick="pickType('biaya',this)"><span class="tic">🧾</span><span><strong>Biaya Kecil-kecil</strong><small>Gas, plastik, bensin — motong untung</small></span><span class="tick">✓</span></button>
+        <button type="button" class="type-btn" data-type="ambil" onclick="pickType('ambil',this)"><span class="tic">🎉</span><span><strong>Ambil Untung</strong><small>Ambil dari amplop kuning buat dipakai</small></span><span class="tick">✓</span></button>
+        <button type="button" class="type-btn" data-type="tambah" onclick="pickType('tambah',this)"><span class="tic">➕</span><span><strong>Tambah Modal</strong><small>Nombok uang sendiri ke amplop merah</small></span><span class="tick">✓</span></button>
+      </div>
+
+      <div class="step-label"><span class="sn y">2</span> Berapa uangnya?</div>
+      <div class="field"><label for="txAmount" id="amountLabel">Total penjualan (Rp)</label><input type="number" id="txAmount" min="0" step="500" placeholder="Ketik di sini, cth: 50000" inputmode="numeric" oninput="updateSplit()"></div>
+      <div class="amount-chips" aria-label="Pilih jumlah cepat">
+        <button type="button" onclick="quickAmount(10000)">Rp10 rb</button>
+        <button type="button" onclick="quickAmount(25000)">Rp25 rb</button>
+        <button type="button" onclick="quickAmount(50000)">Rp50 rb</button>
+        <button type="button" onclick="quickAmount(100000)">Rp100 rb</button>
+        <button type="button" onclick="quickAmount(200000)">Rp200 rb</button>
+      </div>
+      <p class="hint" style="margin-top:-6px">Malas mengetik? Tekan tombol di atas saja — boleh ditekan berkali-kali, jumlahnya akan ditambah.</p>
+      <div class="field"><label for="txNote">Catatan <span class="opt">(boleh kosong)</span></label><input type="text" id="txNote" placeholder="cth: 20 porsi nasi ayam — pesanan Bu Rina"></div>
+
+      <div id="hppBlock">
+        <div class="step-label"><span class="sn">3</span> Bagi uangnya: berapa buat modal?</div>
+        <p class="hint">Dari uang penjualan, sebagian harus balik buat beli bahan lagi (itu modalnya), sisanya untungmu. Pilih yang paling dekat dengan jualanmu:</p>
+        <div class="hpp-presets" role="group" aria-label="Pilihan bagian modal">
+          <button type="button" data-hpp="50" onclick="setHpp(50)">Modal 50% · Untung 50%</button>
+          <button type="button" data-hpp="60" class="on" onclick="setHpp(60)">Modal 60% · Untung 40%</button>
+          <button type="button" data-hpp="70" onclick="setHpp(70)">Modal 70% · Untung 30%</button>
+        </div>
+        <details class="atur">
+          <summary>Mau atur sendiri persentasenya? Tekan di sini</summary>
+          <div class="field" style="margin-top:6px">
+            <label for="hppRange">Geser: bagian modal sekarang <span id="hppLabel" style="color:var(--red)">60%</span></label>
+            <input type="range" id="hppRange" min="10" max="95" value="60" oninput="updateSplit()">
+            <small style="color:var(--muted);font-size:14px;line-height:1.6;display:block">Sudah pernah hitung pakai Kalkulator HPP? Pakai angka % dari sana. Belum pernah? Tutup saja ini — pakai tombol 60% di atas, itu sudah aman buat kebanyakan menu.</small>
+          </div>
+        </details>
+        <div class="split-preview">
+          <h4>Uangnya akan dibagi begini:</h4>
+          <p class="split-sentence" id="splitSentence">Ketik jumlah penjualannya dulu di langkah 2 ya.</p>
+          <div class="split-bars">
+            <div class="split-box modal"><small>🔴 Balik ke Amplop Merah (Modal)</small><strong id="prevModal">Rp0</strong></div>
+            <div class="split-box untung"><small>🟡 Masuk Amplop Kuning (Untung)</small><strong id="prevUntung">Rp0</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-red" id="saveBtn" onclick="addTx()">✔ Simpan Catatan Ini</button>
+      <p style="font-size:13.5px;color:var(--muted);line-height:1.65;margin:12px 0 0">💡 <b>Triknya:</b> siapkan 2 amplop beneran di dapur — satu merah, satu kuning. Tiap catat di sini, pindahkan juga uang aslinya ke amplop yang sama.</p>
+    </section>
+
+    <!-- LIST -->
+    <section class="card" id="catatan">
+      <div class="tx-head">
+        <div><h2 style="margin:0">📋 Catatan Hari Ini</h2><p class="sub" style="margin:2px 0 0" id="txCountLabel">—</p></div>
+      </div>
+      <div class="filters">
+        <button class="chip active" data-f="all" onclick="setFilter('all',this)">Semua</button>
+        <button class="chip" data-f="jual" onclick="setFilter('jual',this)">Penjualan</button>
+        <button class="chip" data-f="belanja" onclick="setFilter('belanja',this)">Belanja</button>
+        <button class="chip" data-f="biaya" onclick="setFilter('biaya',this)">Biaya</button>
+        <button class="chip" data-f="ambil" onclick="setFilter('ambil',this)">Ambil Untung</button>
+      </div>
+      <div id="txList" style="margin-top:6px"></div>
+    </section>
+  </div>
+
+  <!-- MINGGUAN -->
+  <section class="card section">
+    <h2>📅 Untungmu 7 Hari Terakhir <span style="font-size:14px;color:var(--muted);font-family:'Poppins',sans-serif">(contoh)</span></h2>
+    <p class="sub">Ini contoh punya Dapur Bu Sari. Batang <b style="color:var(--red)">merah</b> = uang modal yang berputar, batang <b style="color:var(--yellow-dark)">kuning</b> = untung bersih hari itu. Kalau jualan ramai tapi batang kuningnya pendek, biasanya untungnya bocor di biaya kecil-kecil.</p>
+    <div class="bars" id="weekBars"></div>
+    <div class="legend"><span><span class="dot" style="background:var(--red)"></span>Modal berputar</span><span><span class="dot" style="background:var(--yellow)"></span>Untung bersih</span><span id="weekTotal"></span></div>
+  </section>
+
+  <!-- TUTUP KAS -->
+  <section class="card section" id="tutupkas">
+    <h2>🌙 Tutup Kas — Selesai Jualan Hari Ini</h2>
+    <p class="sub">Sebelum tidur, cocokkan uang di amplop aslimu dengan angka di bawah ini. Kalau sama, kirim rekapnya ke WhatsApp keluarga biar ada catatannya.</p>
+    <textarea class="rekap" id="rekapText" readonly aria-label="Rekap tutup kas hari ini"></textarea>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+      <button class="btn btn-green" style="flex:1 1 220px" onclick="shareWa()">💬 Kirim Rekap ke WhatsApp</button>
+      <button class="btn btn-yellow" style="flex:1 1 180px" onclick="copyRekap()">📋 Salin Rekap</button>
+      <button class="btn btn-outline" style="flex:1 1 200px" onclick="resetDay()">🗑️ Hapus Semua Catatan</button>
+    </div>
+  </section>
+
+  <p class="foot">Kas Harian — aplikasi pendukung Lapak Dapur · lapakdapur.biz.id<br>⚠️ Catatanmu tersimpan hanya selama halaman ini terbuka. Tiap malam, kirim rekapnya ke WhatsApp supaya tidak hilang.</p>
+</main>
+
+<div class="stickybar" aria-label="Catat cepat">
+  <button class="btn btn-red" onclick="quickType('jual')">＋ Ada Penjualan</button>
+  <button class="btn btn-yellow" onclick="quickType('belanja')">🧺 Belanja Bahan</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var fmt = function(n){ return 'Rp' + Math.round(n).toLocaleString('id-ID'); };
+var state = {
+  modalAwal: 500000,
+  type: 'jual',
+  filter: 'all',
+  txs: [
+    {id:1, type:'jual', note:'15 porsi nasi ayam geprek — orderan kantor', amount:375000, hppPct:60, contoh:true},
+    {id:2, type:'belanja', note:'Ayam 5 kg + cabai + beras — Pasar Pagi', amount:212000, contoh:true},
+    {id:3, type:'jual', note:'10 porsi mie ayam — PO grup RT', amount:200000, hppPct:58, contoh:true},
+    {id:4, type:'biaya', note:'Gas LPG 3 kg + plastik kresek', amount:38000, contoh:true},
+    {id:5, type:'jual', note:'8 box snack — arisan ibu-ibu', amount:160000, hppPct:55, contoh:true},
+    {id:6, type:'ambil', note:'Ambil untung — buat jajan anak', amount:50000, contoh:true}
+  ],
+  nextId: 7
+};
+var week = [
+  {d:'Sen', modal:420000, untung:148000},
+  {d:'Sel', modal:455000, untung:172000},
+  {d:'Rab', modal:390000, untung:96000},
+  {d:'Kam', modal:480000, untung:201000},
+  {d:'Jum', modal:560000, untung:264000},
+  {d:'Sab', modal:610000, untung:288000},
+  {d:'Min', modal:350000, untung:121000}
+];
+var META = {
+  jual:{icon:'💰', cls:'ic-jual', label:'Penjualan', amtLabel:'Uang yang dibayar pembeli (Rp)'},
+  belanja:{icon:'🧺', cls:'ic-belanja', label:'Belanja Bahan', amtLabel:'Total uang belanjanya (Rp)'},
+  biaya:{icon:'🧾', cls:'ic-biaya', label:'Biaya Kecil-kecil', amtLabel:'Total biayanya (Rp)'},
+  ambil:{icon:'🎉', cls:'ic-ambil', label:'Ambil Untung', amtLabel:'Berapa yang mau diambil? (Rp)'},
+  tambah:{icon:'➕', cls:'ic-tambah', label:'Tambah Modal', amtLabel:'Berapa modal tambahannya? (Rp)'}
+};
+function calc(){
+  var jual=0, jualModal=0, jualUntung=0, belanja=0, biaya=0, ambil=0, tambah=0, countJual=0;
+  state.txs.forEach(function(t){
+    if(t.type==='jual'){ jual+=t.amount; var m=Math.round(t.amount*(t.hppPct||60)/100); jualModal+=m; jualUntung+=(t.amount-m); countJual++; }
+    else if(t.type==='belanja') belanja+=t.amount;
+    else if(t.type==='biaya') biaya+=t.amount;
+    else if(t.type==='ambil') ambil+=t.amount;
+    else if(t.type==='tambah') tambah+=t.amount;
+  });
+  var saldoModal = state.modalAwal + tambah + jualModal - belanja;
+  var saldoUntung = jualUntung - biaya - ambil;
+  return {jual:jual, jualModal:jualModal, jualUntung:jualUntung, belanja:belanja, biaya:biaya, ambil:ambil, tambah:tambah, countJual:countJual, saldoModal:saldoModal, saldoUntung:saldoUntung, total:saldoModal+saldoUntung, margin: jual? Math.round(jualUntung/jual*100):0};
+}
+function render(){
+  var c = calc();
+  document.getElementById('saldoModal').textContent = fmt(c.saldoModal);
+  document.getElementById('saldoUntung').textContent = fmt(Math.max(c.saldoUntung,0)) + (c.saldoUntung<0 ? ' (minus!)' : '');
+  document.getElementById('totalKas').textContent = fmt(c.total);
+  document.getElementById('heroUntung').textContent = fmt(Math.max(c.saldoUntung,0));
+  document.getElementById('modalAwalLabel').textContent = fmt(state.modalAwal);
+  var pct = state.modalAwal>0 ? Math.max(0, Math.min(100, Math.round(c.saldoModal/state.modalAwal*100))) : 0;
+  document.getElementById('progModal').style.width = pct+'%';
+  document.getElementById('progLabel').textContent = pct+'% dari modal awal aman';
+  document.getElementById('diambilLabel').textContent = fmt(c.ambil);
+  document.getElementById('sisaUntungLabel').textContent = fmt(c.saldoUntung);
+  var grossUntung = c.jualUntung;
+  document.getElementById('progUntung').style.width = (grossUntung>0 ? Math.max(0,Math.round(c.saldoUntung/grossUntung*100)) : 0)+'%';
+  document.getElementById('stJual').textContent = fmt(c.jual);
+  document.getElementById('stJualCount').textContent = c.countJual+' kali penjualan';
+  document.getElementById('stBelanja').textContent = fmt(c.belanja);
+  document.getElementById('stBiaya').textContent = fmt(c.biaya);
+  document.getElementById('stMargin').textContent = c.margin+'%';
+  document.getElementById('totalNote').textContent = c.saldoModal >= state.modalAwal
+    ? 'Modal awalmu sudah balik utuh dan berputar lagi — plus ada untung bersih '+fmt(c.saldoUntung)+' yang aman dipakai.'
+    : 'Amplop modal masih di bawah modal awal ('+fmt(state.modalAwal)+'). Tahan dulu ambil untungnya sampai modal balik utuh ya.';
+  renderList(); renderRekap(c);
+}
+function renderList(){
+  var el = document.getElementById('txList');
+  var list = state.txs.filter(function(t){ return state.filter==='all' || t.type===state.filter; });
+  document.getElementById('txCountLabel').textContent = state.txs.length+' catatan hari ini';
+  if(!list.length){ el.innerHTML = '<div class="empty">Belum ada catatan di sini.<br>Tekan tombol <b>“＋ Ada Penjualan”</b> di bawah untuk mulai mencatat 👇</div>'; return; }
+  el.innerHTML = list.slice().reverse().map(function(t){
+    var m = META[t.type];
+    var split = '';
+    if(t.type==='jual'){ var mm=Math.round(t.amount*(t.hppPct||60)/100); split='<span class="tx-split"><span class="pill pill-m">🔴 Modal '+fmt(mm)+'</span><span class="pill pill-u">🟡 Untung '+fmt(t.amount-mm)+'</span></span>'; }
+    var sign = (t.type==='jual'||t.type==='tambah') ? '+' : '−';
+    var color = (t.type==='jual') ? 'var(--green)' : (t.type==='ambil' ? 'var(--yellow-dark)' : 'var(--red)');
+    return '<div class="tx"><div class="tx-ic '+m.cls+'">'+m.icon+'</div><div class="tx-main"><strong>'+escapeHtml(t.note||m.label)+(t.contoh?' <span class="pill" style="background:var(--yellow-soft);color:var(--yellow-dark);font-size:11px">CONTOH</span>':'')+'</strong><small>'+m.label+'</small>'+split+'</div><div class="tx-amt"><strong style="color:'+color+'">'+sign+' '+fmt(t.amount)+'</strong><button onclick="delTx('+t.id+')" aria-label="Hapus catatan: '+escapeHtml(t.note||m.label)+'">Hapus</button></div></div>';
+  }).join('');
+}
+function renderRekap(c){
+  c = c || calc();
+  var tgl = new Date().toLocaleDateString('id-ID',{weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  var status = c.saldoModal >= state.modalAwal ? '✅ Modal balik utuh — aman buat jualan besok.' : '⚠️ Modal belum balik utuh — besok tahan ambil untung dulu.';
+  document.getElementById('rekapText').value =
+'🧾 TUTUP KAS — '+tgl+'\n'+
+'━━━━━━━━━━━━━━━\n'+
+'Modal awal        : '+fmt(state.modalAwal)+'\n'+
+'Penjualan         : '+fmt(c.jual)+' ('+c.countJual+' transaksi)\n'+
+'Belanja bahan     : '+fmt(c.belanja)+'\n'+
+'Biaya lain-lain   : '+fmt(c.biaya)+'\n'+
+'━━━━━━━━━━━━━━━\n'+
+'🔴 Amplop Modal   : '+fmt(c.saldoModal)+'\n'+
+'🟡 Amplop Untung  : '+fmt(c.saldoUntung)+'\n'+
+'🎉 Untung diambil : '+fmt(c.ambil)+'\n'+
+'💵 Total di tangan: '+fmt(c.total)+'\n'+
+'━━━━━━━━━━━━━━━\n'+status+'\n— dicatat pakai Kas Harian Lapak Dapur';
+}
+function fmtShort(n){ return 'Rp'+Math.round(n/1000)+'rb'; }
+function renderWeek(){
+  var max = Math.max.apply(null, week.map(function(w){return w.modal+w.untung;}));
+  document.getElementById('weekBars').innerHTML = week.map(function(w){
+    var hm = Math.round(w.modal/max*100), hu = Math.round(w.untung/max*100);
+    return '<div class="bar-col"><div class="bar-stack" style="height:'+(hm+hu)+'%" title="'+w.d+': modal '+fmt(w.modal)+', untung '+fmt(w.untung)+'"><div class="bu" style="height:'+(hu/(hm+hu)*100)+'%"></div><div class="bm" style="height:'+(hm/(hm+hu)*100)+'%"></div></div><small><b>'+w.d+'</b><br>Untung<br>'+fmtShort(w.untung)+'</small></div>';
+  }).join('');
+  var tot = week.reduce(function(s,w){return s+w.untung;},0);
+  document.getElementById('weekTotal').textContent = 'Total untung seminggu (contoh): '+fmt(tot);
+}
+function escapeHtml(s){ var d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+function setModalAwal(){ var v=parseInt(document.getElementById('modalAwalInput').value,10); state.modalAwal = isNaN(v)?0:v; render(); }
+function pickType(type, btn){
+  state.type = type;
+  document.querySelectorAll('.type-btn').forEach(function(b){ b.classList.remove('active','active-untung'); });
+  if(btn) btn.classList.add(type==='ambil' ? 'active-untung' : 'active');
+  document.getElementById('hppBlock').style.display = type==='jual' ? 'block' : 'none';
+  document.getElementById('amountLabel').textContent = META[type].amtLabel;
+  updateSplit();
+}
+function quickType(type){
+  var btn = document.querySelector('.type-btn[data-type="'+type+'"]');
+  pickType(type, btn);
+  document.getElementById('formCard').scrollIntoView({behavior:'smooth', block:'start'});
+  setTimeout(function(){ document.getElementById('txAmount').focus(); }, 350);
+}
+function updateSplit(){
+  var amt = parseInt(document.getElementById('txAmount').value,10) || 0;
+  var pct = parseInt(document.getElementById('hppRange').value,10) || 60;
+  document.getElementById('hppLabel').textContent = pct+'%';
+  var m = Math.round(amt*pct/100);
+  document.getElementById('prevModal').textContent = fmt(m);
+  document.getElementById('prevUntung').textContent = fmt(amt-m);
+  var s = document.getElementById('splitSentence');
+  if(s){ s.innerHTML = amt>0 ? 'Dari <b>'+fmt(amt)+'</b>: <b>'+fmt(m)+'</b> balik buat modal, <b>'+fmt(amt-m)+'</b> jadi untungmu.' : 'Ketik jumlah penjualannya dulu di langkah 2 ya.'; }
+  document.querySelectorAll('.hpp-presets button').forEach(function(b){ b.classList.toggle('on', parseInt(b.getAttribute('data-hpp'),10)===pct); });
+}
+function quickAmount(v){
+  var inp = document.getElementById('txAmount');
+  inp.value = (parseInt(inp.value,10)||0) + v;
+  updateSplit();
+  inp.focus();
+}
+function setHpp(v){
+  document.getElementById('hppRange').value = v;
+  updateSplit();
+}
+function shareWa(){
+  var txt = document.getElementById('rekapText').value;
+  window.open('https://wa.me/?text='+encodeURIComponent(txt), '_blank');
+}
+function addTx(){
+  var amt = parseInt(document.getElementById('txAmount').value,10);
+  if(!amt || amt<=0){ toast('⚠️ Isi dulu jumlah uangnya di Langkah 2 ya — tekan tombol Rp10 rb / Rp50 rb juga bisa.'); document.getElementById('txAmount').focus(); return; }
+  var note = document.getElementById('txNote').value.trim() || META[state.type].label;
+  var t = {id: state.nextId++, type: state.type, note: note, amount: amt};
+  if(state.type==='jual') t.hppPct = parseInt(document.getElementById('hppRange').value,10)||60;
+  if(state.type==='ambil'){ var c=calc(); if(amt > c.saldoUntung){ toast('⚠️ Untung di amplop kuning cuma '+fmt(Math.max(c.saldoUntung,0))+'. Jangan ambil dari amplop merah ya — itu uang modal!'); return; } }
+  state.txs.push(t);
+  document.getElementById('txAmount').value=''; document.getElementById('txNote').value='';
+  updateSplit(); render();
+  toast(state.type==='jual' ? '✅ Tersimpan! Uangnya sudah dibagi ke amplop merah & kuning.' : '✅ Tersimpan! '+META[state.type].label+' sudah dicatat.');
+}
+function delTx(id){ state.txs = state.txs.filter(function(t){return t.id!==id;}); render(); toast('Catatan dihapus.'); }
+function setFilter(f, btn){ state.filter=f; document.querySelectorAll('.chip').forEach(function(ch){ch.classList.remove('active');}); btn.classList.add('active'); renderList(); }
+function resetDay(){ if(!state.txs.length){ toast('Sudah kosong kok — tinggal isi modal pagimu lalu mulai catat 👍'); return; } state.txs=[]; render(); toast('Semua catatan dihapus. Sekarang mulai dari uangmu sendiri ya 💪'); document.getElementById('formCard').scrollIntoView({behavior:'smooth', block:'start'}); }
+function copyRekap(){
+  var txt = document.getElementById('rekapText');
+  txt.select();
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt.value).then(function(){ toast('📋 Rekap tersalin — tinggal tempel ke WhatsApp / catatan!'); }, function(){ document.execCommand('copy'); toast('📋 Rekap tersalin!'); }); }
+  else { document.execCommand('copy'); toast('📋 Rekap tersalin!'); }
+}
+var toastTimer;
+function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove('show');},3200); }
+document.getElementById('tglLabel').textContent = new Date().toLocaleDateString('id-ID',{weekday:'long', day:'numeric', month:'long', year:'numeric'});
+renderWeek(); updateSplit(); render();
+</script>
+</body>
+</html>

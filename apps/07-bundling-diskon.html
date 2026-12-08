@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Kalkulator Paket Bundling &amp; Diskon — Lapak Dapur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#D7261E; --red-dark:#9E1410; --yellow:#FFC530; --white:#FFFFFF; --charcoal:#1F1410;
+  --bg:#FFFFFF; --surface:#FFFFFF; --surface2:#FFF1EC; --surface3:#FFE9E2;
+  --text:#1F1410; --muted:#6B554B; --line:#F0DDD3; --green:#15803D; --green-bg:#DCFCE7;
+  --amber:#B45309; --amber-bg:#FEF3C7; --danger:#B91C1C; --danger-bg:#FEE2E2;
+  --radius:18px; --shadow:0 10px 30px rgba(31,20,16,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#171110; --surface:#241C1A; --surface2:#2E2320; --surface3:#3A1E1B; --text:#FFF6EE; --muted:#C9B4AA; --line:#3D2E2A; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Poppins',system-ui,sans-serif;font-size:17px;background:var(--bg);color:var(--text);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit}
+button,[role="button"],select,input:not([type=checkbox]){min-height:48px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;border-radius:6px}
+::selection{background:var(--yellow);color:#1F1410}
+input,textarea{caret-color:var(--red)}
+button,.chip,.tab{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+section[id]{scroll-margin-top:88px}
+h1,h2,h3,.lilita{font-family:'Lilita One',cursive;font-weight:400;letter-spacing:.02em}
+a{color:var(--red)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 48px}
+/* Header / logo */
+.topbar{position:sticky;top:0;z-index:20;background:var(--red);color:#fff;box-shadow:0 4px 18px rgba(158,20,16,.35)}
+.topbar-in{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-badge{width:48px;height:48px;background:#fff;border-radius:12px;display:grid;place-items:center;flex:0 0 auto}
+.logo-text{line-height:.95}
+.logo-text b{font-family:'Lilita One',cursive;font-weight:400;font-size:22px;display:block;letter-spacing:.02em}
+.logo-text span{font-size:11px;opacity:.92;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.top-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:999px;padding:10px 17px;font-size:15px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:48px}
+.pill.yellow{background:var(--yellow);color:#1F1410;border-color:var(--yellow)}
+.topbar .tagline{font-size:13.5px;font-weight:600;line-height:1.4;max-width:170px}
+@media(max-width:640px){.topbar .tagline{display:none}.top-actions .pill:not(.yellow){display:none}.topbar-in{flex-wrap:nowrap}}
+.hero{padding:26px 0 8px}
+.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.02;margin:0 0 10px;color:var(--red-dark)}
+@media(prefers-color-scheme:dark){.hero h1{color:#FF8A7A}}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p{margin:0;color:var(--muted);font-size:17px;line-height:1.7;max-width:720px}
+
+.layout{display:grid;grid-template-columns:1.55fr .95fr;gap:18px;align-items:start;margin-top:18px}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
+.card h2{margin:0 0 4px;font-size:26px;line-height:1.25;color:var(--text)}
+.card h3{margin:0 0 6px;font-size:19px}
+.sub{color:var(--muted);font-size:16px;line-height:1.65;margin:0 0 14px}
+.hint{color:var(--muted);font-size:14px;line-height:1.55;margin:6px 0 0}
+label{display:block;font-size:16px;font-weight:700;margin:14px 0 6px}
+input[type=text],input[type=number],select,textarea{width:100%;border:1.5px solid var(--line);background:var(--surface);color:var(--text);border-radius:12px;padding:14px;font-size:17px;outline:none}
+input.money{font-weight:700;font-size:18px;letter-spacing:.01em}
+input:focus,select:focus,textarea:focus{border-color:var(--red)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:560px){.row2,.row3{grid-template-columns:1fr}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.chip{border:1.5px solid var(--line);background:var(--surface2);color:var(--text);border-radius:999px;padding:12px 17px;font-size:15px;font-weight:600;cursor:pointer;min-height:52px}
+.chip:hover{border-color:var(--red);color:var(--red)}
+.chip.active{background:var(--red);color:#fff;border-color:var(--red)}
+.btn{border:0;border-radius:999px;padding:14px 22px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:16px;min-height:56px;text-decoration:none}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-dark)}
+.btn-yellow{background:var(--yellow);color:#1F1410}
+.btn-soft{background:var(--surface2);color:var(--text);border:1.5px solid var(--line)}
+.btn-ghost{background:transparent;color:var(--red);border:1.5px solid var(--red)}
+.btn-sm{padding:11px 17px;min-height:50px;font-size:15px}
+.btn-block{width:100%}
+/* Items */
+.item-row{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:var(--surface)}
+.item-head{display:flex;gap:8px;align-items:center}
+.item-head input{flex:1;min-width:0;font-weight:700}
+.del-btn{flex:0 0 auto;min-height:52px;padding:0 16px;border-radius:12px;border:1.5px solid #F0A49E;background:var(--danger-bg);color:var(--danger);font-weight:700;font-size:15px;cursor:pointer}
+.stepper{display:flex;gap:6px;align-items:stretch}
+.stepper button{flex:1 1 0;min-width:64px;min-height:56px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface2);color:var(--red);cursor:pointer;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:5px 2px}
+.stepper button .step-sym{font-size:23px;font-weight:800}
+.stepper button .step-word{font-size:11.5px;font-weight:700}
+.stepper input{text-align:center;flex:0 0 62px;font-weight:700}
+.item-grid{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:8px;margin-top:10px}
+@media(max-width:520px){.item-grid{grid-template-columns:1fr 1fr}.item-grid .qty{grid-column:span 2}}
+.item-grid label{margin:0 0 4px;font-size:14px;color:var(--muted);font-weight:600}
+.item-sub{font-size:14.5px;color:var(--muted);margin-top:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.item-sub b{color:var(--text)}
+/* Mode tabs */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--surface2);padding:6px;border-radius:14px}
+@media(max-width:520px){.tabs{grid-template-columns:1fr}}
+.tab{border:0;background:transparent;border-radius:10px;padding:12px 8px;font-weight:700;font-size:15.5px;cursor:pointer;color:var(--muted);min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.3}
+.tab small{font-size:12.5px;font-weight:600;color:var(--muted)}
+.tab svg{width:21px;height:21px;vertical-align:-4px;margin-right:3px}
+.btn svg{width:20px;height:20px;flex:0 0 auto}
+.slider-scale{display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted);font-weight:600;margin-top:-4px}
+.tab.active small{color:var(--red)}
+.tab.active{background:var(--surface);color:var(--red);box-shadow:0 3px 10px rgba(0,0,0,.08)}
+input[type=range]{width:100%;accent-color:var(--red);min-height:44px}
+.range-val{font-weight:800;color:var(--red)}
+/* Results */
+.result-hero{background:linear-gradient(135deg,#BE1A13,var(--red-dark));color:#fff;border-radius:16px;padding:18px;position:relative;overflow:hidden}
+.result-hero .label{font-size:14.5px;letter-spacing:.02em;font-weight:700}
+.result-hero .price{font-family:'Lilita One',cursive;font-size:46px;line-height:1;margin:4px 0}
+.result-hero .strike{font-size:15.5px}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:800}
+.badge-yellow{background:var(--yellow);color:#1F1410}
+.badge-white{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.layout>*,.kpi-grid>*,.item-grid>*,.row2>*,.row3>*,.tips>*,.quick-grid>*{min-width:0}
+.kpi{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:var(--surface);min-width:0}
+.kpi span{display:block;font-size:14px;color:var(--muted);font-weight:700}
+.kpi b{font-size:23px;display:block;margin-top:2px;overflow-wrap:anywhere}
+.kpi small{color:var(--muted);font-size:13.5px;line-height:1.45;display:block}
+.gauge{height:16px;background:var(--surface3);border-radius:999px;overflow:hidden;margin:8px 0 4px}
+.gauge-fill{height:100%;background:linear-gradient(90deg,var(--yellow),var(--red));border-radius:999px;transition:width .3s}
+.gauge-labels{display:flex;justify-content:space-between;gap:2px 8px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+/* Spanduk status besar di hasil */
+.status-banner{display:flex;gap:12px;align-items:flex-start;border-radius:16px;padding:15px 16px;border:2px solid;margin-bottom:14px;line-height:1.5}
+.status-banner .sb-icon{flex:0 0 auto;line-height:0}
+.status-banner .sb-icon svg{width:34px;height:34px;display:block}
+.status-banner b{display:block;font-size:19px;line-height:1.3}
+.status-banner small{display:block;font-size:14.5px;margin-top:2px}
+.status-banner.ok{background:var(--green-bg);border-color:#86EFAC;color:#14532D}
+.status-banner.warn{background:var(--amber-bg);border-color:#FCD34D;color:#78350F}
+.status-banner.danger{background:var(--danger-bg);border-color:#FCA5A5;color:#7F1D1D}
+@media(prefers-color-scheme:dark){.status-banner.ok{color:#BBF7D0}.status-banner.warn{color:#FDE68A}.status-banner.danger{color:#FECACA}}
+.alert{border-radius:14px;padding:14px 15px;font-size:15.5px;line-height:1.65;margin-top:12px;border:1.5px solid}
+.alert-danger{background:var(--danger-bg);border-color:#FCA5A5;color:#7F1D1D}
+.alert-warn{background:var(--amber-bg);border-color:#FCD34D;color:#78350F}
+.alert-ok{background:var(--green-bg);border-color:#86EFAC;color:#14532D}
+@media(prefers-color-scheme:dark){.alert-danger{color:#FECACA}.alert-warn{color:#FDE68A}.alert-ok{color:#BBF7D0}}
+.alert b{display:block;margin-bottom:2px}
+.breakdown{font-size:15.5px}
+.breakdown-row{display:flex;justify-content:space-between;gap:4px 12px;padding:9px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap}
+.breakdown-row span:last-child{text-align:right;margin-left:auto}
+.breakdown-row:last-child{border-bottom:0}
+.breakdown-row span{color:var(--muted)}
+.breakdown-row.total{font-weight:800;font-size:16.5px}.breakdown-row.total span{color:var(--text)}
+/* Promo preview */
+.promo-card{background:linear-gradient(160deg,#BE1A13,var(--red-dark));color:#fff;border-radius:16px;padding:18px;text-align:center;position:relative;overflow:hidden}
+.promo-card h3{color:var(--yellow);font-size:26px;margin:0 0 2px}
+.promo-card .items{font-size:15px;line-height:1.7}
+.promo-card .p-price{font-family:'Lilita One',cursive;font-size:36px;margin:8px 0 0}
+.promo-card .p-save{display:inline-block;background:var(--yellow);color:#1F1410;font-weight:800;font-size:13.5px;border-radius:999px;padding:5px 11px;margin-top:8px}
+textarea.promo-text{min-height:170px;line-height:1.65;font-size:16px;white-space:pre-wrap}
+.saved-item{border:1.5px solid var(--line);border-radius:14px;padding:13px;margin-bottom:10px}
+.saved-item-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.saved-item h4{margin:0;font-size:16px}
+.saved-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.saved-meta span{background:var(--surface2);border-radius:999px;padding:7px 11px;font-size:14px;font-weight:600}
+table.compare{width:100%;border-collapse:collapse;font-size:15px}
+table.compare th,table.compare td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.compare th{color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:640px){.compare-wrap{overflow:visible} table.compare thead{display:none} table.compare tr{display:block;border:1.5px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px} table.compare td{display:flex;justify-content:space-between;border:0;padding:5px 0} table.compare td:before{content:attr(data-l);font-weight:700;color:var(--muted)}}
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.tips{grid-template-columns:1fr}}
+.tip{border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--surface)}
+.tip h3{margin:0 0 4px;font-size:17.5px}.tip h3:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--yellow);margin-right:9px}.tip p{margin:0;color:var(--muted);font-size:15px;line-height:1.65}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);background:var(--charcoal);color:#fff;padding:13px 20px;border-radius:999px;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.footer-note{color:var(--muted);font-size:14.5px;line-height:1.7;text-align:center;margin-top:8px}
+.divider{height:1px;background:var(--line);margin:16px 0}
+.sticky-results{position:sticky;top:76px}
+@media(max-width:860px){.sticky-results{position:static}}
+.quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:560px){.quick-grid{grid-template-columns:repeat(3,1fr)}}
+/* Langkah-langkah */
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.steps a{display:inline-flex;align-items:center;gap:9px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:9px 18px 9px 10px;font-weight:700;font-size:15.5px;color:var(--text);text-decoration:none;min-height:52px;box-shadow:var(--shadow)}
+.steps a b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-family:'Lilita One',cursive;font-weight:400;font-size:17px;flex:0 0 auto}
+.steps a:hover{border-color:var(--red);color:var(--red)}
+/* Bilah hasil lengket di HP */
+.sticky-bar{display:none}
+@media(max-width:860px){
+  .sticky-bar{display:flex;align-items:center;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);border-top:2px solid var(--line);box-shadow:0 -8px 24px rgba(31,20,16,.12);padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateY(110%);transition:transform .25s ease}
+  .sticky-bar.show{transform:translateY(0)}
+  .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 112px)}
+  .sticky-bar .sb-info{flex:1;min-width:0;line-height:1.3}
+  .sticky-bar .sb-label{display:block;font-size:13px;color:var(--muted);font-weight:700}
+  .sticky-bar .sb-price{font-family:'Lilita One',cursive;font-size:24px;color:var(--red-dark)}
+  @media(prefers-color-scheme:dark){.sticky-bar .sb-price{color:#FF8A7A}}
+  .sticky-bar .sb-profit{display:block;font-size:14.5px;font-weight:700}
+  .action-row .btn{flex:1 1 100%}
+  .sticky-bar .btn{flex:0 0 auto}
+  .wrap{padding-bottom:120px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="logo" aria-label="Lapak Dapur">
+      <div class="logo-badge" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M6 18c0-5 3-9 7-9h22c4 0 7 4 7 9-2.5 0-4-1.2-5-3-1 1.8-2.7 3-5 3s-4-1.2-5-3c-1 1.8-2.7 3-5 3s-4-1.2-5-3c-1 1.8-2.7 3-5 3-2.3 0-4-1.2-5-3-1 1.8-2.5 3-6 3Z" fill="#D7261E"/><rect x="9" y="20" width="30" height="20" rx="4" fill="#D7261E"/><path d="M19 26v4c0 1 .7 2 1.6 2V38M17.5 26v3M21 26v3M29.5 26c-1.7 0-3 2-3 4.2 0 1.8 1 3 2.2 3.4V38h1.6V33.6c1.2-.4 2.2-1.6 2.2-3.4 0-2.2-1.3-4.2-3-4.2Z" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="logo-text"><b>Lapak<br>Dapur</b></div>
+      <span class="tagline">Aplikasi pendukung penjual makanan rumahan</span>
+    </div>
+    <nav class="top-actions">
+      <a class="pill yellow" href="#promo">Pesan Promo</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Kalkulator Paket <em>Bundling &amp; Diskon</em></h1>
+    <p>Gabungkan beberapa menu jadi satu paket — contohnya nasi + ayam + es teh — lalu tentukan harganya di sini. Kamu langsung tahu pembeli hemat berapa dan kamu untung berapa. Kalau harganya bikin rugi, muncul peringatan besar. Jadi kamu tidak salah pasang harga.</p>
+    <nav class="steps" aria-label="Langkah-langkah memakai kalkulator ini">
+      <a href="#isi-paket"><b>1</b> Isi menu paket</a>
+      <a href="#atur-harga"><b>2</b> Tentukan harga</a>
+      <a href="#hasil"><b>3</b> Lihat hasil &amp; promo</a>
+    </nav>
+  </section>
+
+  <div class="layout">
+    <!-- LEFT: BUILDER -->
+    <div>
+      <section class="card" id="isi-paket">
+        <h2>Langkah 1 · Tulis nama paketmu</h2>
+        <p class="sub">Boleh pilih contoh paket yang sudah jadi di bawah, atau tulis sendiri. Nama ini yang akan muncul di pesan promo nanti.</p>
+        <label for="pkgName">Nama paket</label>
+        <input type="text" id="pkgName" value="Paket Ayam Kenyang">
+        <label>Atau pilih contoh paket yang sudah jadi:</label>
+        <div class="chips" id="templateChips">
+          <button type="button" class="chip" data-tpl="kenyang">🍱 Paket Kenyang 1 Orang</button>
+          <button type="button" class="chip" data-tpl="berdua">💛 Paket Berdua</button>
+          <button type="button" class="chip" data-tpl="keluarga">👨‍👩‍👧 Paket Keluarga 4 Orang</button>
+          <button type="button" class="chip" data-tpl="hemat">💸 Paket Hemat Anak Kos</button>
+          <button type="button" class="chip" data-tpl="kantor">🧑‍💼 Paket Makan Siang Kantor</button>
+          <button type="button" class="chip" data-tpl="kosong">Mulai dari nol (kosongkan)</button>
+        </div>
+        <label for="pkgDesc">Kalimat promosi singkat (muncul di pesan promo)</label>
+        <input type="text" id="pkgDesc" value="Makan kenyang lengkap, cocok buat makan siang — tinggal pesan, langsung diantar.">
+        <a class="btn btn-soft btn-block" href="#isi-menu" style="margin-top:16px">Sudah — lanjut isi menu paket ↓</a>
+      </section>
+
+      <section class="card" id="isi-menu">
+        <h2>Langkah 2 · Isi menu di dalam paket</h2>
+        <p class="sub">Untuk tiap menu, isi dua angka:<br>
+        <b>Harga jual biasa</b> = harga kalau orang membeli menu itu saja, tidak pakai paket.<br>
+        <b>Modal (HPP)</b> = uang yang kamu keluarkan untuk membuat 1 porsi menu itu — bahan-bahannya saja. Dari angka modal inilah kelihatan kamu untung atau rugi, jadi jangan dikosongkan ya.</p>
+        <div id="itemsList"></div>
+        <button type="button" class="btn btn-red btn-block" id="btnAddItem">+ Tambah menu lain ke paket</button>
+        <label style="margin-top:16px">Tambah cepat — ketuk menu contoh di bawah ini:</label>
+        <div class="quick-grid" id="quickAdd"></div>
+        <p class="sub" style="margin-top:10px">Menu contoh di atas hanya contoh angka — ganti nama, harga jual, dan modalnya dengan menu jualanmu sendiri.</p>
+        <a class="btn btn-soft btn-block" href="#atur-harga">Sudah — lanjut tentukan harga paket ↓</a>
+      </section>
+
+      <section class="card" id="atur-harga">
+        <h2>Langkah 3 · Tentukan harga paket</h2>
+        <p class="sub">Pilih salah satu cara yang paling gampang buatmu. Cara yang lain akan ikut terhitung sendiri — kamu cukup isi satu saja.</p>
+        <div class="tabs" role="tablist" aria-label="Cara menentukan harga paket">
+          <button type="button" class="tab active" data-mode="price" role="tab" aria-selected="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>Tulis harga sendiri</span><small>paling gampang</small></button>
+          <button type="button" class="tab" data-mode="discount" role="tab" aria-selected="false"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.6 2.6 21.4 11.4a2 2 0 0 1 0 2.8l-7.2 7.2a2 2 0 0 1-2.8 0L2.6 12.6A2 2 0 0 1 2 11.2V4a2 2 0 0 1 2-2h7.2a2 2 0 0 1 1.4.6Z"/><circle cx="7.5" cy="7.5" r="1.4" fill="currentColor" stroke="none"/></svg>Pakai diskon %</span><small>potongan dari harga satu-satu</small></button>
+          <button type="button" class="tab" data-mode="margin" role="tab" aria-selected="false"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg>Pakai target untung</span><small>harga dihitung otomatis</small></button>
+        </div>
+
+        <div id="panel-price">
+          <label for="inpPrice">Harga paket yang mau kamu jual (Rp)</label>
+          <input type="text" class="money" id="inpPrice" value="29.000" inputmode="numeric" autocomplete="off">
+          <p class="hint">Tulis angkanya saja, tanpa “Rp” — titik ribuan muncul sendiri. Contoh: 29000 artinya Rp29.000.</p>
+          <label>Atau geser-geser untuk coba harga lain: <span class="range-val" id="priceRangeVal">Rp29.000</span></label>
+          <input type="range" id="rangePrice" min="0" max="100000" step="500" value="29000">
+          <div class="action-row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+            <button type="button" class="btn btn-soft btn-sm" data-round="500">Bulatkan ke 500 terdekat</button>
+            <button type="button" class="btn btn-soft btn-sm" data-round="1000">Bulatkan ke 1.000 terdekat</button>
+            <button type="button" class="btn btn-soft btn-sm" data-round="900">Harga cantik …900 (mis. 29.900)</button>
+          </div>
+        </div>
+
+        <div id="panel-discount" hidden>
+          <label for="rangeDiscount">Diskon untuk pembeli: <span class="range-val" id="discVal">12%</span></label>
+          <input type="range" id="rangeDiscount" min="0" max="70" step="1" value="12" aria-describedby="discHelp">
+          <div class="slider-scale" aria-hidden="true"><span>0% · tanpa diskon</span><span>70% · diskon besar</span></div>
+          <p class="sub" id="discHelp" style="margin-top:8px">Geser untuk memilih berapa persen potongan harga untuk pembeli. Contoh: harga satu-satu Rp33.000, diskon 12% → harga paket jadi sekitar Rp29.000.</p>
+        </div>
+
+        <div id="panel-margin" hidden>
+          <label for="rangeMargin">Target untung dari harga jual: <span class="range-val" id="marginVal">31%</span></label>
+          <input type="range" id="rangeMargin" min="5" max="70" step="1" value="31" aria-describedby="marginHelp">
+          <div class="slider-scale" aria-hidden="true"><span>5% · untung kecil</span><span>70% · untung besar</span></div>
+          <p class="sub" id="marginHelp" style="margin-top:8px">Target untung (disebut juga “margin”) = bagian dari harga jual yang menjadi keuntunganmu. Contoh: harga jual Rp10.000 dan target untung 30%, berarti untungmu Rp3.000 dari tiap paket — itu sebelum dipotong gas, kemasan, dan biaya lain.</p>
+        </div>
+        <a class="btn btn-red btn-block" href="#hasil" style="margin-top:16px">Lihat Hasil Hitungan ↓</a>
+      </section>
+
+      <section class="card">
+        <h2>Coba hitung: kalau laku segini, untungnya berapa?</h2>
+        <p class="sub">Isi perkiraan penjualanmu, nanti kelihatan uang masuk dan untungnya per hari dan per bulan.</p>
+        <div class="row2">
+          <div><label for="simQty">Berapa paket laku dalam 1 hari?</label><input type="number" id="simQty" min="0" step="1" value="15" inputmode="numeric"></div>
+          <div><label for="simDays">Berapa hari jualan dalam 1 bulan?</label><input type="number" id="simDays" min="1" max="31" step="1" value="26" inputmode="numeric"></div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><span>Uang masuk / hari</span><b id="simDayRev">—</b><small id="simDayQty">—</small></div>
+          <div class="kpi"><span>Untung / hari</span><b id="simDayProfit">—</b><small>Dari paket ini saja</small></div>
+          <div class="kpi"><span>Uang masuk / bulan</span><b id="simMonthRev">—</b><small id="simMonthQty">—</small></div>
+          <div class="kpi"><span>Untung / bulan</span><b id="simMonthProfit" style="color:var(--green)">—</b><small>Belum dipotong ongkir, gas, dan biaya lain di luar modal bahan</small></div>
+        </div>
+      </section>
+
+      <section class="card" id="promo">
+        <h2>Pesan promo siap kirim ke WhatsApp</h2>
+        <p class="sub">Pesan di bawah ini terisi sendiri dari paket yang kamu buat. Tinggal salin, lalu tempel di WhatsApp — buat broadcast, status, atau grup.</p>
+        <div class="promo-card" aria-label="Preview kartu promo">
+          <h3 id="promoName">Paket Ayam Kenyang</h3>
+          <div class="items" id="promoItems">—</div>
+          <div class="p-price"><s id="promoNormal" style="font-size:18px;opacity:.95;font-family:Poppins,sans-serif;font-weight:600">Rp33.000</s> <span id="promoPrice">Rp29.000</span></div>
+          <span class="p-save" id="promoSave">Hemat Rp4.000</span>
+        </div>
+        <label for="promoText">Isi pesan promo (boleh kamu ubah dulu sebelum disalin)</label>
+        <textarea id="promoText" class="promo-text"></textarea>
+        <div class="action-row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <button type="button" class="btn btn-red" id="btnCopyPromo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Salin pesan promo</button>
+          <button type="button" class="btn btn-soft" id="btnRefreshPromo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>Perbarui dari hitungan terbaru</button>
+          <button type="button" class="btn btn-yellow" id="btnSavePkg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg>Simpan paket ini untuk dibandingkan</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Paket yang sudah kamu simpan</h2>
+        <p class="sub">Kamu bisa menyimpan beberapa versi paket, lalu membandingkan mana yang untungnya paling aman. Catatan: paket tersimpan hanya selama halaman ini terbuka — kalau halaman ditutup, daftarnya hilang.</p>
+        <div id="savedList"><p class="sub" style="margin:0">Belum ada paket yang disimpan. Atur paket di atas, lalu tekan tombol “Simpan paket ini untuk dibandingkan”.</p></div>
+        <div class="compare-wrap" id="compareWrap"></div>
+      </section>
+    </div>
+
+    <!-- RIGHT: RESULTS -->
+    <div class="sticky-results">
+      <section class="card" id="hasil" style="padding:14px">
+        <h2 style="margin-bottom:2px">Hasil hitunganmu</h2>
+        <p class="sub" style="margin-bottom:12px">Angka ini berubah sendiri setiap kamu mengubah isi paket atau harga di sebelah kiri.</p>
+        <div class="status-banner ok" id="statusBanner" role="status"><span class="sb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg></span><span><b>AMAN — Untung Rp13.700 per paket</b><small>Pembeli hemat Rp4.000, kamu tetap untung. Paket ini siap dijual.</small></span></div>
+        <div class="result-hero">
+          <div class="label">Harga paket yang kamu jual</div>
+          <div class="price" id="rPrice">Rp29.000</div>
+          <div class="strike">Kalau beli satu-satu: <s id="rNormal">Rp33.000</s></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+            <span class="badge badge-yellow" id="rDiscBadge">Diskon 12%</span>
+            <span class="badge badge-white" id="rSaveBadge">Pembeli hemat Rp4.000</span>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><span>Modal semua menu (HPP)</span><b id="rCost">Rp20.000</b><small>Uang yang kamu keluarkan untuk membuat 1 paket</small></div>
+          <div class="kpi"><span>Untungmu per paket</span><b id="rProfit">Rp9.000</b><small>Harga paket dikurangi modal</small></div>
+          <div class="kpi"><span>Bagian untung (margin)</span><b id="rMargin">31%</b><small>Dari tiap Rp10.000 harga jual, segini yang jadi untung</small></div>
+          <div class="kpi"><span>Untung dibanding modal (markup)</span><b id="rMarkup">45%</b><small>Untungmu dibandingkan uang modal yang keluar</small></div>
+        </div>
+
+        <div style="margin-top:14px">
+          <div style="display:flex;justify-content:space-between;font-size:14.5px;font-weight:700"><span>Apakah untungmu aman?</span><span id="gaugeText">Aman</span></div>
+          <div class="gauge"><div class="gauge-fill" id="gaugeFill" style="width:31%"></div></div>
+          <div class="gauge-labels"><span>0% · Rugi</span><span>15% · Tipis</span><span>30% · Aman</span><span>50%+ · Sangat aman</span></div>
+        </div>
+
+        <div id="alertBox"></div>
+
+        <div class="divider"></div>
+        <h3>Rincian hitungannya</h3>
+        <div class="breakdown" id="breakdown"></div>
+
+        <div class="divider"></div>
+        <h3>Menu yang modalnya paling besar</h3>
+        <div class="breakdown" id="contrib"></div>
+        <p class="sub" style="margin-top:10px;margin-bottom:0">Menu dengan modal paling besar paling menentukan untungmu. Kalau mau untung lebih besar, mulai dari menu itu: kurangi porsinya sedikit, ganti bahan yang lebih murah, atau naikkan harga paket.</p>
+      </section>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>Tips bikin paket yang tetap untung</h2>
+    <p class="sub">Membuat paket bukan cuma soal memberi diskon. Tujuannya: pembeli belanja lebih banyak, tapi untungmu tidak ikut terkikis.</p>
+    <div class="tips">
+      <div class="tip"><h3>Pasangkan menu laris + pelengkap yang modalnya kecil</h3><p>Menu paling laris jadi penarik pembeli. Pelengkapnya pilih yang modalnya kecil (kerupuk, es teh, sambal ekstra). Pembeli merasa dapat banyak, modalmu hanya bertambah sedikit.</p></div>
+      <div class="tip"><h3>Diskon 10–20% itu paling pas</h3><p>Di bawah 10%, potongannya kurang terasa buat pembeli. Di atas 30%, untungmu biasanya mulai terkikis — kecuali memang untuk menghabiskan stok yang kalau tidak laku akan terbuang.</p></div>
+      <div class="tip"><h3>Jaga untung minimal 20–25% dari harga jual</h3><p>Modal di kalkulator ini baru modal bahan saja. Masih ada gas, kemasan, dan tenagamu. Kalau bagian untung di bawah 15%, biasanya terasa “jualan ramai tapi uangnya nggak kelihatan”.</p></div>
+      <div class="tip"><h3>Paket keluarga = satu pesanan bernilai besar</h3><p>Satu pesanan keluarga nilainya 3–4 kali pesanan satuan, tapi ongkir dan chat-nya tetap satu kali. Ini cara paling cepat menaikkan uang masuk harian tanpa menambah jumlah chat.</p></div>
+      <div class="tip"><h3>Beri batas waktu &amp; jumlah</h3><p>“Hanya Jumat–Minggu” atau “hanya 10 paket per hari” membuat promo terasa istimewa, sekaligus melindungi dapurmu dari pesanan promo yang kebanyakan.</p></div>
+      <div class="tip"><h3>Pakai harga cantik …900</h3><p>Rp29.900 terasa jauh lebih murah daripada Rp30.000, padahal selisihnya hanya Rp100. Tombol “Harga cantik …900” di Langkah 3 membantumu mencobanya.</p></div>
+    </div>
+  </section>
+
+  <p class="footer-note">Kalkulator Paket Bundling &amp; Diskon — aplikasi pendukung Lapak Dapur untuk penjual makanan rumahan.<br>Semua hitungan berjalan di halaman ini. Isi modal (HPP) dengan angka yang sebenarnya — angka yang jujur membuat keputusanmu aman.</p>
+</main>
+
+<div class="sticky-bar" id="stickyBar">
+  <div class="sb-info">
+    <span class="sb-label">Harga paket</span>
+    <span class="sb-price" id="sbPrice">Rp29.000</span>
+    <span class="sb-profit" id="sbProfit">Untung Rp13.700 · Aman</span>
+  </div>
+  <a class="btn btn-yellow" href="#hasil">Lihat Hasil</a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var fmt = new Intl.NumberFormat('id-ID');
+  function rp(n){ if(!isFinite(n)) n=0; return 'Rp' + fmt.format(Math.round(n)); }
+  function pct(n){ if(!isFinite(n)) n=0; return (Math.round(n*10)/10).toString().replace('.',',') + '%'; }
+  function num(v){ var n = parseFloat(String(v).replace(/\./g,'').replace(',','.').replace(/[^\d.-]/g,'')); return isNaN(n)?0:n; }
+  function fmtInput(n){ if(!isFinite(n)) n=0; return fmt.format(Math.round(n)); }
+  function rangeMax(){ return parseFloat($('rangePrice').max)||100000; }
+  function $(id){ return document.getElementById(id); }
+  function toast(msg){ var t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove('show')},2600); }
+
+  var uid = 0;
+  function mkItem(name, price, cost, qty){ uid++; return {id:uid, name:name, price:price, cost:cost, qty:qty||1}; }
+
+  var TEMPLATES = {
+    kenyang: { name:'Paket Ayam Kenyang', desc:'Makan kenyang lengkap, cocok buat makan siang — tinggal pesan, langsung diantar.', price:29000, items:[ mkItem('Nasi Putih',5000,2000,1), mkItem('Ayam Bakar Madu',18000,9500,1), mkItem('Sambal Terasi + Lalapan',3000,1200,1), mkItem('Es Teh Manis',5000,1800,1), mkItem('Kerupuk',2000,800,1) ] },
+    berdua: { name:'Paket Berdua Hemat', desc:'Buat berdua, lebih hemat daripada pesan satuan. Cocok buat pasangan atau teman kantor.', price:52000, items:[ mkItem('Nasi Putih',5000,2000,2), mkItem('Ayam Geprek',15000,8000,2), mkItem('Telur Dadar',6000,3000,1), mkItem('Es Teh Manis',5000,1800,2), mkItem('Tahu + Tempe Goreng',8000,3500,1) ] },
+    keluarga: { name:'Paket Keluarga 4 Orang', desc:'Satu paket buat sekeluarga — nggak perlu masak, nggak perlu pesan berkali-kali.', price:99000, items:[ mkItem('Nasi Putih',5000,2000,4), mkItem('Ayam Goreng Utuh (potong 8)',55000,32000,1), mkItem('Sayur Asem',12000,5000,1), mkItem('Sambal + Lalapan',5000,2000,1), mkItem('Es Teh Manis',5000,1800,4), mkItem('Kerupuk Kaleng Kecil',8000,4000,1) ] },
+    hemat: { name:'Paket Hemat Anak Kos', desc:'Kenyang, enak, dan ramah di kantong akhir bulan.', price:15000, items:[ mkItem('Nasi Putih Porsi Besar',6000,2500,1), mkItem('Telur Balado',7000,3500,1), mkItem('Mie Goreng',8000,3800,1), mkItem('Es Teh Manis',4000,1500,1) ] },
+    kantor: { name:'Paket Makan Siang Kantor', desc:'Pesan bareng sekantor, satu kali antar, semua kebagian.', price:27000, items:[ mkItem('Nasi Putih',5000,2000,1), mkItem('Rendang Sapi (1 potong)',20000,12000,1), mkItem('Sayur Daun Singkong',5000,2000,1), mkItem('Sambal Hijau',2000,800,1), mkItem('Buah Potong',5000,2500,1) ] },
+    kosong: { name:'Paket Baru', desc:'', price:0, items:[ mkItem('',0,0,1) ] }
+  };
+  var QUICK = [
+    {name:'Nasi Putih', price:5000, cost:2000, emoji:'🍚'},
+    {name:'Ayam Bakar', price:18000, cost:9500, emoji:'🍗'},
+    {name:'Ayam Geprek', price:15000, cost:8000, emoji:'🌶️'},
+    {name:'Rendang Sapi', price:20000, cost:12000, emoji:'🥘'},
+    {name:'Telur Balado', price:7000, cost:3500, emoji:'🥚'},
+    {name:'Mie Goreng', price:12000, cost:5500, emoji:'🍜'},
+    {name:'Sayur / Tumisan', price:8000, cost:3500, emoji:'🥗'},
+    {name:'Es Teh Manis', price:5000, cost:1800, emoji:'🧃'},
+    {name:'Kerupuk', price:2000, cost:800, emoji:'🍘'}
+  ];
+
+  var state = {
+    items: [],
+    mode: 'price',
+    price: 29000,
+    discount: 12,
+    margin: 31,
+    saved: []
+  };
+
+  function loadTemplate(key){
+    var t = TEMPLATES[key]; if(!t) return;
+    // deep copy with fresh ids
+    state.items = t.items.map(function(it){ return mkItem(it.name, it.price, it.cost, it.qty); });
+    state.price = t.price; state.mode='price';
+    $('pkgName').value = t.name; $('pkgDesc').value = t.desc;
+    $('inpPrice').value = fmtInput(t.price); $('rangePrice').value = t.price;
+    setMode('price');
+    renderItems(); recalc(true);
+    toast('Template “'+t.name+'” dimuat — tinggal sesuaikan angkanya.');
+  }
+
+  /* ---------- Items UI ---------- */
+  function renderItems(){
+    var box = $('itemsList'); box.innerHTML='';
+    state.items.forEach(function(it, idx){
+      var div = document.createElement('div'); div.className='item-row';
+      div.innerHTML =
+        '<div class="item-head"><input type="text" data-f="name" data-id="'+it.id+'" value="'+escapeHtml(it.name)+'" placeholder="Nama menu, contoh: Ayam Bakar" aria-label="Nama menu">' +
+        '<button type="button" class="del-btn" data-del="'+it.id+'" aria-label="Hapus menu ini dari paket">Hapus</button></div>' +
+        '<div class="item-grid">' +
+          '<div><label>Harga jual biasa (Rp)</label><input type="text" class="money" inputmode="numeric" autocomplete="off" data-f="price" data-id="'+it.id+'" value="'+fmtInput(it.price)+'"></div>' +
+          '<div><label>Modal 1 porsi / HPP (Rp)</label><input type="text" class="money" inputmode="numeric" autocomplete="off" data-f="cost" data-id="'+it.id+'" value="'+fmtInput(it.cost)+'"></div>' +
+          '<div class="qty"><label>Jumlah porsi</label><div class="stepper"><button type="button" data-step="-1" data-id="'+it.id+'" aria-label="Kurangi jumlah porsi"><span class="step-sym">−</span><span class="step-word">Kurang</span></button><input type="number" min="0" step="1" inputmode="numeric" data-f="qty" data-id="'+it.id+'" value="'+it.qty+'" aria-label="Jumlah porsi"><button type="button" data-step="1" data-id="'+it.id+'" aria-label="Tambah jumlah porsi"><span class="step-sym">+</span><span class="step-word">Tambah</span></button></div></div>' +
+        '</div>' +
+        '<div class="item-sub"><span>Total harga jual <b data-sub-normal="'+it.id+'">—</b></span><span>Total modal <b data-sub-cost="'+it.id+'">—</b></span></div>';
+      box.appendChild(div);
+    });
+    box.querySelectorAll('input').forEach(function(inp){
+      inp.addEventListener('input', function(){
+        var id = +inp.getAttribute('data-id'), f = inp.getAttribute('data-f');
+        var it = state.items.find(function(x){return x.id===id}); if(!it) return;
+        if(f==='name') it.name = inp.value; else it[f] = Math.max(0, num(inp.value));
+        recalc(false);
+      });
+      inp.addEventListener('blur', function(){
+        var f = inp.getAttribute('data-f');
+        if(f==='price' || f==='cost') inp.value = fmtInput(num(inp.value));
+      });
+    });
+    box.querySelectorAll('[data-del]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var id = +btn.getAttribute('data-del');
+        state.items = state.items.filter(function(x){return x.id!==id});
+        if(state.items.length===0) state.items.push(mkItem('',0,0,1));
+        renderItems(); recalc(true);
+      });
+    });
+    box.querySelectorAll('[data-step]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var id = +btn.getAttribute('data-id'), step = +btn.getAttribute('data-step');
+        var it = state.items.find(function(x){return x.id===id}); if(!it) return;
+        it.qty = Math.max(0, it.qty + step);
+        var inp = box.querySelector('input[data-f="qty"][data-id="'+id+'"]'); if(inp) inp.value = it.qty;
+        recalc(false);
+      });
+    });
+  }
+  function escapeHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+
+  function renderQuick(){
+    var q = $('quickAdd'); q.innerHTML='';
+    QUICK.forEach(function(m){
+      var b=document.createElement('button'); b.type='button'; b.className='chip'; b.style.textAlign='left';
+      b.textContent = m.emoji+' '+m.name+' · '+rp(m.price);
+      b.addEventListener('click', function(){
+        // if last item is empty placeholder, replace it
+        var last = state.items[state.items.length-1];
+        if(last && !last.name && last.price===0 && last.cost===0){ last.name=m.name; last.price=m.price; last.cost=m.cost; }
+        else state.items.push(mkItem(m.name, m.price, m.cost, 1));
+        renderItems(); recalc(true); toast(m.name+' ditambahkan ke paket.');
+      });
+      q.appendChild(b);
+    });
+  }
+
+  /* ---------- Mode ---------- */
+  function setMode(mode){
+    state.mode = mode;
+    document.querySelectorAll('.tab').forEach(function(t){ var on = t.getAttribute('data-mode')===mode; t.classList.toggle('active', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    $('panel-price').hidden = mode!=='price';
+    $('panel-discount').hidden = mode!=='discount';
+    $('panel-margin').hidden = mode!=='margin';
+  }
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click', function(){
+      var m = t.getAttribute('data-mode');
+      if(m==='discount') state.discount = num($('rangeDiscount').value);
+      if(m==='margin') state.margin = Math.max(1, num($('rangeMargin').value));
+      setMode(m); recalc(true);
+    });
+  });
+  document.querySelectorAll('#templateChips .chip').forEach(function(c){
+    c.addEventListener('click', function(){ loadTemplate(c.getAttribute('data-tpl')); });
+  });
+  $('btnAddItem').addEventListener('click', function(){ state.items.push(mkItem('',0,0,1)); renderItems(); recalc(false); var inputs=$('itemsList').querySelectorAll('input[data-f="name"]'); if(inputs.length) inputs[inputs.length-1].focus(); });
+
+  $('inpPrice').addEventListener('input', function(){ state.price = Math.max(0, num(this.value)); $('rangePrice').value = Math.min(rangeMax(), state.price); recalc(false); });
+  $('inpPrice').addEventListener('blur', function(){ this.value = fmtInput(num(this.value)); });
+  $('rangePrice').addEventListener('input', function(){ state.price = num(this.value); $('inpPrice').value = fmtInput(state.price); recalc(false); });
+  $('rangeDiscount').addEventListener('input', function(){ state.discount = num(this.value); recalc(false); });
+  $('rangeMargin').addEventListener('input', function(){ state.margin = num(this.value); recalc(false); });
+  document.querySelectorAll('[data-round]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var kind=b.getAttribute('data-round'); var totals=totalsOf(); var p=currentPrice(totals);
+      if(kind==='900'){ p = Math.floor(p/1000)*1000 - 100; if(p<0) p=900; }
+      else { var step=+kind; p = Math.round(p/step)*step; }
+      state.mode='price'; setMode('price'); state.price=p; $('inpPrice').value=fmtInput(p); $('rangePrice').value=Math.min(rangeMax(),p); recalc(true); toast('Harga paket dibulatkan jadi '+rp(p));
+    });
+  });
+  ['simQty','simDays','pkgName','pkgDesc'].forEach(function(id){ $(id).addEventListener('input', function(){ recalc(false); }); });
+
+  /* ---------- Calc ---------- */
+  function totalsOf(){
+    var normal=0, cost=0, count=0;
+    state.items.forEach(function(it){ normal += it.price*it.qty; cost += it.cost*it.qty; count += it.qty; });
+    return {normal:normal, cost:cost, count:count};
+  }
+  function currentPrice(t){
+    if(state.mode==='discount'){ return Math.round(t.normal * (1 - state.discount/100) / 100) * 100; }
+    if(state.mode==='margin'){ var m=Math.min(90, Math.max(1, state.margin)); return t.cost>0 ? Math.round(t.cost / (1 - m/100) / 100) * 100 : 0; }
+    return state.price;
+  }
+
+  function recalc(updatePromo){
+    var t = totalsOf();
+    var price = currentPrice(t);
+    if(state.mode==='price'){ state.price = price; }
+    var profit = price - t.cost;
+    var margin = price>0 ? profit/price*100 : 0;
+    var markup = t.cost>0 ? profit/t.cost*100 : 0;
+    var disc = t.normal>0 ? (t.normal-price)/t.normal*100 : 0;
+    var save = t.normal - price;
+
+    // slider harga mengikuti total isi paket — paket besar tidak mentok di 100.000
+    var rpEl = $('rangePrice');
+    var newMax = Math.max(100000, Math.ceil((t.normal * 1.25) / 1000) * 1000);
+    if(parseFloat(rpEl.max) !== newMax){ rpEl.max = newMax; if(state.mode==='price') rpEl.value = Math.min(newMax, state.price); }
+
+    // sync derived inputs display
+    $('priceRangeVal').textContent = rp(state.price);
+    $('discVal').textContent = pct(state.mode==='discount' ? state.discount : disc);
+    $('marginVal').textContent = pct(state.mode==='margin' ? state.margin : margin);
+    // When in price mode, reflect implied discount/margin in the other sliders for when user switches
+    if(state.mode==='price'){ $('rangeDiscount').value = Math.max(0, Math.min(70, disc)); $('rangeMargin').value = Math.max(5, Math.min(70, margin)); }
+
+    $('rPrice').textContent = rp(price);
+    $('rNormal').textContent = rp(t.normal);
+    $('rCost').textContent = rp(t.cost);
+    $('rProfit').textContent = rp(profit);
+    $('rProfit').style.color = profit<0 ? 'var(--danger)' : 'var(--green)';
+    $('rMargin').textContent = pct(margin);
+    $('rMargin').style.color = margin<0 ? 'var(--danger)' : (margin<15 ? 'var(--amber)' : 'var(--green)');
+    $('rMarkup').textContent = pct(markup);
+    $('rDiscBadge').textContent = 'Diskon ' + pct(Math.max(0,disc));
+    $('rSaveBadge').textContent = save>=0 ? 'Pembeli hemat ' + rp(save) : 'Lebih mahal ' + rp(-save) + ' dari satuan!';
+
+    var gf = $('gaugeFill'); gf.style.width = Math.max(0, Math.min(100, margin)) + '%';
+    $('gaugeText').textContent = margin<0 ? 'Rugi' : margin<15 ? 'Tipis — hati-hati' : margin<30 ? 'Cukup aman' : margin<50 ? 'Aman' : 'Sangat aman';
+    $('gaugeText').style.color = margin<0 ? 'var(--danger)' : margin<15 ? 'var(--amber)' : 'var(--green)';
+
+    // spanduk status besar: untung / tipis / rugi, langsung kelihatan
+    var SVG_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg>';
+    var SVG_WARN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>';
+    var SVG_DANGER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="m9 9 6 6"/><path d="m15 9-6 6"/></svg>';
+    var banner = $('statusBanner'), bCls, bIcon, bTitle, bBody;
+    if(t.normal===0){ bCls='warn'; bIcon=SVG_WARN; bTitle='Paketnya masih kosong'; bBody='Isi menu dulu di Langkah 2 — nanti untung atau ruginya langsung kelihatan di sini.'; }
+    else if(profit<0){ bCls='danger'; bIcon=SVG_DANGER; bTitle='RUGI ' + rp(-profit) + ' setiap 1 paket terjual!'; bBody='Harga paketmu di bawah modal. Naikkan harga paketnya dulu sebelum dijual.'; }
+    else if(price===t.cost){ bCls='warn'; bIcon=SVG_WARN; bTitle='Untungmu Rp0 — harga sama dengan modal'; bBody='Belum termasuk gas, kemasan, dan tenagamu. Naikkan harga sedikit ya.'; }
+    else if(margin<15){ bCls='warn'; bIcon=SVG_WARN; bTitle='Untung tipis: ' + rp(profit) + ' per paket'; bBody='Untung di bawah 15% gampang habis untuk gas & kemasan. Coba naikkan harga sedikit.'; }
+    else { bCls='ok'; bIcon=SVG_OK; bTitle='AMAN — Untung ' + rp(profit) + ' per paket'; bBody='Pembeli hemat ' + rp(Math.max(0,save)) + ', kamu tetap untung. Paket ini siap dijual.'; }
+    banner.className = 'status-banner ' + bCls;
+    banner.innerHTML = '<span class="sb-icon">' + bIcon + '</span><span><b>' + bTitle + '</b><small>' + bBody + '</small></span>';
+
+    // bilah hasil lengket (HP)
+    $('sbPrice').textContent = rp(price);
+    var sb = $('sbProfit');
+    if(profit < 0){ sb.textContent = 'RUGI ' + rp(-profit) + ' per paket!'; sb.style.color = 'var(--danger)'; }
+    else if(margin < 15){ sb.textContent = 'Untung ' + rp(profit) + ' · Tipis, hati-hati'; sb.style.color = 'var(--amber)'; }
+    else { sb.textContent = 'Untung ' + rp(profit) + ' · Aman'; sb.style.color = 'var(--green)'; }
+
+    // subtotals per item
+    state.items.forEach(function(it){
+      var a=document.querySelector('[data-sub-normal="'+it.id+'"]'); if(a) a.textContent = rp(it.price*it.qty);
+      var b=document.querySelector('[data-sub-cost="'+it.id+'"]'); if(b) b.textContent = rp(it.cost*it.qty);
+    });
+
+    // alerts
+    var alerts=[];
+    if(t.normal===0){ alerts.push({cls:'alert-warn', title:'Paketnya masih kosong', body:'Tambahkan menu dulu di Langkah 2 dan isi harga jual biasa + modalnya — baru hitungannya muncul di sini.'}); }
+    else if(price < t.cost){ alerts.push({cls:'alert-danger', title:'Hati-hati: harga paket di bawah modal — kamu RUGI '+rp(-profit)+' setiap menjual 1 paket!', body:'Naikkan harga paket minimal jadi '+rp(t.cost)+' supaya tidak rugi. Atau kurangi isi paketnya.'}); }
+    else if(price === t.cost){ alerts.push({cls:'alert-warn', title:'Harga paket sama persis dengan modal — untungmu Rp0', body:'Itu belum termasuk gas, kemasan, dan tenagamu. Naikkan harga sedikit, atau kurangi isi paketnya.'}); }
+    else if(margin < 15){ alerts.push({cls:'alert-warn', title:'Untungmu tipis: hanya '+pct(margin)+' dari harga jual', body:'Untung di bawah 15% biasanya habis untuk gas, kemasan, dan biaya tak terduga. Coba naikkan harga ke sekitar '+rp(Math.round(t.cost/0.75/500)*500)+' supaya bagian untungmu jadi ±25%.'}); }
+    else if(disc > 35){ alerts.push({cls:'alert-warn', title:'Diskonnya besar: '+pct(disc), body:'Pembeli pasti senang, tapi pastikan diskon sebesar ini hanya untuk menghabiskan stok — jangan jadi harga seterusnya.'}); }
+    else { alerts.push({cls:'alert-ok', title:'Paket ini aman', body:'Bagian untungmu '+pct(margin)+' dari harga jual, dengan diskon '+pct(Math.max(0,disc))+' untuk pembeli. Pembeli hemat '+rp(Math.max(0,save))+', dan kamu tetap untung '+rp(profit)+' setiap paket terjual.'}); }
+    if(t.cost===0 && t.normal>0){ alerts.push({cls:'alert-warn', title:'Modal (HPP) belum diisi', body:'Untung belum bisa dihitung dengan benar karena modalnya masih Rp0. Isi modal tiap menu dulu ya, di Langkah 2.'}); }
+    if(disc < 0){ alerts.push({cls:'alert-danger', title:'Harga paket lebih mahal daripada beli satu-satu!', body:'Pembeli pasti memilih beli satu-satu. Turunkan harga paket sampai di bawah '+rp(t.normal)+'.'}); }
+    $('alertBox').innerHTML = alerts.map(function(a){ return '<div class="alert '+a.cls+'"><b>'+a.title+'</b>'+a.body+'</div>'; }).join('');
+
+    // breakdown
+    $('breakdown').innerHTML =
+      row('Harga kalau beli satu-satu', rp(t.normal)) +
+      row('Potongan harga untuk pembeli', (save>=0?'− ':'+ ') + rp(Math.abs(save)) + ' ('+pct(Math.abs(disc))+')') +
+      row('Harga paket', rp(price)) +
+      row('Modal semua menu', '− ' + rp(t.cost)) +
+      '<div class="breakdown-row total"><span>Untungmu per paket</span><span>'+rp(profit)+'</span></div>';
+
+    // contribution
+    var contribHtml='';
+    state.items.filter(function(it){return it.qty>0;}).forEach(function(it){
+      var share = t.cost>0 ? (it.cost*it.qty)/t.cost*100 : 0;
+      contribHtml += '<div class="breakdown-row"><span>'+escapeHtml(it.name||'(belum ada nama)')+' ×'+it.qty+'</span><span>Modal '+rp(it.cost*it.qty)+' · '+pct(share)+' dari semua modal</span></div>';
+    });
+    $('contrib').innerHTML = contribHtml || '<p class="sub" style="margin:0">Belum ada item.</p>';
+
+    // simulation
+    var qty = Math.max(0, num($('simQty').value)), days = Math.max(1, num($('simDays').value)||1);
+    $('simDayRev').textContent = rp(price*qty);
+    $('simDayQty').textContent = qty + ' paket × ' + rp(price);
+    $('simDayProfit').textContent = rp(profit*qty);
+    $('simDayProfit').style.color = profit<0 ? 'var(--danger)' : '';
+    $('simMonthRev').textContent = rp(price*qty*days);
+    $('simMonthQty').textContent = (qty*days) + ' paket / bulan';
+    $('simMonthProfit').textContent = rp(profit*qty*days);
+    $('simMonthProfit').style.color = profit<0 ? 'var(--danger)' : 'var(--green)';
+
+    // promo preview
+    var name = $('pkgName').value.trim() || 'Paket Spesial';
+    $('promoName').textContent = name;
+    var itemNames = state.items.filter(function(it){return it.name && it.qty>0;}).map(function(it){ return it.qty>1 ? it.name+' ×'+it.qty : it.name; });
+    $('promoItems').textContent = itemNames.length ? itemNames.join(' + ') : '—';
+    $('promoNormal').textContent = rp(t.normal);
+    $('promoPrice').textContent = rp(price);
+    $('promoSave').textContent = save>0 ? 'Hemat '+rp(save)+' ('+pct(disc)+')' : 'Harga spesial hari ini';
+
+    if(updatePromo) buildPromoText(t, price, profit, margin, disc, save, itemNames, name);
+  }
+  function row(l,v){ return '<div class="breakdown-row"><span>'+l+'</span><span>'+v+'</span></div>'; }
+
+  function buildPromoText(t, price, profit, margin, disc, save, itemNames, name){
+    var desc = $('pkgDesc').value.trim();
+    var lines = [];
+    lines.push('🍱 *' + name.toUpperCase() + '* 🍱');
+    if(desc) lines.push(desc);
+    lines.push('');
+    lines.push('Isi paket:');
+    itemNames.forEach(function(n){ lines.push('✅ ' + n); });
+    lines.push('');
+    if(save>0){ lines.push('Harga normal: ~'+rp(t.normal)+'~'); lines.push('Harga paket: *'+rp(price)+'* — hemat '+rp(save)+' ('+pct(disc)+') 🎉'); }
+    else { lines.push('Harga paket: *'+rp(price)+'*'); }
+    lines.push('');
+    lines.push('Stok terbatas setiap hari. Yuk pesan sekarang sebelum kehabisan! 🙏');
+    $('promoText').value = lines.join('\n');
+  }
+  $('btnRefreshPromo').addEventListener('click', function(){ recalc(true); toast('Pesan promo diperbarui dari hitungan terbaru.'); });
+  $('btnCopyPromo').addEventListener('click', function(){
+    var txt = $('promoText').value;
+    function done(){ toast('Pesan promo tersalin — tinggal tempel di WhatsApp.'); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, function(){ fallback(); }); } else fallback();
+    function fallback(){ $('promoText').select(); try{ document.execCommand('copy'); done(); }catch(e){ toast('Pilih teksnya lalu salin manual ya.'); } }
+  });
+
+  /* ---------- Saved packages ---------- */
+  $('btnSavePkg').addEventListener('click', function(){
+    var t=totalsOf(); var price=currentPrice(t);
+    var profit=price-t.cost; var margin=price>0?profit/price*100:0; var disc=t.normal>0?(t.normal-price)/t.normal*100:0;
+    state.saved.push({ name: $('pkgName').value.trim()||'Paket tanpa nama', items: state.items.filter(function(i){return i.qty>0;}).length, normal:t.normal, cost:t.cost, price:price, profit:profit, margin:margin, disc:disc });
+    renderSaved(); toast('Paket tersimpan — lihat perbandingannya di bawah.');
+  });
+  function renderSaved(){
+    var box=$('savedList');
+    if(state.saved.length===0){ box.innerHTML='<p class="sub" style="margin:0">Belum ada paket yang disimpan. Atur paket di atas, lalu tekan tombol “Simpan paket ini untuk dibandingkan”.</p>'; $('compareWrap').innerHTML=''; return; }
+    box.innerHTML='';
+    state.saved.forEach(function(s, i){
+      var d=document.createElement('div'); d.className='saved-item';
+      d.innerHTML='<div class="saved-item-head"><h4>'+escapeHtml(s.name)+'</h4><button type="button" class="btn btn-soft btn-sm" data-rm="'+i+'">Hapus</button></div>' +
+        '<div class="saved-meta"><span>Harga jual '+rp(s.price)+'</span><span>Diskon '+pct(Math.max(0,s.disc))+'</span><span>Modal '+rp(s.cost)+'</span><span>Untung '+rp(s.profit)+'</span><span>Bagian untung '+pct(s.margin)+'</span></div>';
+      box.appendChild(d);
+    });
+    box.querySelectorAll('[data-rm]').forEach(function(b){ b.addEventListener('click', function(){ state.saved.splice(+b.getAttribute('data-rm'),1); renderSaved(); }); });
+    var best = state.saved.slice().sort(function(a,b){return b.margin-a.margin;})[0];
+    var rows = state.saved.map(function(s){
+      return '<tr><td data-l="Paket"><b>'+escapeHtml(s.name)+'</b>'+(s===best?' · untung paling aman':'')+'</td><td data-l="Harga satu-satu">'+rp(s.normal)+'</td><td data-l="Harga paket">'+rp(s.price)+'</td><td data-l="Diskon">'+pct(Math.max(0,s.disc))+'</td><td data-l="Modal">'+rp(s.cost)+'</td><td data-l="Untung">'+rp(s.profit)+'</td><td data-l="Bagian untung"><b>'+pct(s.margin)+'</b></td></tr>';
+    }).join('');
+    $('compareWrap').innerHTML = '<div class="divider"></div><table class="compare"><thead><tr><th>Paket</th><th>Harga Satu-Satu</th><th>Harga Paket</th><th>Diskon</th><th>Modal</th><th>Untung</th><th>Bagian Untung</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  }
+
+  /* ---------- Sticky bar: muncul setelah mulai scroll ---------- */
+  var sbEl = $('stickyBar');
+  function sbToggle(){ if(window.scrollY > 260) sbEl.classList.add('show'); else sbEl.classList.remove('show'); }
+  window.addEventListener('scroll', sbToggle, {passive:true});
+
+  /* ---------- Init ---------- */
+  // load default template data without toast
+  (function init(){
+    var t = TEMPLATES.kenyang;
+    state.items = t.items.map(function(it){ return mkItem(it.name, it.price, it.cost, it.qty); });
+    state.price = t.price;
+    renderQuick(); renderItems(); setMode('price'); recalc(true); sbToggle();
+  })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Kalkulator HPP & Harga Jual - Lapak Dapur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  :root{
+    --red:#D7261E; --red-dark:#9E1410; --red-deep:#7E0F0C;
+    --yellow:#FFC530; --yellow-soft:#FFF3D6;
+    --ink:#1F1410; --muted:#6B5D57; --line:#F0DDD8;
+    --bg:#FFFFFF; --card:#FFFFFF; --card2:#FFF1EE;
+    --green:#1A7A4C; --green-bg:#E6F4EC;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(158,20,16,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#1A1210; --card:#261A17; --card2:#2E1E1A; --ink:#FFF6F2; --muted:#C9B4AD; --line:#3D2A26; --yellow-soft:#3A2E14; --green-bg:#143626; --shadow:0 10px 30px rgba(0,0,0,.35); }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6}
+  h1,h2,h3,.lilita{font-family:'Lilita One','Poppins',sans-serif;font-weight:400;letter-spacing:.02em}
+  button{font-family:inherit;cursor:pointer}
+  input,select{font-family:inherit;font-size:16px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;min-height:50px}
+  input:focus,select:focus{outline:2px solid var(--red);outline-offset:1px;border-color:var(--red)}
+  label{font-size:14px;font-weight:600;color:var(--ink);display:block;margin-bottom:6px;text-transform:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px 40px}
+
+  /* HEADER */
+  .topbar{background:var(--red);color:#fff;padding:18px 0 22px;position:relative;overflow:hidden}
+  .topbar::after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 88% 20%, rgba(255,197,48,.35) 0 90px, transparent 91px);pointer-events:none}
+  .topbar-in{max-width:1180px;margin:0 auto;padding:0 16px;display:flex;gap:16px;align-items:flex-start;justify-content:space-between;position:relative;z-index:1;flex-wrap:wrap}
+  .topbar-in>div{min-width:0;max-width:100%}
+  .brand{display:flex;gap:14px;align-items:center;flex-wrap:wrap;max-width:100%}
+  .logo-badge{background:#fff;border-radius:16px;padding:8px 10px;display:flex;align-items:center;gap:10px;flex-shrink:0}
+  .logo-text{line-height:.95;color:var(--red)}
+  .logo-text .l1{font-family:'Lilita One','Poppins',sans-serif;font-size:26px;display:block}
+  .logo-text .l2{font-family:'Lilita One','Poppins',sans-serif;font-size:26px;display:block}
+  .topbar h1{font-size:clamp(26px,4.5vw,40px);margin:10px 0 4px;line-height:1.05;overflow-wrap:break-word}
+  .topbar p{margin:0;opacity:.92;max-width:560px;font-size:14px;overflow-wrap:break-word}
+  .top-pill{background:#fff;color:var(--red-dark);font-weight:700;font-size:12.5px;padding:8px 12px;border-radius:999px;white-space:normal}
+  .quick-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .qs{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:10px 14px;min-width:130px;flex:1 1 130px}
+  .qs b{font-size:18px;display:block}
+  .qs span{font-size:12px;opacity:.9}
+
+  /* LAYOUT */
+  .grid{display:grid;grid-template-columns:1.55fr .95fr;gap:18px;margin-top:18px;align-items:start}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
+  .card h2{font-size:24px;margin:0 0 4px}
+  .card h3{font-size:18px;margin:0 0 6px}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  @media(max-width:560px){.row2,.row3{grid-template-columns:1fr}}
+
+  /* INGREDIENTS */
+  .ing-head{display:grid;grid-template-columns:2.1fr .65fr .65fr .85fr .75fr 1fr 44px;gap:8px;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:0 2px 6px}
+  .ing-row{display:grid;grid-template-columns:2.1fr .65fr .65fr .85fr .75fr 1fr 44px;gap:8px;align-items:end;margin-bottom:10px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px}
+  .ing-row input{padding:11px 10px;font-size:16px;background:var(--card);min-height:48px}
+  .ing-row label{display:none}
+  .cost-cell{font-weight:700;font-size:13.5px;padding-bottom:9px;white-space:nowrap}
+  .del-btn{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:18px;line-height:1;color:var(--red-dark);font-weight:700}
+  @media(max-width:760px){
+    .ing-head{display:none}
+    .ing-row{grid-template-columns:1fr 1fr;align-items:start}
+    .ing-row .f-name{grid-column:1/-1}
+    .ing-row label{display:block}
+    .cost-cell{padding-bottom:0;align-self:center}
+  }
+  .btn{border:none;border-radius:14px;padding:13px 18px;font-weight:700;font-size:15.5px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px}
+  .btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-dark)}
+  .btn-yellow{background:var(--yellow);color:#231600}
+  .btn-ghost{background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
+  .btn-green{background:#1A7A4C;color:#fff}.btn-green:hover{background:#14653E}
+  .btn-full{width:100%}
+  .btn-sm{padding:10px 14px;min-height:46px;font-size:14px}
+
+  /* RESULTS */
+  .hpp-hero{background:var(--ink);color:#fff;border-radius:16px;padding:18px;text-align:center}
+  @media (prefers-color-scheme: dark){.hpp-hero{background:#fff;color:#1F1410}}
+  .hpp-hero .lbl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+  .hpp-hero .val{font-family:'Lilita One',cursive;font-size:42px;line-height:1.1;margin:4px 0}
+  .hpp-hero .per{font-size:13px;opacity:.85}
+  .breakdown{margin-top:14px}
+  .bar-row{margin-bottom:10px}
+  .bar-row .top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;gap:8px}
+  .bar{height:10px;background:var(--card2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+  .bar i{display:block;height:100%;border-radius:999px}
+  .margin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media(max-width:480px){.margin-grid{grid-template-columns:1fr}}
+  .mcard{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:12px;text-align:left;width:100%}
+  .mcard.active{border-color:var(--red);background:#FFF1EE}
+  @media (prefers-color-scheme: dark){.mcard.active{background:#3A1E1B}}
+  .mcard .pct{font-family:'Lilita One',cursive;font-size:20px;color:var(--red)}
+  .mcard .price{font-weight:800;font-size:17px;margin:2px 0}
+  .mcard .profit{font-size:12px;color:var(--green);font-weight:600}
+  .mcard .round{font-size:12px;color:var(--muted)}
+  input[type=range]{accent-color:var(--red);padding:0;border:none;background:transparent}
+  .sim-big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .sim-box{background:var(--green-bg);border-radius:14px;padding:12px}
+  .sim-box b{font-size:18px;display:block}
+  .sim-box span{font-size:12px;color:var(--muted);font-weight:600}
+  .warn{background:var(--yellow-soft);border:1px solid #F5D67A;border-radius:12px;padding:12px 14px;font-size:14px}
+  .ok{background:var(--green-bg);border-radius:12px;padding:12px 14px;font-size:14px}
+  .saved-item{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px;background:var(--card2);flex-wrap:wrap}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-weight:600;font-size:14px;z-index:50;display:none;box-shadow:0 12px 30px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+  @media (prefers-color-scheme: dark){.toast{background:#fff;color:#1F1410}}
+  .sticky{position:sticky;top:14px}
+  @media(max-width:900px){.sticky{position:static}}
+  .divider{height:1px;background:var(--line);margin:16px 0}
+  .hint{font-size:13px;color:var(--muted)}
+
+  /* GUIDE + EASY CONTROLS */
+  .guide{background:var(--yellow-soft);border:2px solid #F5D67A;border-radius:var(--radius);padding:16px 18px;margin-top:18px}
+  .guide h2{font-size:22px;margin:0 0 10px}
+  .guide ol{margin:0;padding-left:22px}
+  .guide li{margin-bottom:6px;font-size:15px}
+  .guide li:last-child{margin-bottom:0}
+  .sold-ctrl{display:flex;align-items:center;gap:10px}
+  .sold-ctrl input[type=range]{flex:1}
+  .stepbtn{width:50px;height:50px;flex-shrink:0;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:26px;font-weight:700;line-height:1;color:var(--red-dark)}
+  .stepbtn:active{background:var(--card2)}
+  input[type=range]{min-height:44px}
+  .mcard .price{font-size:19px}
+  .qs b{font-size:20px}
+
+  /* STICKY RESULT BAR (mobile) */
+  .stickybar{display:none}
+  @media(max-width:900px){
+    .stickybar{display:flex;gap:10px;align-items:stretch;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:2px solid var(--line);box-shadow:0 -8px 24px rgba(31,20,16,.12);padding:10px 12px calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+    .sb-item{flex:1;min-width:0}
+    .sb-item span{display:block;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+    .sb-item b{font-size:19px;white-space:nowrap}
+    .sb-item b.red{color:var(--red)}
+    .sb-btn{background:var(--red);color:#fff;border:none;border-radius:12px;padding:0 16px;font-weight:700;font-size:15px;min-height:50px}
+    .sb-btn:active{background:var(--red-dark)}
+    body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+    .toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  }
+  /* AWAM-FRIENDLY PASS (Impeccable: clarify + polish) */
+  ::selection{background:var(--yellow);color:#231600}
+  button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:8px}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  label{font-size:15px}
+  .sub{font-size:15px}
+  .hint{font-size:14px}
+  .guide li{margin-bottom:10px;font-size:16px}
+  .guide a{color:inherit;text-decoration:none;display:block;padding:4px 0}
+  .guide a b{color:var(--red-dark);text-decoration:underline;text-underline-offset:3px}
+  .ing-row select{padding:11px 10px;font-size:16px;background:var(--card);min-height:48px}
+  .row-note{grid-column:1/-1;font-size:14px;color:var(--muted);background:var(--card);border:1.5px dashed var(--line);border-radius:10px;padding:9px 12px;line-height:1.5}
+  .row-note b{color:var(--ink)}
+  .del-txt{display:none}
+  @media(max-width:760px){ .del-btn{grid-column:1/-1;width:100%;font-size:15px} .del-txt{display:inline} }
+  .mcard .desc{font-size:13.5px;color:var(--muted);margin-top:5px;line-height:1.5}
+  .rec-badge{display:inline-block;background:var(--yellow);color:#231600;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:6px;letter-spacing:.03em}
+  .sim-sentence{font-size:16.5px;line-height:1.6;background:var(--card2);border:1.5px solid var(--line);border-radius:12px;padding:13px 15px;margin-top:14px}
+  .sim-sentence b{color:var(--green)}
+  .portions-ctrl{display:flex;gap:8px;align-items:stretch}
+  .portions-ctrl input{flex:1;min-width:0;text-align:center;font-weight:700}
+  .portions-ctrl .stepbtn{width:52px;height:auto;min-height:50px}
+  .empty-note{border:1.5px dashed var(--line);border-radius:12px;padding:16px;text-align:center;color:var(--muted);font-size:15px;margin-bottom:10px;background:var(--card2)}
+  .hpp-hero .plain{font-size:14.5px;font-weight:600;margin-top:10px;background:rgba(255,197,48,.28);border-radius:10px;padding:9px 12px;line-height:1.5}
+  .flex{display:flex;gap:10px;flex-wrap:wrap}
+  details{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card2)}
+  details summary{font-weight:700;cursor:pointer;min-height:36px;display:flex;align-items:center}
+  footer{color:var(--muted);font-size:12.5px;text-align:center;padding:10px 0 6px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div>
+      <div class="brand">
+        <div class="logo-badge" aria-label="Logo Lapak Dapur - Tenda Lapak">
+          <!-- Tenda Lapak icon recreation -->
+          <svg width="44" height="44" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M8 22 L12 10 H52 L56 22 C56 26 52 28 49 25 C46 28 42 28 40 25 C37 28 27 28 24 25 C22 28 18 28 15 25 C12 28 8 26 8 22Z" fill="#D7261E"/><rect x="12" y="26" width="40" height="28" rx="4" fill="#D7261E"/><path d="M24 34 V50 M21 34 C21 38 27 38 27 34 M24 38 V42" stroke="white" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="40" cy="38" rx="4.5" ry="6" fill="white"/><rect x="38.8" y="43" width="2.4" height="7" rx="1.2" fill="white"/></svg>
+          <span class="logo-text"><span class="l1">Lapak</span><span class="l2">Dapur</span></span>
+        </div>
+        <span class="top-pill">Untuk penjual makanan rumahan</span>
+      </div>
+      <h1>Kalkulator HPP &amp;<br>Harga Jual</h1>
+      <p>Isi bahan-bahan resepmu, biar kalkulator ini yang menghitung modal per porsi dan harga jual yang pas. Nggak perlu pusing ngitung sendiri — hasilnya langsung muncul sambil kamu mengisi.</p>
+      <div class="quick-stats">
+        <div class="qs"><b id="qsHpp">Rp0</b><span>Modal per porsi (HPP)</span></div>
+        <div class="qs"><b id="qsRec">Rp0</b><span>Harga jual yang disarankan</span></div>
+        <div class="qs"><b id="qsProfit">Rp0</b><span>Perkiraan untung sebulan</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="guide">
+    <h2>Cara pakainya gampang</h2>
+    <p class="hint" style="margin:0 0 8px">Ketuk salah satu langkah di bawah untuk lompat langsung ke bagiannya.</p>
+    <ol>
+      <li><a href="#langkah1"><b>Tulis resepmu</b> — bahan apa saja yang dipakai dan harganya waktu beli.</a></li>
+      <li><a href="#hasil"><b>Lihat modal per porsi</b> — langsung terhitung otomatis, nggak usah ngitung manual.</a></li>
+      <li><a href="#pilihHarga"><b>Pilih harga jualnya</b> — ketuk salah satu harga yang disarankan, selesai.</a></li>
+    </ol>
+  </div>
+  <div class="grid">
+    <!-- LEFT: INPUT -->
+    <div>
+      <section class="card" id="langkah1">
+        <h2>Langkah 1 · Tulis resepmu</h2>
+        <p class="sub">Di bawah ini ada contoh Nasi Ayam Geprek. Ganti nama dan semua angkanya sesuai resep aslimu — pelan-pelan saja, hasilnya langsung berubah sambil kamu mengisi.</p>
+        <div class="row2">
+          <div><label for="recipeName">Nama menu / resep</label><input id="recipeName" value="Nasi Ayam Geprek" /></div>
+          <div><label for="portions">Hasil 1x masak jadi berapa porsi?</label><div class="portions-ctrl"><button type="button" class="stepbtn" id="porMinus" aria-label="Kurangi jumlah porsi">−</button><input id="portions" type="number" min="1" value="10" inputmode="numeric" /><button type="button" class="stepbtn" id="porPlus" aria-label="Tambah jumlah porsi">+</button></div></div>
+        </div>
+        <div class="divider"></div>
+        <h3>Bahan-bahan</h3>
+        <p class="sub">Untuk tiap bahan, isi: berapa banyak yang dipakai, berapa harganya waktu beli, dan isi satu kemasannya. Biaya tiap bahan terhitung sendiri — kamu nggak perlu ngitung.</p>
+        <div class="ing-head"><span>Nama bahan</span><span>Dipakai berapa</span><span>Satuan</span><span>Harga waktu beli (Rp)</span><span>Isi 1 kemasan</span><span>Biaya</span><span></span></div>
+        <div id="ingList"></div>
+        <div class="flex" style="margin-top:10px">
+          <button class="btn btn-red" id="addIng">+ Tambah bahan</button>
+          <button class="btn btn-ghost" id="resetExample">↺ Kembali ke contoh</button>
+        </div>
+        <p class="hint" style="margin-top:10px">Contoh cara isi: Beras — dipakai 1000, satuan gram, harga beli Rp65.000, isi beli 5000 (karena 5 kg = 5.000 gram). Jadi biaya berasnya Rp13.000.</p>
+      </section>
+
+      <section class="card">
+        <h2>Langkah 2 · Biaya lain-lain</h2>
+        <p class="sub">Biaya untuk sekali masak selain bahan. Ini yang sering lupa dihitung — makanya jualan ramai tapi uangnya nggak kerasa. Kalau memang tidak ada, isi 0 saja.</p>
+        <div class="row2">
+          <div><label>Gas + listrik + air (Rp)</label><input id="costGas" type="number" value="8000" min="0" inputmode="numeric"></div>
+          <div><label>Kemasan / box / plastik (Rp)</label><input id="costPack" type="number" value="10000" min="0" inputmode="numeric"></div>
+          <div><label>Tenaga / upah bantu masak (Rp)</label><input id="costLabor" type="number" value="15000" min="0" inputmode="numeric"></div>
+          <div><label>Lain-lain: bumbu habis, transport belanja (Rp)</label><input id="costOther" type="number" value="5000" min="0" inputmode="numeric"></div>
+        </div>
+        <div class="divider"></div>
+        <div class="row2">
+          <div><label>Total biaya bahan saja</label><input id="totalIngDisplay" readonly style="font-weight:700"></div>
+          <div><label>Total semua biaya 1x masak</label><input id="totalBatchDisplay" readonly style="font-weight:700"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Resep tersimpan</h2>
+        <p class="sub">Resep yang sudah pas bisa disimpan di sini, biar nanti tinggal dibuka lagi. Simpanannya bertahan selama halaman ini belum ditutup — untuk simpanan tetap, kirim ringkasannya ke WhatsApp kamu sendiri.</p>
+        <button class="btn btn-yellow btn-full" id="saveRecipe">Simpan resep ini</button>
+        <div id="savedList" style="margin-top:12px"></div>
+        <div id="savedEmpty" class="hint">Belum ada resep tersimpan. Coba simpan resep di atas dulu.</div>
+      </section>
+
+      <details>
+        <summary>Apa itu “margin”? Penjelasan gampang, ketuk untuk buka</summary>
+        <p style="font-size:14.5px;margin:8px 0 4px"><strong>Margin</strong> itu bagian untung dari harga jual. Contoh: harga jual Rp25.000 dengan margin 40% artinya untungnya Rp10.000 dan modalnya Rp15.000.</p>
+        <p style="font-size:14.5px;margin:4px 0">Ada juga istilah <strong>markup</strong> — itu untung dihitung dari modal, hasilnya lebih kecil. Kalkulator ini pakai <strong>margin</strong>, cara hitung yang umum dipakai dapur dan katering, jadi kamu tidak usah pusing bedainnya.</p>
+        <p style="font-size:14.5px;margin:4px 0">Cara hitungnya: Harga jual = modal per porsi ÷ (1 − margin). Contoh modal Rp12.500, margin 40% → Rp12.500 ÷ 0,6 = Rp20.833, dibulatkan jadi Rp21.000.</p>
+      </details>
+    </div>
+
+    <!-- RIGHT: RESULTS -->
+    <div class="sticky">
+      <section class="card" id="hasil" style="padding:16px">
+        <div class="hpp-hero">
+          <div class="lbl">Modal per porsi (HPP)</div>
+          <div class="val" id="hppVal">Rp0</div>
+          <div class="per" id="hppDetail">—</div>
+          <div class="plain" id="hppPlain" style="display:none"></div>
+        </div>
+        <div class="breakdown" id="breakdown"></div>
+        <div id="hppWarn"></div>
+      </section>
+
+      <section class="card" id="pilihHarga">
+        <h2>Langkah 3 · Pilih harga jual</h2>
+        <p class="sub">Ketuk salah satu harga di bawah ini — harga itu langsung dipakai untuk hitungan untung di Langkah 4. Semua harga sudah dibulatkan ke atas ke Rp500 terdekat biar gampang diingat.</p>
+        <div class="margin-grid" id="marginGrid"></div>
+        <div style="margin-top:14px">
+          <label>Atau geser untuk atur keuntunganmu sendiri: <span id="customMarginLabel">40%</span></label>
+          <div class="sold-ctrl">
+            <button type="button" class="stepbtn" id="marginMinus" aria-label="Kurangi margin">−</button>
+            <input type="range" id="customMargin" min="10" max="80" value="40" step="5" aria-label="Atur margin sendiri">
+            <button type="button" class="stepbtn" id="marginPlus" aria-label="Tambah margin">+</button>
+          </div>
+          <div><label>Harga jualnya jadi</label><input id="customPrice" readonly style="font-weight:700"></div>
+          <div style="margin-top:10px"><label>Atau tulis harga jualmu sendiri (Rp)</label><input id="manualPrice" type="number" placeholder="contoh: 22000" inputmode="numeric"></div>
+          <p class="hint">Kalau kolom harga sendiri diisi, hitungan untung di bawah pakai harga itu.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Langkah 4 · Lihat perkiraan untungmu</h2>
+        <p class="sub">Geser atau ketuk tombol + dan − untuk mengatur perkiraan laku per hari. Di bawahnya langsung kelihatan: sehari dapat berapa, sebulan dapat berapa.</p>
+        <label>Perkiraan laku per hari: <span id="soldLabel">20 porsi</span></label>
+        <div class="sold-ctrl">
+          <button type="button" class="stepbtn" id="soldMinus" aria-label="Kurangi perkiraan laku">−</button>
+          <input type="range" id="soldPerDay" min="1" max="150" value="20" aria-label="Perkiraan laku per hari">
+          <button type="button" class="stepbtn" id="soldPlus" aria-label="Tambah perkiraan laku">+</button>
+        </div>
+        <div class="row2" style="margin-top:8px">
+          <div><label>Hari jualan per bulan</label><input id="daysMonth" type="number" value="26" min="1" max="31"></div>
+          <div><label>Harga yang dipakai (Rp)</label><input id="usedPrice" readonly style="font-weight:700"></div>
+        </div>
+        <div class="sim-sentence" id="simSentence"></div>
+        <div class="sim-big">
+          <div class="sim-box"><span>Omzet / hari</span><b id="simRevDay">Rp0</b></div>
+          <div class="sim-box"><span>Untung / hari</span><b id="simProfitDay">Rp0</b></div>
+          <div class="sim-box"><span>Omzet / bulan</span><b id="simRevMonth">Rp0</b></div>
+          <div class="sim-box"><span>Untung / bulan</span><b id="simProfitMonth" style="color:var(--green)">Rp0</b></div>
+        </div>
+        <div id="simNote" style="margin-top:12px"></div>
+        <div class="divider"></div>
+        <div class="flex">
+          <button class="btn btn-green" id="copyBtn" style="flex:1">Salin ringkasan buat WhatsApp</button>
+          <button class="btn btn-ghost" id="waBtn">Kirim ke WA</button>
+        </div>
+        <p class="hint" style="margin-top:8px">Ringkasan berisi nama menu, HPP, harga saran, dan simulasi — tinggal tempel ke chat, status, atau catatan harga di toko Lapak Dapur kamu.</p>
+      </section>
+    </div>
+  </div>
+
+  <footer>Kalkulator HPP &amp; Harga Jual — bagian dari 10 aplikasi pendukung penjual Lapak Dapur • Harga bahan berubah-ubah, cek lagi tiap harga pasar naik ya.</footer>
+</div>
+
+<div class="stickybar" role="region" aria-label="Hasil hitungan">
+  <div class="sb-item"><span>Modal / porsi</span><b id="sbHpp">Rp0</b></div>
+  <div class="sb-item"><span>Harga dipakai</span><b class="red" id="sbPrice">Rp0</b></div>
+  <button type="button" class="sb-btn" id="sbGo">Pilih harga</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var fmt = function(n){ if(!isFinite(n)) n=0; return 'Rp' + Math.round(n).toLocaleString('id-ID'); };
+var num = function(v){ var n=parseFloat(String(v).replace(/[^0-9.\-]/g,'')); return isNaN(n)?0:n; };
+function roundNice(n){ return Math.ceil(n/500)*500; }
+
+var EXAMPLE = [
+  {name:'Ayam potong', used:1000, unit:'gram', price:38000, qty:1000},
+  {name:'Beras', used:1000, unit:'gram', price:65000, qty:5000},
+  {name:'Cabai + bawang (sambal)', used:300, unit:'gram', price:12000, qty:500},
+  {name:'Minyak goreng', used:200, unit:'ml', price:42000, qty:2000},
+  {name:'Telur', used:5, unit:'butir', price:28000, qty:10},
+  {name:'Tepung + bumbu marinasi', used:250, unit:'gram', price:15000, qty:1000},
+  {name:'Lalapan (timun, kemangi)', used:1, unit:'paket', price:8000, qty:1}
+];
+var ingredients = [];
+var selectedMargin = 40;
+var saved = [];
+
+var fmtNum = function(n){ return Number(n||0).toLocaleString('id-ID'); };
+function unitOptions(sel){
+  var units=['gram','kg','ml','liter','butir','buah','bungkus','paket','sdm','sdt','pcs','lembar','siung'];
+  if(sel && units.indexOf(sel)<0) units.push(sel);
+  return units.map(function(u){ return '<option value="'+escapeHtml(u)+'"'+(u===sel?' selected':'')+'>'+escapeHtml(u)+'</option>'; }).join('');
+}
+function rowNote(ing){
+  if(!ing.qty || !ing.price) return 'Isi <b>harga waktu beli</b> dan <b>isi 1 kemasan</b> — biaya bahan ini terhitung sendiri di sini, kamu nggak perlu ngitung.';
+  var u=escapeHtml(ing.unit||'');
+  return 'Biaya bahan ini: <b>'+fmt(rowCost(ing))+'</b> — kamu pakai '+fmtNum(ing.used)+' '+u+' dari isi kemasan '+fmtNum(ing.qty)+' '+u+' yang harganya '+fmt(ing.price)+'.';
+}
+function ingRowHTML(ing, idx){
+  return '<div class="ing-row" data-idx="'+idx+'">'
+  + '<div class="f-name"><label>Nama bahan</label><input class="i-name" value="'+escapeHtml(ing.name)+'" placeholder="Nama bahan"></div>'
+  + '<div><label>Dipakai berapa</label><input class="i-used" type="number" min="0" step="any" value="'+ing.used+'" inputmode="decimal"></div>'
+  + '<div><label>Satuan</label><select class="i-unit" aria-label="Satuan bahan">'+unitOptions(ing.unit)+'</select></div>'
+  + '<div><label>Harga waktu beli (Rp)</label><input class="i-price" type="number" min="0" value="'+ing.price+'" inputmode="numeric"></div>'
+  + '<div><label>Isi 1 kemasan</label><input class="i-qty" type="number" min="0" step="any" value="'+ing.qty+'" inputmode="decimal"></div>'
+  + '<div class="cost-cell i-cost">'+fmt(rowCost(ing))+'</div>'
+  + '<button class="del-btn" data-del="'+idx+'" aria-label="Hapus bahan ini">✕<span class="del-txt"> Hapus bahan ini</span></button>'
+  + '<div class="row-note i-note">'+rowNote(ing)+'</div>'
+  + '</div>';
+}
+function escapeHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+function rowCost(ing){ if(!ing.qty) return 0; return (ing.used/ing.qty)*ing.price; }
+
+function renderIngredients(){
+  var el=document.getElementById('ingList');
+  if(!ingredients.length){ el.innerHTML='<div class="empty-note">Belum ada bahan. Ketuk tombol <b>+ Tambah bahan</b> di bawah untuk mulai menulis resepmu.</div>'; return; }
+  el.innerHTML = ingredients.map(ingRowHTML).join('');
+  el.querySelectorAll('.ing-row').forEach(function(row){
+    var idx=+row.getAttribute('data-idx');
+    row.querySelector('.i-name').addEventListener('input',function(e){ ingredients[idx].name=e.target.value; });
+    row.querySelector('.i-used').addEventListener('input',function(e){ ingredients[idx].used=num(e.target.value); syncRowCost(row,idx); calc(); });
+    row.querySelector('.i-unit').addEventListener('change',function(e){ ingredients[idx].unit=e.target.value; syncRowCost(row,idx); });
+    row.querySelector('.i-price').addEventListener('input',function(e){ ingredients[idx].price=num(e.target.value); syncRowCost(row,idx); calc(); });
+    row.querySelector('.i-qty').addEventListener('input',function(e){ ingredients[idx].qty=num(e.target.value); syncRowCost(row,idx); calc(); });
+  });
+  el.querySelectorAll('[data-del]').forEach(function(b){ b.addEventListener('click',function(){ ingredients.splice(+b.getAttribute('data-del'),1); renderIngredients(); calc(); }); });
+}
+function syncRowCost(row,idx){ row.querySelector('.i-cost').textContent = fmt(rowCost(ingredients[idx])); var n=row.querySelector('.i-note'); if(n) n.innerHTML = rowNote(ingredients[idx]); }
+
+function getState(){
+  var portions = Math.max(1, num(document.getElementById('portions').value)||1);
+  var ingTotal = ingredients.reduce(function(s,i){return s+rowCost(i);},0);
+  var gas=num(document.getElementById('costGas').value), pack=num(document.getElementById('costPack').value),
+      labor=num(document.getElementById('costLabor').value), other=num(document.getElementById('costOther').value);
+  var extra = gas+pack+labor+other;
+  var batch = ingTotal+extra;
+  var hpp = portions? batch/portions : 0;
+  return {portions:portions, ingTotal:ingTotal, gas:gas, pack:pack, labor:labor, other:other, extra:extra, batch:batch, hpp:hpp,
+          name: document.getElementById('recipeName').value||'Menu'};
+}
+function priceForMargin(hpp, m){ if(m>=100) return 0; return hpp/(1-m/100); }
+
+function calc(){
+  var s=getState();
+  document.getElementById('totalIngDisplay').value = fmt(s.ingTotal);
+  document.getElementById('totalBatchDisplay').value = fmt(s.batch);
+  document.getElementById('hppVal').textContent = fmt(s.hpp);
+  document.getElementById('hppDetail').textContent = 'Total 1x masak '+fmt(s.batch)+' ÷ '+s.portions+' porsi';
+  var hp=document.getElementById('hppPlain');
+  if(s.hpp>0){ hp.style.display='block'; hp.textContent='Jangan jual di bawah '+fmt(s.hpp)+' per porsi — di bawah itu kamu rugi.'; } else { hp.style.display='none'; }
+  document.getElementById('qsHpp').textContent = fmt(s.hpp);
+
+  // breakdown bars
+  var parts=[
+    {label:'Bahan-bahan', val:s.ingTotal, color:'#D7261E'},
+    {label:'Gas, listrik & air', val:s.gas, color:'#FFC530'},
+    {label:'Kemasan', val:s.pack, color:'#9E1410'},
+    {label:'Tenaga', val:s.labor, color:'#1A7A4C'},
+    {label:'Lain-lain', val:s.other, color:'#8A6D5C'}
+  ].filter(function(p){return p.val>0;});
+  var maxV = Math.max.apply(null, parts.map(function(p){return p.val;}).concat([1]));
+  document.getElementById('breakdown').innerHTML = parts.map(function(p){
+    var pct = s.batch? Math.round(p.val/s.batch*100):0;
+    return '<div class="bar-row"><div class="top"><span>'+p.label+'</span><span><b>'+fmt(p.val)+'</b> · '+pct+'%</span></div><div class="bar"><i style="width:'+Math.max(4,p.val/maxV*100)+'%;background:'+p.color+'"></i></div></div>';
+  }).join('') || '<p class="hint">Isi bahan dulu untuk melihat rincian biaya.</p>';
+
+  var warn=document.getElementById('hppWarn');
+  if(s.extra===0 && s.ingTotal>0){ warn.innerHTML='<div class="warn" style="margin-top:12px">⚠️ Biaya lain masih Rp0. Gas, kemasan, dan tenaga hampir selalu ada — kalau kosong, HPP terlihat murah padahal aslinya lebih tinggi.</div>'; }
+  else if(s.hpp>0 && s.hpp<3000){ warn.innerHTML='<div class="warn" style="margin-top:12px">HPP-nya kecil banget. Cek lagi satuan bahannya — yang paling sering salah: harga beli per kg tapi isi beli ditulis per gram.</div>'; }
+  else warn.innerHTML='';
+
+  // margin cards
+  var margins=[30,40,50];
+  var grid=document.getElementById('marginGrid');
+  var mdesc={30:'Harga lebih murah — cocok kalau di sekitarmu banyak yang jual menu yang sama.',40:'Paling pas untuk kebanyakan jualan rumahan.',50:'Untung paling besar — cocok kalau menumu spesial dan jarang ada yang jual.'};
+  grid.innerHTML = margins.map(function(m){
+    var raw=priceForMargin(s.hpp,m), nice=roundNice(raw), profit=nice-s.hpp;
+    var active = selectedMargin===m && !num(document.getElementById('manualPrice').value);
+    return '<button class="mcard'+(active?' active':'')+'" data-margin="'+m+'">'+(m===40?'<span class="rec-badge">PALING SERING DIPILIH</span><br>':'')+'<span class="pct">Untung '+m+'% dari harga jual</span><div class="price">'+fmt(nice)+'</div><div class="round">Harga pasnya '+fmt(raw)+', dibulatkan</div><div class="profit">Untung '+fmt(profit)+' tiap porsi terjual</div><div class="desc">'+mdesc[m]+'</div>'+(active?'<div class="round" style="color:var(--green);font-weight:700">✓ Harga ini sedang dipakai</div>':'')+'</button>';
+  }).join('');
+  grid.querySelectorAll('[data-margin]').forEach(function(b){ b.addEventListener('click',function(){ selectedMargin=+b.getAttribute('data-margin'); document.getElementById('manualPrice').value=''; document.getElementById('customMargin').value=selectedMargin; calc(); }); });
+
+  var cm = num(document.getElementById('customMargin').value)||40;
+  document.getElementById('customMarginLabel').textContent = cm+'%';
+  var customRaw = priceForMargin(s.hpp, cm);
+  document.getElementById('customPrice').value = fmt(roundNice(customRaw))+'  (pasnya '+fmt(customRaw)+')';
+  document.getElementById('qsRec').textContent = fmt(roundNice(priceForMargin(s.hpp,40)));
+
+  // used price
+  var manual = num(document.getElementById('manualPrice').value);
+  var used = manual>0 ? manual : roundNice(priceForMargin(s.hpp, (grid.querySelector('.active')? selectedMargin : cm)));
+  if(manual<=0 && !grid.querySelector('.active')) used = roundNice(customRaw);
+  document.getElementById('usedPrice').value = fmt(used);
+  document.getElementById('sbHpp').textContent = fmt(s.hpp);
+  document.getElementById('sbPrice').textContent = fmt(used);
+
+  // simulation
+  var sold = num(document.getElementById('soldPerDay').value)||0;
+  var days = Math.max(1, num(document.getElementById('daysMonth').value)||26);
+  document.getElementById('soldLabel').textContent = sold+' porsi';
+  var revDay=used*sold, profDay=(used-s.hpp)*sold;
+  document.getElementById('simRevDay').textContent=fmt(revDay);
+  document.getElementById('simProfitDay').textContent=fmt(profDay);
+  document.getElementById('simRevMonth').textContent=fmt(revDay*days);
+  document.getElementById('simProfitMonth').textContent=fmt(profDay*days);
+  document.getElementById('qsProfit').textContent=fmt(profDay*days);
+  var ss=document.getElementById('simSentence');
+  if(s.hpp>0 && used>0){
+    if(profDay>=0) ss.innerHTML='Kalau laku <b>'+sold+' porsi</b> sehari dengan harga <b>'+fmt(used)+'</b> per porsi, perkiraan untungmu sekitar <b>'+fmt(profDay*days)+'</b> sebulan.';
+    else ss.innerHTML='Dengan harga <b>'+fmt(used)+'</b> per porsi, kamu malah <b>rugi sekitar '+fmt(Math.abs(profDay*days))+'</b> sebulan. Naikkan harga jualnya dulu ya.';
+  } else ss.innerHTML='Isi resepmu dulu — nanti di sini muncul perkiraan untungmu dalam kalimat yang gampang dibaca.';
+  var note=document.getElementById('simNote');
+  var foodCostPct = used? Math.round(s.hpp/used*100):0;
+  if(used<=s.hpp && s.hpp>0){ note.innerHTML='<div class="warn">Harga jual di bawah / sama dengan HPP — ini rugi. Naikkan harga atau tekan biaya bahan dulu.</div>'; }
+  else if(foodCostPct>60){ note.innerHTML='<div class="warn">Biaya modal makan <b>'+foodCostPct+'%</b> dari harga jual — terlalu gemuk. Umumnya dapur rumahan yang sehat HPP-nya 50–60% dari harga jual. Cek porsi bahan termahalmu atau naikkan harga sedikit.</div>'; }
+  else { note.innerHTML='<div class="ok">Modal makan <b>'+foodCostPct+'%</b> dari harga jual. Sisanya untuk gas, kemasan, tenaga, dan untungmu. Simulasi ini belum termasuk biaya bulanan toko (Lapak Dapur Rp199rb/bln) dan ongkir kalau kamu yang tanggung.</div>'; }
+  return {state:s, used:used};
+}
+
+function summaryText(){
+  var r=calc(); var s=r.state;
+  var lines=[];
+  lines.push('🍱 *Hitungan HPP — '+s.name+'*');
+  lines.push('1x masak jadi '+s.portions+' porsi');
+  lines.push('Total biaya: '+fmt(s.batch)+' (bahan '+fmt(s.ingTotal)+' + lain-lain '+fmt(s.extra)+')');
+  lines.push('HPP per porsi: *'+fmt(s.hpp)+'*');
+  lines.push('');
+  lines.push('Saran harga jual:');
+  [30,40,50].forEach(function(m){ lines.push('• Untung '+m+'% → harga '+fmt(roundNice(priceForMargin(s.hpp,m)))+' (untung '+fmt(roundNice(priceForMargin(s.hpp,m))-s.hpp)+'/porsi)'); });
+  lines.push('');
+  lines.push('Harga dipakai: '+fmt(r.used));
+  lines.push('Simulasi '+document.getElementById('soldPerDay').value+' porsi/hari × '+document.getElementById('daysMonth').value+' hari: untung ± '+document.getElementById('simProfitMonth').textContent+'/bulan');
+  lines.push('');
+  lines.push('— dihitung pakai Kalkulator HPP Lapak Dapur');
+  return lines.join('\n');
+}
+
+function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.style.display='block'; setTimeout(function(){t.style.display='none';},3800); }
+
+function renderSaved(){
+  var list=document.getElementById('savedList');
+  document.getElementById('savedEmpty').style.display = saved.length? 'none':'block';
+  list.innerHTML = saved.map(function(r,i){
+    return '<div class="saved-item"><div><b>'+escapeHtml(r.name)+'</b><div class="hint">'+r.portions+' porsi • HPP '+fmt(r.hpp)+' • Harga 40%: '+fmt(roundNice(priceForMargin(r.hpp,40)))+'</div></div><div class="flex"><button class="btn btn-red btn-sm" data-load="'+i+'">Pakai</button><button class="btn btn-ghost btn-sm" data-delsaved="'+i+'">Hapus</button></div></div>';
+  }).join('');
+  list.querySelectorAll('[data-load]').forEach(function(b){ b.addEventListener('click',function(){ loadRecipe(+b.getAttribute('data-load')); }); });
+  list.querySelectorAll('[data-delsaved]').forEach(function(b){ b.addEventListener('click',function(){ saved.splice(+b.getAttribute('data-delsaved'),1); renderSaved(); toast('Resep dihapus'); }); });
+}
+function loadRecipe(i){
+  var r=saved[i]; if(!r) return;
+  document.getElementById('recipeName').value=r.name;
+  document.getElementById('portions').value=r.portions;
+  document.getElementById('costGas').value=r.gas; document.getElementById('costPack').value=r.pack;
+  document.getElementById('costLabor').value=r.labor; document.getElementById('costOther').value=r.other;
+  ingredients = JSON.parse(JSON.stringify(r.ingredients));
+  renderIngredients(); calc(); window.scrollTo({top:0,behavior:'smooth'}); toast('Resep "'+r.name+'" dimuat');
+}
+
+// init
+function loadExample(){
+  ingredients = JSON.parse(JSON.stringify(EXAMPLE));
+  document.getElementById('recipeName').value='Nasi Ayam Geprek';
+  document.getElementById('portions').value=10;
+  document.getElementById('costGas').value=8000; document.getElementById('costPack').value=10000;
+  document.getElementById('costLabor').value=15000; document.getElementById('costOther').value=5000;
+  renderIngredients(); calc();
+}
+loadExample();
+
+document.getElementById('addIng').addEventListener('click',function(){ ingredients.push({name:'',used:0,unit:'gram',price:0,qty:1}); renderIngredients(); calc(); var rows=document.querySelectorAll('.ing-row'); var last=rows[rows.length-1]; if(last) last.querySelector('.i-name').focus(); });
+document.getElementById('resetExample').addEventListener('click',loadExample);
+['portions','costGas','costPack','costLabor','costOther','daysMonth'].forEach(function(id){ document.getElementById(id).addEventListener('input',calc); });
+document.getElementById('recipeName').addEventListener('input',calc);
+document.getElementById('customMargin').addEventListener('input',function(){ selectedMargin=num(this.value); calc(); });
+function stepRange(id, delta){
+  var el=document.getElementById(id); if(!el) return;
+  var v=(num(el.value)||0)+delta;
+  v=Math.max(num(el.min)||0, Math.min(num(el.max)||v, v));
+  el.value=v;
+  if(id==='customMargin') selectedMargin=v;
+  calc();
+}
+document.getElementById('porMinus').addEventListener('click',function(){ var el=document.getElementById('portions'); el.value=Math.max(1,(num(el.value)||1)-1); calc(); });
+document.getElementById('porPlus').addEventListener('click',function(){ var el=document.getElementById('portions'); el.value=(num(el.value)||0)+1; calc(); });
+document.getElementById('soldMinus').addEventListener('click',function(){ stepRange('soldPerDay',-5); });
+document.getElementById('soldPlus').addEventListener('click',function(){ stepRange('soldPerDay',5); });
+document.getElementById('marginMinus').addEventListener('click',function(){ stepRange('customMargin',-5); });
+document.getElementById('marginPlus').addEventListener('click',function(){ stepRange('customMargin',5); });
+document.getElementById('sbGo').addEventListener('click',function(){ var t=document.getElementById('pilihHarga'); if(t) t.scrollIntoView({behavior:'smooth',block:'start'}); });
+document.getElementById('manualPrice').addEventListener('input',calc);
+document.getElementById('soldPerDay').addEventListener('input',calc);
+document.getElementById('saveRecipe').addEventListener('click',function(){
+  var s=getState();
+  saved.unshift({name:s.name, portions:s.portions, gas:s.gas, pack:s.pack, labor:s.labor, other:s.other, hpp:s.hpp, ingredients:JSON.parse(JSON.stringify(ingredients))});
+  renderSaved(); toast('Resep "'+s.name+'" tersimpan ✓');
+});
+document.getElementById('copyBtn').addEventListener('click',function(){
+  var txt=summaryText();
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ toast('Ringkasan tersalin — tinggal tempel di WhatsApp ✓'); },function(){ fallbackCopy(txt); }); }
+  else fallbackCopy(txt);
+});
+function fallbackCopy(txt){ var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); toast('Ringkasan tersalin ✓');}catch(e){ toast('Gagal menyalin — coba lagi'); } document.body.removeChild(ta); }
+document.getElementById('waBtn').addEventListener('click',function(){ window.open('https://wa.me/?text='+encodeURIComponent(summaryText()),'_blank'); });
+renderSaved();
+</script>
+</body>
+</html>

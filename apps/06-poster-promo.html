@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/><meta name="color-scheme" content="light"/><link rel="icon" href="data:,"/><title>Pembuat Poster Promo Menu - Lapak Dapur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#D7261E;--dark:#9E1410;--yel:#FFC530;--char:#1F1410;--cream:#FFF7ED;--line:#EAD9CE;--mut:#6B5B52;--green:#0B7A4B;--bottom-pad:96px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;background:var(--cream);color:var(--char);font-size:17px;line-height:1.55;padding-bottom:var(--bottom-pad)}
+.font-d{font-family:"Lilita One",Poppins,system-ui,sans-serif;font-weight:400}
+::selection{background:var(--yel);color:var(--char)}
+:focus-visible{outline:3px solid var(--dark);outline-offset:2px;border-radius:8px}
+button{font-family:inherit;-webkit-tap-highlight-color:transparent}
+header{background:var(--red);color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 4px 18px rgba(31,20,16,.22)}
+.hwrap{max-width:1120px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.logo-icon{width:52px;height:52px;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-icon svg{width:42px;height:42px}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 8px}
+/* Langkah */
+.step{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;margin-bottom:20px;box-shadow:0 2px 14px rgba(31,20,16,.05)}
+.step-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:6px}
+.step-num{width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;font-family:"Lilita One",Poppins,sans-serif;font-size:24px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-head h2{margin:0;font-size:21px;line-height:1.2}
+.step-head p{margin:3px 0 0;font-size:14.5px;color:var(--mut)}
+/* Form */
+.field{margin-top:18px}
+.field label{display:block;font-size:15.5px;font-weight:700}
+.tag-wajib{color:var(--red);font-weight:800;font-size:13px}
+.tag-ops{color:var(--mut);font-weight:600;font-size:13px}
+.hint{font-size:14.5px;color:var(--mut);margin:3px 0 0}
+input,textarea{width:100%;border:2px solid #D9C6B8;border-radius:14px;padding:14px;font-family:inherit;font-size:17px;margin-top:7px;background:#FFFDFB;color:var(--char);min-height:56px}
+textarea{min-height:0;resize:vertical}
+input:focus,textarea:focus{border-color:var(--red);outline:3px solid rgba(215,38,30,.18);outline-offset:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.rp-wrap{position:relative}
+.rp-wrap span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--mut);pointer-events:none;margin-top:3px}
+.rp-wrap input{padding-left:46px;font-weight:700}
+.rp-wrap input.price{color:var(--red);font-size:18px}
+.upload{display:flex;align-items:center;justify-content:center;gap:10px;border:2.5px dashed #E8A33D;background:#FFF6E8;border-radius:16px;padding:20px 14px;cursor:pointer;font-size:16px;font-weight:700;margin-top:8px;min-height:64px;text-align:center;color:var(--char)}
+.upload:active{background:#FFEDC9}
+#photoMsg{font-size:14px;color:var(--green);font-weight:700;min-height:20px;margin:8px 0 0}
+.emojirow{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}
+@media(max-width:480px){.emojirow{grid-template-columns:repeat(3,1fr)}}
+.emojirow button{background:#FBF3EC;border:2px solid var(--line);border-radius:14px;padding:10px 4px 8px;font-size:26px;cursor:pointer;min-height:64px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.emojirow button small{font-size:11.5px;font-weight:700;color:var(--mut);font-family:Poppins,sans-serif}
+.emojirow button.on{border-color:var(--red);background:#FFF1F0}
+.emojirow button.on small{color:var(--red)}
+/* Kategori & template */
+.chip{border:2px solid #D9C6B8;background:#fff;border-radius:999px;padding:12px 16px;font-size:15.5px;font-weight:700;cursor:pointer;min-height:54px;color:var(--char)}
+.chip.on{background:var(--red);color:#fff;border-color:var(--red)}
+.tplgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+@media(max-width:760px){.tplgrid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){.tplgrid{grid-template-columns:repeat(2,1fr)}}
+.tpl{border:3px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;cursor:pointer;padding:0;text-align:center;width:100%}
+.tpl.on{border-color:var(--red);box-shadow:0 0 0 3px rgba(215,38,30,.18)}
+.tpl-top{height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 12px;text-align:center;gap:5px;position:relative;overflow:hidden}
+.tpl-top .mini-emoji{font-size:30px;line-height:1;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
+.tpl-top .mini-cat{font-size:12.5px;line-height:1.15}
+.tpl-top .mini-bar{display:block;height:7px;border-radius:99px;opacity:.55}
+.tpl-name{font-size:13.5px;font-weight:700;text-align:center;padding:9px 6px 3px;margin:0;line-height:1.3}
+.tpl-pick{font-size:12.5px;font-weight:800;color:var(--green);margin:0;padding:0 4px 9px;min-height:26px}
+.tpl:not(.on) .tpl-pick{color:#B9AFA9;font-weight:600}
+.badge-sm{font-size:10px;font-weight:800;padding:3px 9px;border-radius:999px;color:#1F1410}
+/* Ukuran */
+.sizegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:560px){.sizegrid{grid-template-columns:1fr}}
+.sizebtn{border:2.5px solid #D9C6B8;background:#fff;border-radius:18px;padding:16px;cursor:pointer;text-align:left;min-height:76px;color:var(--char)}
+.sizebtn.on{border-color:var(--red);background:#FFF1F0}
+.sizebtn b{font-size:16.5px;display:block}
+.sizebtn span{font-size:13.5px;color:var(--mut)}
+/* Hasil */
+.posterbox{background:var(--char);border-radius:22px;padding:14px;box-shadow:0 18px 44px rgba(31,20,16,.28)}
+canvas{width:100%;height:auto;border-radius:14px;display:block;background:#ddd}
+.mainbtn{width:100%;padding:16px;border-radius:16px;border:0;font-weight:800;cursor:pointer;font-size:16.5px;margin-top:10px;min-height:58px;font-family:inherit}
+.btn-dl{background:var(--red);color:#fff;font-size:18px;min-height:64px;box-shadow:0 6px 18px rgba(215,38,30,.3)}
+.btn-dl:active{background:var(--dark)}
+.btn-sec{background:#fff;border:2px solid #D9C6B8;color:var(--char)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--bottom-pad) + 6px);background:var(--char);color:#fff;font-size:15px;font-weight:700;padding:13px 20px;border-radius:999px;z-index:60;opacity:0;pointer-events:none;transition:opacity .25s;max-width:92vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#toast.show{opacity:1}
+.captionbox{background:#FFFBEB;border:1.5px solid #F3DFA8;border-radius:16px;padding:16px;margin-top:16px}
+#captionPreview{font-size:14px;line-height:1.65;white-space:pre-line;margin:8px 0 0}
+/* Tanda langkah sudah selesai */
+.step-check{margin-top:16px;font-size:15.5px;font-weight:800;color:#fff;background:var(--green);border-radius:14px;padding:13px 16px;display:none;align-items:center;gap:8px;line-height:1.45}
+.step-check.show{display:flex}
+.done-note{font-size:14.5px;color:var(--green);font-weight:700;margin:12px 0 0;display:none;line-height:1.5}
+.done-note.show{display:block}
+/* Tombol lihat semua template */
+.showmore{width:100%;margin-top:14px;background:#FFF1F0;border:2.5px solid var(--red);color:var(--red);border-radius:16px;padding:15px;font-size:16.5px;font-weight:800;cursor:pointer;min-height:58px;font-family:inherit}
+.showmore:active{background:#FFE3E0}
+/* Bilah bawah lengket */
+.stickybar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1.5px solid var(--line);box-shadow:0 -6px 20px rgba(31,20,16,.1);padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),0px));transform:translateY(110%);transition:transform .3s ease}
+.stickybar.show{transform:translateY(0)}
+.stickybar .in{max-width:1120px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.stickybar button{flex:1;border-radius:14px;border:0;font-weight:800;cursor:pointer;min-height:56px;font-size:16px;font-family:inherit}
+.sb-dl{background:var(--red);color:#fff;flex:2!important}
+.sb-view{background:#FFF1F0;color:var(--red);border:2px solid var(--red)!important}
+.tips{background:var(--char);color:#fff;border-radius:24px;padding:22px;margin-bottom:20px}
+.tips ul{font-size:15px;line-height:1.75;color:#F3E9E2;padding-left:20px;margin:10px 0 0}
+footer{text-align:center;font-size:13px;color:#8A7A70;padding:6px 16px 26px}
+</style></head>
+<body>
+<header><div class="hwrap">
+<div class="logo-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14 L8 6 H40 L42 14 C40 17 36 17 34 14 C32 17 28 17 26 14 C24 17 20 17 18 14 C16 17 12 17 10 14 C9 16 7 16 6 14Z" fill="#D7261E"/><rect x="9" y="16" width="30" height="24" rx="3" fill="#D7261E"/><g fill="white"><ellipse cx="29" cy="24" rx="3" ry="4.5"/><rect x="28" y="28" width="2" height="10"/><path d="M16.5 22h1.4v3h.7v-3h.7v3h.7v-3h1.4v4c0 1.2-1 2-2.5 2s-2.4-.8-2.4-2z"/><rect x="18" y="28" width="1.8" height="10"/></g></svg></div>
+<div><div class="font-d" style="font-size:21px;line-height:1">Lapak Dapur</div><div style="font-size:14px;font-weight:700">Pembuat Poster Promo</div><div style="font-size:12.5px;opacity:.88">Bikin poster jualan, tinggal isi lalu download</div></div>
+</div></header>
+
+<div class="wrap">
+
+<div style="margin-bottom:20px">
+<h1 class="font-d" style="font-size:30px;line-height:1.12;margin:0">Bikin poster promo, <span style="color:var(--red)">gampang banget</span></h1>
+<p style="font-size:16px;color:var(--mut);line-height:1.6;margin:8px 0 0">Cukup ikuti <b style="color:var(--char)">3 langkah</b> di bawah ini. Poster langsung jadi dan siap dibagikan ke Status WA, Instagram, dan grup langganan. Gratis, tanpa logo tambahan.</p>
+</div>
+
+<!-- LANGKAH 1 -->
+<section class="step" aria-labelledby="h-step1">
+<div class="step-head"><div class="step-num">1</div><div><h2 id="h-step1">Tulis menu kamu</h2><p>Isi kolom di bawah. Poster di Langkah 3 langsung berubah mengikuti tulisanmu.</p></div></div>
+
+<div class="field"><label for="shop">Nama toko / dapur kamu</label><input id="shop" value="Dapur Bu Sari" oninput="draw()" autocomplete="off"><p class="hint">Contoh: Dapur Bu Sari, Warung Pak Budi, Kedai Kopi Senja.</p></div>
+
+<div class="field"><label for="menu">Nama menu yang dijual <span class="tag-wajib">(wajib diisi)</span></label><input id="menu" value="Ayam Geprek Sambal Bawang" oninput="draw()" autocomplete="off"><p class="hint">Tulis nama makanannya saja, singkat dan jelas.</p></div>
+
+<div class="field"><label for="desc">Penjelasan singkat <span class="tag-ops">(boleh kosong)</span></label><textarea id="desc" rows="2" oninput="draw()">Ayam crispy digeprek, sambal bawang fresh, nasi pulen + lalapan + es teh.</textarea><p class="hint">Satu kalimat saja: isinya apa, rasanya bagaimana.</p></div>
+
+<div class="grid2">
+<div class="field"><label for="oldPrice">Harga asli (sebelum diskon) <span class="tag-ops">(boleh kosong)</span></label><div class="rp-wrap"><span>Rp</span><input id="oldPrice" type="number" inputmode="numeric" value="25000" oninput="draw()"></div><p class="hint">Harga ini akan dicoret di poster. Kosongkan kalau tidak ada diskon.</p></div>
+<div class="field"><label for="price">Harga promo <span class="tag-wajib">(wajib diisi)</span></label><div class="rp-wrap"><span>Rp</span><input id="price" class="price" type="number" inputmode="numeric" value="18000" oninput="draw()"></div><p class="hint">Harga yang dibayar pembeli. Ini yang tampil paling besar.</p></div>
+</div>
+
+<div class="grid2">
+<div class="field"><label for="badge">Tulisan promo</label><input id="badge" value="HEMAT 28%" oninput="draw()" autocomplete="off"><p class="hint">Contoh: HEMAT 28%, PROMO HARI INI, BELI 1 GRATIS 1.</p></div>
+<div class="field"><label for="valid">Promo berlaku sampai</label><input id="valid" value="Minggu ini aja!" oninput="draw()" autocomplete="off"><p class="hint">Contoh: Hari ini aja! / Sampai Minggu / 31 Desember.</p></div>
+</div>
+
+<div class="field"><label for="wa">Nomor WhatsApp untuk order</label><input id="wa" type="tel" inputmode="tel" value="0812-3456-7890" oninput="draw()" autocomplete="tel"><p class="hint">Nomor ini tampil di poster, supaya pembeli bisa langsung order ke kamu.</p></div>
+
+<div class="field"><label>Foto makanan <span class="tag-ops">(boleh pakai gambar emoji kalau belum ada foto)</span></label>
+<button type="button" class="upload" style="width:100%;font-family:inherit" onclick="pickPhoto()">📸 &nbsp;Tekan di sini untuk ambil foto makanan</button>
+<p id="photoMsg" role="status"></p>
+<p class="done-note" id="photoDone">✅ Foto / gambar sudah dipilih — bagus, lanjut ke Langkah 2.</p>
+<p class="hint" style="margin-top:10px">Belum punya foto? Tekan salah satu gambar di bawah ini, nanti gambar itu yang tampil di poster:</p>
+<div class="emojirow" role="group" aria-label="Pilih gambar pengganti foto">
+<button type="button" class="on" data-emoji="🍗" onclick="useEmoji('🍗',this)">🍗<small>Ayam</small></button>
+<button type="button" data-emoji="🍛" onclick="useEmoji('🍛',this)">🍛<small>Nasi</small></button>
+<button type="button" data-emoji="🍜" onclick="useEmoji('🍜',this)">🍜<small>Mie</small></button>
+<button type="button" data-emoji="🥘" onclick="useEmoji('🥘',this)">🥘<small>Masakan</small></button>
+<button type="button" data-emoji="🍰" onclick="useEmoji('🍰',this)">🍰<small>Kue</small></button>
+<button type="button" data-emoji="🧋" onclick="useEmoji('🧋',this)">🧋<small>Minuman</small></button>
+</div></div>
+<div class="step-check" id="check1" role="status">✅ Langkah 1 sudah lengkap. Lanjut ke Langkah 2 di bawah ya 👇</div>
+</section>
+
+<!-- LANGKAH 2 -->
+<section class="step" aria-labelledby="h-step2">
+<div class="step-head"><div class="step-num">2</div><div><h2 id="h-step2">Pilih tampilan poster</h2><p>Setiap gaya punya susunan yang beda — ada yang fotonya besar di atas, ada yang fotonya bulat, ada yang harganya pakai lencana meledak. Tekan yang kamu suka.</p></div></div>
+<p style="font-size:15px;font-weight:700;margin:16px 0 0">Pertama, pilih jenis promonya:</p>
+<div id="cats" style="display:flex;flex-wrap:wrap;gap:9px;margin-top:10px"></div>
+<p style="font-size:15px;color:var(--mut);margin:14px 0 0">Ada <b id="countTpl" style="color:var(--char)">50 tampilan</b> — ini sebagian dulu, tekan yang kamu suka:</p>
+<div id="tplGrid" class="tplgrid"></div>
+<button type="button" id="showMore" class="showmore" style="display:none" onclick="toggleShowMore()">👀 Lihat semua tampilan</button>
+<button type="button" class="mainbtn" style="background:var(--yel);color:var(--char)" onclick="randomTpl()">🎲 &nbsp;Bingung pilih? Tekan ini, biar dipilihkan</button>
+<p class="done-note show" id="check2">✅ Tampilan sudah dipilih: <b id="check2Name">Diskon Besar Klasik</b>. Lanjut ke Langkah 3 di bawah ya 👇</p>
+</section>
+
+<!-- LANGKAH 3 -->
+<section class="step" id="hasil" aria-labelledby="h-step3">
+<div class="step-head"><div class="step-num">3</div><div><h2 id="h-step3">Lihat hasil &amp; download</h2><p>Ini poster kamu. Kalau ada tulisan yang salah, kembali ke Langkah 1 dan perbaiki — poster ikut berubah sendiri.</p></div></div>
+<p style="font-size:16px;font-weight:700;margin:14px 0 0">👇 Ini hasil postermu. Kalau sudah puas, tekan tombol merah besar <b>Download Poster</b> di bawah ini.</p>
+
+<p style="font-size:15px;font-weight:700;margin:16px 0 0">Pilih ukuran poster:</p>
+<div class="sizegrid">
+<button type="button" id="btnSquare" class="sizebtn on" onclick="setSize('square')"><b>⬜ Persegi</b><span>Untuk Feed Instagram &amp; kirim ke grup WA — yang ini paling sering dipakai</span></button>
+<button type="button" id="btnStory" class="sizebtn" onclick="setSize('story')"><b>📱 Panjang ke atas</b><span>Untuk Status WA &amp; Story Instagram</span></button>
+</div>
+
+<p style="font-size:15.5px;color:var(--mut);margin:18px 0 10px">✅ Tampilan yang dipilih: <b id="selName" style="color:var(--char)">Diskon Besar Klasik</b> <span id="selCat">(Diskon Besar)</span></p>
+<div class="posterbox"><canvas id="poster" width="1080" height="1080" aria-label="Gambar poster promo kamu"></canvas></div>
+
+<button type="button" class="mainbtn btn-dl" onclick="downloadPNG()">⬇️ &nbsp;Download Poster (simpan gambar)</button>
+<p style="font-size:14px;color:var(--mut);text-align:center;margin:8px 0 0">Gambar tersimpan di galeri / folder Download HP kamu, siap dibagikan.</p>
+<p class="done-note" id="dlDone" style="text-align:center">✅ Poster sudah didownload! Sekarang bagikan ke Status WA atau grup langganan kamu ya.</p>
+
+<div class="captionbox"><b style="font-size:16px">📝 Tulisan untuk dibagikan bareng poster — sudah dibuatkan untukmu:</b><p id="captionPreview"></p>
+<button type="button" class="mainbtn" style="background:#fff;border:2px solid #D9C6B8;color:var(--char)" onclick="copyCaption()">📋 &nbsp;Salin tulisan ini untuk WA</button>
+<p style="font-size:13.5px;color:var(--mut);margin:8px 0 0">Setelah disalin, tempel (paste) tulisan ini saat kamu membagikan poster di WhatsApp.</p></div>
+</section>
+
+<div class="tips"><p class="font-d" style="font-size:20px;margin:0">💡 Tips supaya poster banyak dilihat</p><ul><li>Satu poster cukup untuk satu menu — jangan menumpuk banyak menu.</li><li>Pakai foto makanan asli kalau bisa — poster dengan foto asli jauh lebih menggugah daripada gambar emoji.</li><li>Bagikan jam 10.30 pagi dan 16.30 sore — jam orang mulai lapar.</li><li>Tulis batas waktunya, misalnya “Hari ini aja!” supaya pembeli cepat order.</li></ul></div>
+
+</div>
+<footer>Lapak Dapur — Pembuat Poster Promo • Gratis dipakai untuk semua penjual</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="stickybar" id="stickybar"><div class="in">
+<button type="button" class="sb-view" onclick="document.getElementById('hasil').scrollIntoView({behavior:'smooth'})">👀 Lihat Poster</button>
+<button type="button" class="sb-dl" onclick="downloadPNG()">⬇️ Download Poster</button>
+</div></div>
+
+<script>
+const CATS=["Semua","Diskon Besar","Menu Baru","Paket Hemat","Beli 1 Gratis 1","Gratis Ongkir","Flash Sale","Pre-Order","Sarapan Pagi","Keluarga","Jajanan & Minuman"];
+const PAL=[["#D7261E","#FFFFFF","#FFC530"],["#FFC530","#1F1410","#D7261E"],["#1F1410","#FFFFFF","#FFC530"],["#FFFFFF","#1F1410","#D7261E"],["#9E1410","#FFFFFF","#FFC530"],["#FFF3E0","#1F1410","#D7261E"],["#0F766E","#FFFFFF","#FFC530"],["#7C2D12","#FFF7ED","#FFC530"],["#1E3A5F","#FFFFFF","#FFC530"],["#FDF2F8","#831843","#FFC530"]];
+const STYLE_NAMES=["Klasik","Bold","Ceria","Elegan","Playful"];
+let templates=[];CATS.slice(1).forEach((cat,ci)=>{for(let i=0;i<5;i++){let p=PAL[(ci*5+i)%10];templates.push({id:ci*5+i,name:cat+" "+STYLE_NAMES[i],cat,bg:p[0],fg:p[1],accent:p[2],style:i+1,emoji:["🔥","✨","💰","🎁","🚚","⚡","📅","🌅","👨‍👩‍👧","🍡"][ci]})}});
+let selected=templates[0],sizeMode='square',photoImg=null,emojiIcon='🍗',filter='Semua',tplExpanded=false;
+const $=id=>document.getElementById(id); const fmt=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
+let toastTimer=null;
+function showToast(msg){let t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2800)}
+function renderCats(){$('cats').innerHTML=CATS.map(c=>'<button type="button" class="chip '+(filter===c?'on':'')+'" onclick="filterCat(\''+c+'\')">'+c+'</button>').join('')}
+function filterCat(c){filter=c;tplExpanded=false;renderCats();renderGrid()}
+/* Thumbnail sekarang meniru susunan asli tiap gaya: 1 Klasik (tengah), 2 Bold (foto penuh atas),
+   3 Ceria (bingkai titik), 4 Elegan (foto bulat), 5 Playful (lencana miring) */
+function thumbHTML(t){
+ let inner='';
+ if(t.style===2){inner='<span style="position:absolute;left:0;right:0;top:0;height:52px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center"><span class="mini-emoji">'+t.emoji+'</span></span><span style="margin-top:56px" class="mini-cat font-d">'+t.cat+'</span><span class="badge-sm" style="background:'+t.accent+'">PROMO</span>'}
+ else if(t.style===4){inner='<span style="width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center"><span class="mini-emoji">'+t.emoji+'</span></span><span class="mini-cat font-d">'+t.cat+'</span><span class="badge-sm" style="background:'+t.accent+'">PROMO</span>'}
+ else if(t.style===5){inner='<span class="mini-emoji">'+t.emoji+'</span><span class="mini-cat font-d">'+t.cat+'</span><span class="badge-sm" style="background:'+t.accent+';transform:rotate(-6deg)">PROMO</span>'}
+ else if(t.style===3){inner='<span class="mini-emoji">'+t.emoji+'</span><span class="mini-cat font-d">'+t.cat+'</span><span class="badge-sm" style="background:'+t.accent+'">PROMO</span><span style="position:absolute;inset:6px;border:2px dashed currentColor;opacity:.45;border-radius:12px;pointer-events:none"></span>'}
+ else{inner='<span class="mini-emoji">'+t.emoji+'</span><span class="mini-cat font-d">'+t.cat+'</span><span class="badge-sm" style="background:'+t.accent+'">PROMO</span>'}
+ return inner;
+}
+function renderGrid(){let list=templates.filter(t=>filter==='Semua'||t.cat===filter);$('countTpl').textContent=list.length+' tampilan';let shown=list;if(!tplExpanded&&list.length>10){shown=list.slice(0,10);if(list.indexOf(selected)>-1&&shown.indexOf(selected)===-1)shown.push(selected)}let sm=$('showMore');if(sm){if(list.length>10){sm.style.display='block';sm.textContent=tplExpanded?'⬆️ Tampilkan lebih sedikit':'👀 Lihat semua '+list.length+' tampilan'}else sm.style.display='none'}$('tplGrid').innerHTML=shown.map(t=>'<button type="button" class="tpl '+(selected.id===t.id?'on':'')+'" onclick="selectTpl('+t.id+')" aria-pressed="'+(selected.id===t.id)+'"><span class="tpl-top" style="background:'+t.bg+';color:'+t.fg+'">'+thumbHTML(t)+'</span><span class="tpl-name" style="display:block">'+t.name+'</span><span class="tpl-pick" style="display:block">'+(selected.id===t.id?'✓ Sedang dipakai':'Tekan untuk pakai ini')+'</span></button>').join('')}
+function toggleShowMore(){tplExpanded=!tplExpanded;renderGrid();if(!tplExpanded)document.getElementById('tplGrid').scrollIntoView({behavior:'smooth',block:'start'})}
+function selectTpl(id){selected=templates.find(t=>t.id===id);$('selName').textContent=selected.name;$('selCat').textContent='('+selected.cat+')';$('check2Name').textContent=selected.name;renderGrid();draw()}
+function randomTpl(){selectTpl(templates[Math.floor(Math.random()*templates.length)].id);showToast('✅ Sudah dipilihkan: '+selected.name);document.getElementById('hasil').scrollIntoView({behavior:'smooth'})}
+function setSize(m){sizeMode=m;$('btnSquare').classList.toggle('on',m==='square');$('btnStory').classList.toggle('on',m==='story');let c=$('poster');c.width=1080;c.height=m==='square'?1080:1920;draw()}
+function pickPhoto(){let inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.onchange=()=>loadPhoto(inp);inp.click()}
+function loadPhoto(inp){let f=inp.files&&inp.files[0];if(!f)return;let r=new FileReader();r.onload=ev=>{let img=new Image();img.onload=()=>{photoImg=img;$('photoMsg').textContent='✅ Foto kamu sudah masuk ke poster. Lihat hasilnya di Langkah 3.';$('photoDone').classList.add('show');document.querySelectorAll('.emojirow button').forEach(b=>b.classList.remove('on'));draw()};img.src=ev.target.result};r.readAsDataURL(f)}
+function useEmoji(e,btn){emojiIcon=e;photoImg=null;$('photoMsg').textContent='';$('photoDone').classList.add('show');document.querySelectorAll('.emojirow button').forEach(b=>b.classList.toggle('on',b===btn));draw()}
+function getLines(ctx,text,maxW){let words=(text||'').split(' '),lines=[],line='';for(let w of words){let test=line?line+' '+w:w;if(ctx.measureText(test).width>maxW&&line){lines.push(line);line=w}else line=test}if(line)lines.push(line);return lines}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+/* ---------- util warna & dekorasi poster ---------- */
+function hexRGB(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');return [parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)]}
+function shade(hex,amt){let c=hexRGB(hex).map(v=>Math.max(0,Math.min(255,Math.round(v+amt))));return 'rgb('+c[0]+','+c[1]+','+c[2]+')'}
+function rgba(hex,a){let c=hexRGB(hex);return 'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')'}
+function dots(ctx,x,y,cols,rows,gap,r,color){ctx.fillStyle=color;for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){ctx.beginPath();ctx.arc(x+i*gap,y+j*gap,r,0,7);ctx.fill()}}
+function starburst(ctx,cx,cy,rOuter,rInner,points,rot){ctx.beginPath();for(let i=0;i<points*2;i++){let r=i%2===0?rOuter:rInner;let a=rot+i*Math.PI/points;let px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py)}ctx.closePath()}
+function shadowOn(ctx){ctx.shadowColor='rgba(0,0,0,0.28)';ctx.shadowBlur=26;ctx.shadowOffsetY=10}
+function shadowOff(ctx){ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0}
+function fitTitle(ctx,text,maxW){let size=66;ctx.font=size+'px "Lilita One", Poppins, sans-serif';while(size>36){let ls=getLines(ctx,text,maxW);if(ls.length<=2&&ls.every(l=>ctx.measureText(l).width<=maxW))break;size-=4;ctx.font=size+'px "Lilita One", Poppins, sans-serif'}return size}
+function drawImageCover(ctx,img,x,y,w,h){let s=Math.max(w/img.width,h/img.height),dw=img.width*s,dh=img.height*s;ctx.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh)}
+/* Panel pengganti foto kalau belum ada foto: lingkaran aksen besar + emoji raksasa, bukan kotak pucat */
+function drawEmojiPanel(ctx,x,y,w,h,t){
+ let g=ctx.createRadialGradient(x+w/2,y+h/2,40,x+w/2,y+h/2,w*0.62);
+ g.addColorStop(0,rgba(t.accent,0.5));g.addColorStop(1,rgba(t.fg==='#FFFFFF'?'#000000':t.fg,0.10));
+ ctx.fillStyle=g;ctx.fillRect(x,y,w,h);
+ ctx.fillStyle=rgba(t.accent,0.85);ctx.beginPath();ctx.arc(x+w/2,y+h/2,Math.min(w,h)*0.34,0,7);ctx.fill();
+ ctx.fillStyle=rgba(t.bg,0.9);ctx.beginPath();ctx.arc(x+w/2,y+h/2,Math.min(w,h)*0.295,0,7);ctx.fill();
+ dots(ctx,x+34,y+30,5,3,22,4,rgba(t.fg,0.35));dots(ctx,x+w-140,y+h-76,5,3,22,4,rgba(t.fg,0.35));
+ ctx.font=Math.round(Math.min(w,h)*0.52)+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.fillText(emojiIcon,x+w/2,y+h/2+Math.min(w,h)*0.03);ctx.textBaseline='alphabetic';
+}
+/* ---------- gambar poster ---------- */
+function draw(){
+ let c=$('poster'),ctx=c.getContext('2d'),W=c.width,H=c.height,t=selected,isStory=H>W,pad=64,cx=W/2,style=t.style;
+ let shop=($('shop').value||'Dapurku'),menu=($('menu').value||'Nama Menu'),desc=($('desc').value||''),badge=($('badge').value||'PROMO'),valid=($('valid').value||''),wa=($('wa').value||'');
+ let oldV=Number($('oldPrice').value||0),priceV=Number($('price').value||0);
+ let disc=(oldV>priceV&&priceV>0)?Math.round((1-priceV/oldV)*100):0;
+ /* Latar: gradasi dua arah + lingkaran dekorasi + pola titik */
+ let g=ctx.createLinearGradient(0,0,W*0.25,H);g.addColorStop(0,shade(t.bg,14));g.addColorStop(1,shade(t.bg,-22));ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle=rgba(t.accent,0.16);ctx.beginPath();ctx.arc(W-40,30,230,0,7);ctx.fill();ctx.beginPath();ctx.arc(10,H-30,190,0,7);ctx.fill();
+ ctx.fillStyle=rgba(t.accent,0.10);ctx.beginPath();ctx.arc(W*0.12,H*0.30,120,0,7);ctx.fill();
+ dots(ctx,W-196,26,6,3,30,5,rgba(t.fg,0.28));dots(ctx,36,H-120,6,3,30,5,rgba(t.fg,0.22));
+ /* Bingkai sesuai gaya */
+ if(style===3){ctx.save();ctx.strokeStyle=rgba(t.fg,0.55);ctx.lineWidth=4;ctx.setLineDash([16,12]);rr(ctx,26,26,W-52,H-52,30);ctx.stroke();ctx.restore()}
+ if(style===4){ctx.strokeStyle=rgba(t.accent,0.9);ctx.lineWidth=3;rr(ctx,30,30,W-60,H-60,24);ctx.stroke();ctx.strokeStyle=rgba(t.fg,0.4);ctx.lineWidth=1.5;rr(ctx,42,42,W-84,H-84,18);ctx.stroke()}
+ ctx.textAlign='center';
+ /* Nama toko */
+ ctx.fillStyle=t.fg;ctx.globalAlpha=.95;ctx.font='700 29px Poppins, sans-serif';
+ let shopTxt=shop.toUpperCase();while(ctx.measureText(shopTxt).width>W-160&&shopTxt.length>4)shopTxt=shopTxt.slice(0,-1);
+ ctx.fillText(shopTxt,cx,84);ctx.globalAlpha=1;
+ ctx.fillStyle=t.accent;rr(ctx,cx-46,100,92,7,4);ctx.fill();
+ /* Lencana promo */
+ ctx.font='800 33px Poppins, sans-serif';let bw=ctx.measureText(badge).width+58;
+ let badgeX=cx, badgeY=126;
+ ctx.save();if(style===5){ctx.translate(cx,156);ctx.rotate(-0.045);badgeX=0;badgeY=-30}
+ shadowOn(ctx);ctx.fillStyle=t.accent;rr(ctx,badgeX-bw/2,badgeY,bw,58,29);ctx.fill();shadowOff(ctx);
+ ctx.fillStyle='#1F1410';ctx.fillText(badge,badgeX,badgeY+41);ctx.restore();
+ /* ---- Area foto: susunannya beda per gaya ---- */
+ let imgY=214,imgH=isStory?540:348,imgX=pad,imgW=W-pad*2,afterImg=0;
+ if(style===2){ /* Bold: foto penuh selebar poster */
+   imgX=0;imgW=W;imgH=isStory?600:392;
+   ctx.save();ctx.beginPath();ctx.rect(0,imgY,W,imgH);ctx.clip();
+   if(photoImg)drawImageCover(ctx,photoImg,0,imgY,W,imgH);else drawEmojiPanel(ctx,0,imgY,W,imgH,t);
+   let gg=ctx.createLinearGradient(0,imgY+imgH-90,0,imgY+imgH);gg.addColorStop(0,'rgba(0,0,0,0)');gg.addColorStop(1,'rgba(0,0,0,0.28)');ctx.fillStyle=gg;ctx.fillRect(0,imgY,W,imgH);ctx.restore();
+   afterImg=imgY+imgH;
+ } else if(style===4){ /* Elegan: foto bulat di tengah */
+   let r=isStory?215:172,cyI=imgY+r;
+   ctx.save();shadowOn(ctx);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(cx,cyI,r+10,0,7);ctx.fill();shadowOff(ctx);
+   ctx.beginPath();ctx.arc(cx,cyI,r,0,7);ctx.clip();
+   if(photoImg)drawImageCover(ctx,photoImg,cx-r,cyI-r,r*2,r*2);else drawEmojiPanel(ctx,cx-r,cyI-r,r*2,r*2,t);
+   ctx.restore();
+   ctx.strokeStyle=rgba(t.accent,0.95);ctx.lineWidth=5;ctx.beginPath();ctx.arc(cx,cyI,r+10,0,7);ctx.stroke();
+   afterImg=cyI+r+10;
+ } else { /* Klasik / Ceria / Playful: kartu foto sudut bulat + bayangan */
+   shadowOn(ctx);ctx.fillStyle='#fff';rr(ctx,imgX-6,imgY-6,imgW+12,imgH+12,36);ctx.fill();shadowOff(ctx);
+   ctx.save();rr(ctx,imgX,imgY,imgW,imgH,30);ctx.clip();
+   if(photoImg)drawImageCover(ctx,photoImg,imgX,imgY,imgW,imgH);else drawEmojiPanel(ctx,imgX,imgY,imgW,imgH,t);
+   ctx.restore();
+   afterImg=imgY+imgH;
+ }
+ /* Lencana diskon meledak di pojok foto */
+ if(disc>0){
+   let bx=style===4?cx+150:imgX+imgW-58, by=style===4?imgY+52:imgY+56;
+   if(style===2){bx=W-84;by=imgY+64}
+   ctx.save();ctx.translate(bx,by);ctx.rotate(-0.18);shadowOn(ctx);
+   ctx.fillStyle='#FFC530';starburst(ctx,0,0,74,58,14,0.2);ctx.fill();shadowOff(ctx);
+   ctx.strokeStyle='#1F1410';ctx.lineWidth=3;starburst(ctx,0,0,74,58,14,0.2);ctx.stroke();
+   ctx.fillStyle='#1F1410';ctx.font='800 21px Poppins, sans-serif';ctx.fillText('HEMAT',0,-8);
+   ctx.font='44px "Lilita One", sans-serif';ctx.fillText(disc+'%',0,34);ctx.restore();
+ }
+ /* Judul menu */
+ let alignLeft=(style===2),tx=alignLeft?pad:cx;
+ ctx.textAlign=alignLeft?'left':'center';ctx.fillStyle=t.fg;
+ let tSize=fitTitle(ctx,menu,W-150),tLines=getLines(ctx,menu,W-150).slice(0,2);
+ ctx.save();ctx.shadowColor='rgba(0,0,0,0.22)';ctx.shadowBlur=8;ctx.shadowOffsetY=3;
+ let titleY=afterImg+(isStory?96:80);tLines.forEach((l,i)=>ctx.fillText(l,tx,titleY+i*(tSize*1.06)));ctx.restore();
+ /* Deskripsi */
+ let descY=titleY+tLines.length*(tSize*1.06)+16;
+ ctx.font='400 27px Poppins, sans-serif';ctx.globalAlpha=.93;
+ let dLines=getLines(ctx,desc,W-170).slice(0,isStory?3:2);dLines.forEach((l,i)=>ctx.fillText(l,tx,descY+i*37));ctx.globalAlpha=1;
+ /* ---- Kartu harga model kupon ---- */
+ let boxH=148,boxY=descY+dLines.length*37+(isStory?64:34);
+ if(isStory)boxY=Math.min(boxY,H-420);
+ shadowOn(ctx);ctx.fillStyle='#FFFFFF';rr(ctx,pad,boxY,W-pad*2,boxH,24);ctx.fill();shadowOff(ctx);
+ /* garis sobek kupon + dua lingkaran notch */
+ ctx.save();ctx.strokeStyle='rgba(31,20,16,0.18)';ctx.lineWidth=3;ctx.setLineDash([10,9]);ctx.beginPath();ctx.moveTo(pad+24,boxY+boxH/2);ctx.lineTo(W-pad-24,boxY+boxH/2);ctx.stroke();ctx.restore();
+ ctx.fillStyle=t.bg;ctx.beginPath();ctx.arc(pad,boxY+boxH/2,15,0,7);ctx.fill();ctx.beginPath();ctx.arc(W-pad,boxY+boxH/2,15,0,7);ctx.fill();
+ ctx.textAlign='left';ctx.fillStyle='#1F1410';ctx.font='800 22px Poppins, sans-serif';ctx.fillText('HARGA SPESIAL',pad+32,boxY+46);
+ if(oldV>0){ctx.fillStyle='#8A7A70';ctx.font='600 31px Poppins, sans-serif';let old=fmt(oldV);ctx.fillText(old,pad+32,boxY+boxH-30);let w=ctx.measureText(old).width;ctx.strokeStyle='#D7261E';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(pad+28,boxY+boxH-41);ctx.lineTo(pad+36+w,boxY+boxH-41);ctx.stroke()}
+ else{ctx.fillStyle='#8A7A70';ctx.font='600 24px Poppins, sans-serif';ctx.fillText(valid||'Promo spesial hari ini',pad+32,boxY+boxH-30)}
+ ctx.textAlign='right';ctx.fillStyle='#D7261E';
+ let pSize=58;ctx.font=pSize+'px "Lilita One", sans-serif';while(ctx.measureText(fmt(priceV)).width>(W-pad*2)*0.52&&pSize>34){pSize-=4;ctx.font=pSize+'px "Lilita One", sans-serif'}
+ ctx.fillText(fmt(priceV),W-pad-30,boxY+boxH/2-2);
+ ctx.fillStyle='#0B7A4B';ctx.font='800 20px Poppins, sans-serif';ctx.fillText('LANGSUNG ORDER 👇',W-pad-30,boxY+boxH-30);
+ /* ---- Kaki poster: tombol WA + masa berlaku ---- */
+ let fy=H-132;shadowOn(ctx);ctx.fillStyle=t.accent;rr(ctx,pad,fy,W-pad*2,70,35);ctx.fill();shadowOff(ctx);
+ ctx.fillStyle='#1F1410';ctx.textAlign='center';ctx.font='800 28px Poppins, sans-serif';
+ let waTxt='📲 Order WA: '+wa;while(ctx.measureText(waTxt).width>W-pad*2-56&&waTxt.length>10)waTxt=waTxt.slice(0,-1);
+ ctx.fillText(waTxt,cx,fy+46);
+ ctx.fillStyle=t.fg;ctx.font='600 23px Poppins, sans-serif';ctx.globalAlpha=.92;
+ ctx.fillText((valid?('⏰ '+valid+'   •   '):'')+t.cat+' '+t.emoji,cx,H-26);ctx.globalAlpha=1;
+ $('check1').classList.toggle('show',!!($('menu').value.trim()&&$('price').value));
+ updateCaption();
+}
+function captionText(){return '🔥 PROMO '+selected.cat.toUpperCase()+' 🔥\n\n'+$('menu').value+'\n'+$('desc').value+'\n\n💰 '+($('oldPrice').value?'~~'+fmt($('oldPrice').value)+'~~ → ':'')+fmt($('price').value)+'\n🏷️ '+$('badge').value+' • '+$('valid').value+'\n\nOrder sekarang 👇\nWA: '+$('wa').value+'\n— '+$('shop').value}
+function updateCaption(){let el=$('captionPreview');if(el)el.textContent=captionText()}
+function copyCaption(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(captionText()).then(()=>showToast('✅ Tulisan berhasil disalin! Tinggal tempel di WhatsApp.')).catch(()=>showToast('Maaf, tulisan gagal disalin. Coba tekan lagi.'))}else{showToast('Maaf, fitur salin tidak tersedia di HP ini.')}}
+function downloadPNG(){let a=document.createElement('a');a.download='poster-'+($('menu').value||'menu').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-'+sizeMode+'.png';a.href=$('poster').toDataURL('image/png');a.click();$('dlDone').classList.add('show');showToast('✅ Poster sedang didownload. Cek galeri HP kamu ya!')}
+function onScroll(){let bar=$('stickybar');if(!bar)return;let pastForm=window.scrollY>window.innerHeight*0.55;let nearHasil=false;let h=$('hasil');if(h){let r=h.getBoundingClientRect();nearHasil=r.top<window.innerHeight&&r.bottom>0}bar.classList.toggle('show',pastForm&&!nearHasil)}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+renderCats();renderGrid();draw();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>draw());
+</script></body></html>

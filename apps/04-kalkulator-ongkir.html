@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light"/>
+<title>Kalkulator Ongkir & Antar - Lapak Dapur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#D7261E;--red-dark:#9E1410;--red-soft:#FFF1F0;--yellow:#FFC530;--yellow-soft:#FFF6D6;--ink:#1F1410;--muted:#574A44;--line:#E8CFC8;--card:#fff;--bg:#FFF7F3;--green:#137333;--green-bg:#D9F2E3;--wa:#0E7C3F;--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.6;padding-bottom:124px}
+::selection{background:var(--yellow);color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:8px}
+a{color:var(--red-dark)}
+.topbar{background:var(--red);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:30}
+.tent{width:48px;height:48px;background:#fff;border-radius:14px;display:grid;place-items:center;flex-shrink:0}
+.brand-text{line-height:1}
+.brand-text strong{font-family:"Lilita One",sans-serif;font-size:26px;display:block;font-weight:400}
+.brand-text span{font-size:12px;font-weight:600;opacity:.95}
+.top-pill{margin-left:auto;background:#fff;color:var(--red-dark);font-weight:800;font-size:13px;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.wrap{max-width:920px;margin:0 auto;padding:16px 14px 32px}
+.hero{background:var(--red);border-radius:24px;padding:20px 18px 16px;color:#fff}
+.hero h1{font-family:"Lilita One",sans-serif;font-weight:400;font-size:clamp(32px,7vw,52px);line-height:1.02;margin:0 0 8px}
+.hero h1 em{color:var(--yellow);font-style:normal}
+.hero p{margin:0;font-size:16px;max-width:620px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+@media(max-width:560px){.steps{grid-template-columns:repeat(3,1fr);gap:8px}.step{flex-direction:column;gap:6px!important;padding:10px!important}.step b{font-size:13px!important}.step span{font-size:11px!important}.step-num{width:28px!important;height:28px!important;font-size:15px!important}}
+.step{background:#fff;color:var(--ink);border-radius:16px;padding:14px;display:flex;gap:12px;align-items:flex-start}
+.step-num{width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center;flex-shrink:0;font-size:18px}
+.step b{display:block;font-size:16px;line-height:1.3}
+.step span{font-size:15px;color:var(--muted);line-height:1.45;display:block}
+.card{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:26px 20px;margin-top:18px}
+.card.main{border-color:var(--red);box-shadow:0 10px 28px rgba(158,20,16,.12)}
+.card h2{font-family:"Lilita One",sans-serif;font-weight:400;font-size:28px;line-height:1.1;margin:0 0 6px}
+.card h3{font-size:17px;margin:22px 0 10px}
+.sub{color:var(--muted);font-size:17px;margin:0 0 18px;line-height:1.55}
+label{font-size:18px;font-weight:700;display:block;margin-bottom:8px;line-height:1.35}
+.hint,.help{font-size:15px;color:var(--muted);font-weight:400;line-height:1.55}
+.help{background:var(--yellow-soft);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:15px;color:#4A3A12}
+input,select,textarea{width:100%;min-height:60px;padding:14px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font-family:inherit;font-size:18px}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--red);outline-offset:1px;border-color:var(--red)}
+.field{margin-bottom:24px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.row2{grid-template-columns:1fr}}
+.stepper{display:grid;grid-template-columns:64px 1fr 64px;gap:10px;align-items:stretch}
+.stepper button{border:2px solid var(--red);background:#fff;color:var(--red);border-radius:14px;font-size:30px;font-weight:800;min-height:64px;cursor:pointer;line-height:1}
+.stepper button:active{background:var(--red);color:#fff}
+.stepper input{font-size:24px;font-weight:800;text-align:center;min-height:64px}
+input[type=range]{accent-color:var(--red)}
+.echo{font-size:20px;font-weight:800;color:var(--red-dark);margin:8px 0 0;min-height:30px}
+.plain-summary{background:var(--yellow);color:var(--ink);border-radius:14px;padding:14px;font-size:17px;font-weight:600;line-height:1.5;margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:12px 18px;min-height:56px;font-weight:700;font-size:16px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:640px){.methods{grid-template-columns:1fr}}
+.method-btn{border:2px solid var(--line);background:#fff;border-radius:16px;padding:16px 12px;min-height:88px;cursor:pointer;font-family:inherit;text-align:left;display:flex;gap:12px;align-items:flex-start;color:var(--ink)}
+.method-btn .ic{font-size:28px;line-height:1}
+.method-btn b{display:block;font-size:17px;line-height:1.3}
+.method-btn span{font-size:15px;color:var(--muted);line-height:1.45;display:block}
+.method-btn.active{border-color:var(--red);background:var(--red-soft)}
+.method-btn.active b{color:var(--red-dark)}
+.subsidy-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.subsidy-btns button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:14px 8px;min-height:64px;font-family:inherit;font-weight:800;font-size:16px;cursor:pointer;color:var(--ink)}
+.subsidy-btns button.active{background:var(--yellow);border-color:#D9A400}
+.result-box{background:var(--ink);color:#fff;border-radius:20px;padding:20px;margin-top:6px}
+.result-label{font-size:17px;font-weight:600;opacity:.92}
+.big-price{font-family:"Lilita One",sans-serif;font-size:64px;line-height:1;margin:6px 0 4px}
+.total-row{display:flex;justify-content:space-between;gap:12px;background:rgba(255,255,255,.12);border-radius:14px;padding:14px;margin-top:14px;flex-wrap:wrap}
+.total-row b{font-size:22px}
+.breakdown{margin-top:14px;display:grid;gap:8px;font-size:17px}
+.breakdown div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed rgba(255,255,255,.25);padding-bottom:6px}
+.badge{display:inline-flex;padding:8px 12px;border-radius:999px;font-size:14px;font-weight:800;line-height:1.3}
+.badge-free{background:var(--green-bg);color:var(--green)}
+.badge-pay{background:#FEF3C7;color:#7C4A03}
+.btn{border:0;cursor:pointer;border-radius:16px;padding:16px;font-weight:800;font-family:inherit;font-size:18px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;width:100%;text-decoration:none;text-align:center;line-height:1.3}
+.btn-red{background:var(--red);color:#fff}
+.btn-yellow{background:var(--yellow);color:var(--ink)}
+.btn-outline{background:#fff;border:2px solid var(--ink);color:var(--ink)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn:active{transform:scale(.99)}
+.actions{display:grid;gap:12px;margin-top:16px}
+details{border:2px solid var(--line);border-radius:16px;padding:6px 16px 16px;background:#fff}
+summary{font-weight:800;font-size:17px;padding:14px 0;cursor:pointer;min-height:56px}
+details.fold{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:0 18px 22px;margin-top:16px}
+details.fold>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:20px 0 4px;min-height:72px;cursor:pointer}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary .fold-title{font-family:"Lilita One",sans-serif;font-weight:400;font-size:26px;line-height:1.15;color:var(--ink)}
+details.fold>summary .fold-cta{margin-left:auto;flex-shrink:0;background:var(--red);color:#fff;font-size:15px;font-weight:800;padding:12px 16px;border-radius:999px;white-space:nowrap}
+details.fold .fold-when-open{display:none}
+details.fold[open ]>summary .fold-when-open{display:inline}
+details.fold[open ]>summary .fold-when-closed{display:none}
+details.fold>summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:8px}
+details.inner-fold{border:2px solid var(--line);border-radius:16px;padding:4px 16px 16px;background:#fff;margin-top:4px}
+details.inner-fold>summary{font-size:18px;min-height:64px;display:flex;align-items:center;gap:10px;list-style:none}
+details.inner-fold>summary::-webkit-details-marker{display:none}
+.compare{display:grid;gap:10px}
+.comp{border:2px solid var(--line);border-radius:16px;padding:16px;display:flex;gap:14px;align-items:flex-start}
+.comp.active{border-color:var(--red);background:var(--red-soft)}
+.comp .amt{font-size:24px;font-weight:800;white-space:nowrap}
+.comp p{font-size:15px;color:var(--muted);margin:2px 0 0}
+.zone-card{border:2px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;background:var(--bg)}
+.zone-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.zone-dot{width:16px;height:16px;border-radius:50%;flex-shrink:0}
+.zone-card label{font-size:15px}
+.zone-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.zone-grid{grid-template-columns:1fr}}
+textarea{resize:vertical;min-height:190px;line-height:1.6;font-size:16px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:118px;background:var(--ink);color:#fff;padding:14px 18px;border-radius:999px;font-size:15px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+.tip{background:var(--yellow-soft);border-radius:16px;padding:16px;margin-top:12px}
+.tip b{display:block;font-size:16px}
+.tip p{margin:4px 0 0;font-size:15px;color:#4A3A12}
+.sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:2px solid var(--line);padding:12px 14px calc(12px + max(env(safe-area-inset-bottom,0px),0px));display:flex;gap:12px;align-items:center;box-shadow:0 -8px 24px rgba(0,0,0,.08)}
+.sticky-bar .price{line-height:1.15;min-width:120px}
+.sticky-bar .price span{font-size:14px;font-weight:700;color:var(--muted);display:block}
+.sticky-bar .price b{font-size:28px}
+.sticky-bar .btn{min-height:60px;flex:1}
+.footer-note{text-align:center;color:var(--muted);font-size:14px;margin-top:20px}
+.warn{display:none;background:#FEE2E2;color:#7F1D1D;border-radius:14px;padding:14px;font-weight:700;font-size:15px;margin-top:14px}
+.cost-box{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:16px;font-size:15px;display:grid;gap:8px}
+.cost-box .r{display:flex;justify-content:space-between;gap:12px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="tent" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 48 48" fill="none"><path d="M6 14c0-3 2-5 5-5h26c3 0 5 2 5 5-1 4-4 6-7 5-1 2-3 3-5 3s-4-1-5-3c-1 2-3 3-5 3s-4-1-5-3c-3 1-6-1-7-5z" fill="#D7261E"/><path d="M9 21h30v19a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3V21z" fill="#D7261E"/><path d="M19 27v9M16.5 27v4c0 1.5 1 2.5 2.5 2.5S21.5 32.5 21.5 31v-4M28 36c2.8 0 4.5-2 4.5-4.8S30.8 27 28 27s-4.5 1.9-4.5 4.2S25.2 36 28 36z" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+  <div class="brand-text"><strong>Lapak Dapur</strong><span>Untuk penjual makanan rumahan</span></div>
+  <div class="top-pill">Aplikasi 4 dari 10</div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <h1>Hitung ongkir,<br>langsung <em>jelas.</em></h1>
+    <p>Tidak perlu menebak lagi. Isi jarak dan harga belanja pembeli, ongkirnya langsung muncul. Tinggal kirim ke WhatsApp.</p>
+    <div class="steps" aria-label="Cara pakai">
+      <div class="step"><div class="step-num">1</div><div><b>Isi jaraknya</b><span>Seberapa jauh rumah pembeli?</span></div></div>
+      <div class="step"><div class="step-num">2</div><div><b>Lihat ongkirnya</b><span>Harga langsung muncul besar-besar di bawah.</span></div></div>
+      <div class="step"><div class="step-num">3</div><div><b>Kirim ke pembeli</b><span>Tekan tombol hijau WhatsApp.</span></div></div>
+    </div>
+  </section>
+
+  <!-- CALCULATOR FIRST -->
+  <section class="card main" aria-labelledby="hitung">
+    <h2 id="hitung">Hitung ongkir pembeli ini</h2>
+    <p class="sub">Cukup isi 2 hal ini saja. Yang lain boleh dibiarkan.</p>
+
+    <div class="field">
+      <label for="distanceNum">1. Berapa jauh jarak antar?</label>
+      <div class="stepper">
+        <button type="button" id="distMinus" aria-label="Kurangi jarak">−</button>
+        <input id="distanceNum" type="number" inputmode="decimal" value="4" min="0" step="0.5" aria-describedby="distHelp">
+        <button type="button" id="distPlus" aria-label="Tambah jarak">+</button>
+      </div>
+      <div class="chips" role="group" aria-label="Pilih jarak cepat">
+        <button type="button" class="chip" data-km="1">Dekat · 1 km</button>
+        <button type="button" class="chip" data-km="3">3 km</button>
+        <button type="button" class="chip active" data-km="4">4 km</button>
+        <button type="button" class="chip" data-km="7">7 km</button>
+        <button type="button" class="chip" data-km="10">Jauh · 10 km</button>
+      </div>
+      <p class="help" id="distHelp">💡 Cara tahu jarak: buka Google Maps, ketik alamat pembeli, lihat angka km-nya. Bulatkan saja, tidak perlu pas.</p>
+      <div style="text-align:center;font-weight:800;font-size:26px;margin-top:10px" id="distBadge">Jarak: 4,0 km</div>
+    </div>
+
+    <div class="field">
+      <label for="orderTotal">2. Total belanja pembeli berapa? (Rp)</label>
+      <input id="orderTotal" type="number" inputmode="numeric" value="65000" min="0" step="1000" placeholder="Contoh: 65000">
+      <p class="echo" id="totalEcho" aria-live="polite">= Rp65.000</p>
+      <p class="hint" style="margin-top:2px">Tulis angkanya saja, tanpa titik. Contoh: beli Rp65.000 → tulis <b>65000</b>.</p>
+    </div>
+
+    <div class="field">
+      <label for="address">Nama daerah pembeli <span class="hint">(boleh kosong)</span></label>
+      <input id="address" type="text" placeholder="Contoh: Sukajadi, dekat pasar">
+    </div>
+
+    <div class="field">
+      <label>3. Diantar pakai apa?</label>
+      <div class="methods" role="group" aria-label="Cara antar">
+        <button type="button" class="method-btn active" data-method="sendiri"><span class="ic" aria-hidden="true">🛵</span><span><b>Saya antar sendiri</b><span>Pakai motor sendiri</span></span></button>
+        <button type="button" class="method-btn" data-method="ojol"><span class="ic" aria-hidden="true">📦</span><span><b>Pakai ojol</b><span>Gojek / Grab / kurir</span></span></button>
+        <button type="button" class="method-btn" data-method="ambil"><span class="ic" aria-hidden="true">🏠</span><span><b>Pembeli ambil sendiri</b><span>Tidak ada ongkir</span></span></button>
+      </div>
+      <p class="help" id="methodHint">Kamu antar sendiri pakai tarif yang sudah diatur di bawah.</p>
+    </div>
+
+    <div class="result-box" aria-live="polite">
+      <div class="result-label">Ongkir yang dibayar pembeli</div>
+      <div class="big-price" id="finalFee">Rp13.000</div>
+      <div id="freeBadge"></div>
+      <div class="total-row"><span>Total yang harus dibayar pembeli<br><span style="font-size:14px;opacity:.85">Belanja + ongkir</span></span><b id="grandTotal">Rp78.000</b></div>
+      <div class="plain-summary" id="plainSummary"></div>
+      <div class="breakdown" id="breakdown"></div>
+      <div style="margin-top:12px;font-size:16px">Kalau sekali jalan antar ke banyak alamat: <b id="perAddress">—</b></div>
+    </div>
+
+    <div class="field" style="margin-top:18px">
+      <label for="ordersCount">Sekali jalan, antar ke berapa alamat? <span class="hint">(biasanya 1)</span></label>
+      <input id="ordersCount" type="number" inputmode="numeric" value="1" min="1" max="10" step="1">
+      <p class="hint" style="margin-top:6px">Isi lebih dari 1 kalau kamu antar beberapa pembeli sekalian dalam satu perjalanan. Ongkir per orang jadi lebih murah.</p>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener">💬 Kirim Rincian ke WhatsApp Pembeli</a>
+      <button class="btn btn-outline" id="copyQuoteBtn" type="button">📋 Salin Rincian (untuk ditempel di chat)</button>
+    </div>
+    <p class="warn" id="overLimit">⚠️ Jarak ini terlalu jauh dari batas antar kamu. Bilang ke pembeli: silakan ambil sendiri, atau pakai ojol dari rumah pembeli.</p>
+  </section>
+
+  <!-- SETTINGS -->
+  <details class="fold" aria-labelledby="atur">
+    <summary><span class="fold-title" id="atur">Atur harga ongkirmu</span><span class="fold-cta fold-when-closed">Ketuk untuk membuka</span><span class="fold-cta fold-when-open">Tutup</span></summary>
+    <p class="sub">Harga di bawah ini sudah ada contohnya dan <b>sudah bisa langsung dipakai</b>. Boleh tidak dibuka sama sekali. Ubah hanya kalau harga di kotamu berbeda.</p>
+    <div style="background:var(--red-soft);border-radius:14px;padding:14px;margin-bottom:18px;font-size:16px">
+      <b>Harga kamu sekarang:</b><br>
+      Mulai dari <b id="heroBase">Rp5.000</b> · Tambahan <b id="heroPerKm">Rp2.000 / km</b> · Gratis ongkir kalau belanja <b id="heroFree">Rp100 rb</b> ke atas
+    </div>
+    <div class="row2">
+      <div class="field"><label for="baseFee">Harga mulai antar (Rp)</label><input id="baseFee" type="number" inputmode="numeric" value="5000" min="0" step="500"><p class="hint" style="margin-top:6px">Harga paling awal, untuk jarak paling dekat. Contoh: 5000</p></div>
+      <div class="field"><label for="perKm">Tambahan tiap 1 km (Rp)</label><input id="perKm" type="number" inputmode="numeric" value="2000" min="0" step="250"><p class="hint" style="margin-top:6px">Makin jauh, tambah segini per km. Contoh: 2000</p></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="minFee">Ongkir paling murah (Rp)</label><input id="minFee" type="number" inputmode="numeric" value="5000" min="0" step="500"><p class="hint" style="margin-top:6px">Ongkir tidak akan di bawah angka ini.</p></div>
+      <div class="field"><label for="roundTo">Bulatkan harga biar gampang bayar</label><select id="roundTo"><option value="100">Ke Rp100 terdekat</option><option value="500" selected>Ke Rp500 terdekat (paling gampang)</option><option value="1000">Ke Rp1.000 terdekat</option></select></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="freeThreshold">Gratis ongkir kalau belanja minimal (Rp)</label><input id="freeThreshold" type="number" inputmode="numeric" value="100000" min="0" step="5000"><p class="hint" style="margin-top:6px">Isi 0 kalau tidak mau ada gratis ongkir.</p></div>
+      <div class="field"><label for="maxKm">Paling jauh kamu mau antar (km)</label><input id="maxKm" type="number" inputmode="numeric" value="15" min="1" step="1"></div>
+    </div>
+
+    <h3>Mau bantu bayar ongkir pembeli?</h3>
+    <p class="hint" style="margin-bottom:10px">Kalau kamu bantu bayar sebagian, pembeli lebih senang. Tapi ongkir yang kamu terima jadi lebih kecil.</p>
+    <div class="subsidy-btns" role="group" aria-label="Bantuan ongkir">
+      <button type="button" class="sub-btn active" data-sub="0">Tidak bantu<br><span style="font-size:13px;font-weight:600">Pembeli bayar penuh</span></button>
+      <button type="button" class="sub-btn" data-sub="50">Bantu setengah<br><span style="font-size:13px;font-weight:600">50% dari ongkir</span></button>
+      <button type="button" class="sub-btn" data-sub="100">Bantu semua<br><span style="font-size:13px;font-weight:600">Gratis untuk pembeli</span></button>
+    </div>
+    <input id="subsidy" type="range" min="0" max="100" step="10" value="0" aria-label="Persentase bantuan ongkir" style="margin-top:12px;min-height:48px">
+    <div style="text-align:center;font-weight:800">Kamu bantu: <span id="subsidyBadge">0%</span></div>
+  </details>
+
+  <details class="fold">
+    <summary><span class="fold-title">Siapa yang bayar ongkir?</span><span class="fold-cta fold-when-closed">Ketuk untuk membuka</span><span class="fold-cta fold-when-open">Tutup</span></summary>
+    <p class="sub">Ini perbandingan sederhana supaya kamu gampang memilih: ongkir dibayar pembeli semua, dibantu setengah, atau kamu bayar semua.</p>
+    <div class="compare" id="compareBox"></div>
+  </details>
+
+  <details class="fold">
+    <summary><span class="fold-title">Daftar zona antar</span><span class="fold-cta fold-when-closed">Ketuk untuk membuka</span><span class="fold-cta fold-when-open">Tutup</span></summary>
+    <p class="sub">Zona itu kelompok jarak. Misalnya dekat = murah, jauh = lebih mahal. Kamu boleh ubah nama daerah dan harganya.</p>
+    <div id="zoneBody"></div>
+    <button class="btn btn-outline" id="addZoneBtn" type="button">+ Tambah Zona Baru</button>
+  </details>
+
+  <section class="card">
+    <h2>Teks aturan ongkir — siap kirim</h2>
+    <p class="sub">Teks di bawah ini sudah jadi. Tinggal tekan tombol hijau untuk kirim ke WhatsApp, atau salin untuk ditempel di status / info toko.</p>
+    <textarea id="rulesText" readonly aria-label="Teks aturan ongkir"></textarea>
+    <div class="actions">
+      <a class="btn btn-wa" id="waRulesBtn" href="#" target="_blank" rel="noopener">💬 Kirim Aturan Ini via WhatsApp</a>
+      <button class="btn btn-yellow" id="copyRulesBtn" type="button">📋 Salin Teks Aturan</button>
+    </div>
+  </section>
+
+  <div style="margin-top:16px">
+    <details>
+      <summary>▶ Cek: antar sendiri untung atau rugi? (untuk yang mau hitung detail)</summary>
+      <p class="hint" style="margin:8px 0 14px">Bagian ini tidak wajib. Isi saja kalau kamu mau tahu biaya bensin dan waktumu.</p>
+      <div class="field"><label for="fuelPrice">Harga bensin 1 liter (Rp)</label><input id="fuelPrice" type="number" value="10000" step="500"></div>
+      <div class="field"><label for="fuelEff">Motor kamu 1 liter bisa berapa km?</label><input id="fuelEff" type="number" value="45" step="1"><p class="hint" style="margin-top:6px">Motor bebek / matic biasanya 40–50 km per liter.</p></div>
+      <div class="field"><label for="timeValue">Upah waktumu 1 jam mau dihitung berapa? (Rp)</label><input id="timeValue" type="number" value="15000" step="1000"><p class="hint" style="margin-top:6px">Isi 0 kalau tidak mau menghitung waktu.</p></div>
+      <div id="costCheck" class="cost-box"></div>
+      <div class="tip"><b>🚦 Antar banyak alamat sekalian = lebih untung</b><p>Kalau 3 pembeli searah, antar dalam 1 perjalanan. Isi angka 3 di “berapa alamat” di kalkulator atas.</p></div>
+    </details>
+  </div>
+
+  <div class="tip"><b>📍 Cara ukur jarak paling gampang</b><p>Buka Google Maps → ketik alamat pembeli → pilih rute motor → lihat angka km. Bulatkan ke angka terdekat.</p></div>
+  <div class="tip"><b>🎁 Gratis ongkir bikin pembeli tambah belanja</b><p>Contoh: gratis ongkir kalau belanja Rp100.000. Pembeli yang belanja Rp85.000 biasanya akan tambah 1 menu lagi.</p></div>
+  <div class="tip"><b>⏰ Tulis jam antar dengan jelas</b><p>Contoh: “Antar jam 11 siang dan 4 sore. Pesan sebelum jam 10 ikut antar siang.”</p></div>
+
+  <p class="footer-note">Bagian dari 10 Aplikasi Lapak Dapur • Harga & zona di halaman ini adalah contoh awal — sesuaikan dengan kotamu.</p>
+</div>
+
+<div class="sticky-bar" aria-label="Hasil ongkir">
+  <div class="price"><span>Ongkir pembeli</span><b id="stickyFee">Rp13.000</b></div>
+  <a class="btn btn-wa" id="stickyWa" href="#" target="_blank" rel="noopener" style="width:auto">💬 Kirim ke WA</a>
+</div>
+<div class="toast" id="toast" role="status">Berhasil disalin!</div>
+
+<script>
+var $=function(id){return document.getElementById(id)};
+var state={method:'sendiri'};
+var zones=[
+ {color:'#22C55E',name:'Dekat — Komplek & kampung sebelah',from:0,to:3,fee:5000,time:'15–25 menit'},
+ {color:'#FFC530',name:'Tengah — Kecamatan yang sama',from:3,to:7,fee:10000,time:'25–40 menit'},
+ {color:'#D7261E',name:'Jauh — Lintas kecamatan',from:7,to:15,fee:18000,time:'40–60 menit'}
+];
+function rp(n){return 'Rp'+Math.round(n).toLocaleString('id-ID')}
+function num(id){var v=parseFloat($(id).value);return isNaN(v)?0:v}
+function roundFee(n,to){if(!to)return n;return Math.round(n/to)*to}
+function setDist(v){v=Math.max(0,Math.min(30,Math.round(v*2)/2));$('distanceNum').value=v;document.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('active',parseFloat(c.dataset.km)===v)});calc()}
+function calc(){
+  var base=num('baseFee'),perKm=num('perKm'),minF=num('minFee'),roundTo=num('roundTo')||500;
+  var freeTh=num('freeThreshold'),maxKm=num('maxKm'),dist=num('distanceNum'),total=num('orderTotal');
+  var subsidy=num('subsidy'),count=Math.max(1,num('ordersCount'));
+  var raw,fee,notes=[];
+  if(state.method==='ambil'){raw=0;fee=0;notes.push(['Cara antar','Pembeli ambil sendiri'])}
+  else{raw=base+perKm*dist;fee=roundFee(Math.max(minF,raw),roundTo);notes.push(['Harga mulai antar',rp(base)]);notes.push(['Tambahan jarak '+dist.toLocaleString('id-ID')+' km',rp(perKm*dist)]);notes.push(['Ongkir awal',rp(fee)])}
+  var isFree=freeTh>0&&total>=freeTh&&state.method!=='ambil';
+  var sellerPays=0,buyerPays=fee;
+  if(isFree){sellerPays=fee;buyerPays=0}else if(subsidy>0){sellerPays=roundFee(fee*subsidy/100,100);buyerPays=fee-sellerPays}
+  var perAddr=count>1?Math.ceil(buyerPays/count/100)*100:buyerPays;
+  $('finalFee').textContent=buyerPays===0?'GRATIS':rp(buyerPays);
+  $('stickyFee').textContent=buyerPays===0?'GRATIS':rp(buyerPays);
+  $('grandTotal').textContent=rp(total+buyerPays);
+  $('perAddress').textContent=count>1?rp(perAddr)+' per alamat':'sama seperti di atas (hanya 1 alamat)';
+  $('freeBadge').innerHTML=isFree?'<span class="badge badge-free">🎉 GRATIS ONGKIR — belanjanya sudah mencapai '+rp(freeTh)+'</span>':(state.method==='ambil'?'<span class="badge badge-free">Ambil sendiri — tidak ada ongkir</span>':(freeTh>total?'<span class="badge badge-pay">Belanja '+rp(freeTh-total)+' lagi supaya gratis ongkir</span>':''));
+  var html='';notes.forEach(function(n){html+='<div><span>'+n[0]+'</span><b>'+n[1]+'</b></div>'});
+  if(sellerPays>0)html+='<div><span>Yang kamu bayar (bantuan dari kamu)</span><b>− '+rp(sellerPays)+'</b></div>';
+  if(count>1)html+='<div><span>Dibagi ke '+count+' alamat</span><b>'+rp(perAddr)+' / alamat</b></div>';
+  html+='<div><span>Total belanja pembeli</span><b>'+rp(total)+'</b></div>';
+  $('breakdown').innerHTML=html;
+  $('overLimit').style.display=(dist>maxKm&&state.method!=='ambil')?'block':'none';
+  if($('heroBase'))$('heroBase').textContent=rp(base);if($('heroPerKm'))$('heroPerKm').textContent=rp(perKm)+' / km';if($('heroFree'))$('heroFree').textContent=rp(freeTh);
+  $('subsidyBadge').textContent=subsidy+'%';
+  document.querySelectorAll('.sub-btn').forEach(function(b){b.classList.toggle('active',parseFloat(b.dataset.sub)===subsidy)});
+  $('distBadge').textContent='Jarak: '+dist.toLocaleString('id-ID',{minimumFractionDigits:1})+' km';
+  $('totalEcho').textContent=total>0?'= '+rp(total):'';
+  $('plainSummary').textContent=state.method==='ambil'?'Pembeli mengambil sendiri ke dapur, jadi tidak ada ongkir. Pembeli cukup membayar belanja saja: '+rp(total)+'.':(buyerPays===0?'Kabar baik: ongkirnya GRATIS. Pembeli cukup membayar belanja saja: '+rp(total)+'.':'Jadi, pembeli membayar '+rp(total+buyerPays)+' — belanja '+rp(total)+' ditambah ongkir '+rp(buyerPays)+'.');
+  var scenarios=[
+    {t:'Pembeli bayar semua',buyer:fee,seller:0,desc:'Paling aman untuk kamu. Cocok untuk jarak jauh.'},
+    {t:'Kamu bantu setengah',buyer:Math.ceil(fee/2/100)*100,seller:fee-Math.ceil(fee/2/100)*100,desc:'Pembeli bayar lebih ringan, kamu tetap dapat sebagian.'},
+    {t:'Kamu bayar semua (gratis untuk pembeli)',buyer:0,seller:fee,desc:'Pembeli paling senang. Pakai untuk promo saja.'}
+  ];
+  $('compareBox').innerHTML=scenarios.map(function(s,i){return '<div class="comp'+(i===0?' active':'')+'"><div class="amt">'+(s.buyer===0?'GRATIS':rp(s.buyer))+'</div><div><b>'+s.t+'</b><p>Pembeli bayar: <b style="color:var(--ink)">'+rp(s.buyer)+'</b> · Kamu bayar: <b style="color:var(--ink)">'+rp(s.seller)+'</b><br>'+s.desc+'</p></div></div>'}).join('');
+  var fuelPrice=num('fuelPrice'),eff=num('fuelEff')||45,timeVal=num('timeValue');
+  var roundTrip=dist*2,liters=eff>0?roundTrip/eff:0,fuelCost=liters*fuelPrice;
+  var hours=dist>0?(roundTrip/25):0,timeCost=hours*timeVal,totalCost=fuelCost+timeCost;
+  var verdict=fee>=totalCost?'✅ <b>Aman.</b> Ongkir kamu '+rp(fee)+' cukup untuk menutup biaya antar sekitar '+rp(totalCost)+'.':'⚠️ <b>Hati-hati, bisa rugi.</b> Ongkir kamu '+rp(fee)+', tapi biaya antar sekitar '+rp(totalCost)+'. Coba naikkan harga per km atau antar banyak alamat sekalian.';
+  $('costCheck').innerHTML='<div class="r"><span>Jarak pergi–pulang</span><b>'+roundTrip.toLocaleString('id-ID')+' km</b></div><div class="r"><span>Biaya bensin</span><b>'+rp(fuelCost)+'</b></div><div class="r"><span>Biaya waktu ('+Math.round(hours*60)+' menit)</span><b>'+rp(timeCost)+'</b></div><div style="border-top:1px dashed var(--line);padding-top:10px">'+verdict+'</div>';
+  var addr=$('address').value.trim();
+  var quote='Halo Kak, ini rincian ordernya ya 🙏\n\n• Total belanja: '+rp(total)+'\n• Jarak antar: '+dist.toLocaleString('id-ID')+' km'+(addr?' ('+addr+')':'')+'\n• Ongkir: '+(buyerPays===0?'GRATIS 🎉':rp(buyerPays))+(sellerPays>0&&!isFree?'\n• Bantuan ongkir dari kami: −'+rp(sellerPays):'')+'\n• *Total dibayar: '+rp(total+buyerPays)+'*\n\nTerima kasih sudah order di Lapak Dapur! 🍽️';
+  var waUrl='https://wa.me/?text='+encodeURIComponent(quote);
+  $('waBtn').href=waUrl;$('stickyWa').href=waUrl;$('waBtn').dataset.quote=quote;
+  buildRules();
+}
+function renderZones(){
+  $('zoneBody').innerHTML=zones.map(function(z,i){
+    return '<div class="zone-card"><div class="zone-head"><span class="zone-dot" style="background:'+z.color+'"></span><b style="font-size:18px">Zona '+(i+1)+'</b></div>'+
+    '<div class="field"><label>Nama daerahnya</label><input data-z="'+i+'" data-k="name" value="'+z.name.replace(/"/g,'&quot;')+'"></div>'+
+    '<div class="zone-grid"><div class="field"><label>Dari jarak (km)</label><input type="number" data-z="'+i+'" data-k="from" value="'+z.from+'"></div><div class="field"><label>Sampai jarak (km)</label><input type="number" data-z="'+i+'" data-k="to" value="'+z.to+'"></div>'+
+    '<div class="field"><label>Harga ongkir zona ini (Rp)</label><input type="number" data-z="'+i+'" data-k="fee" value="'+z.fee+'"></div><div class="field"><label>Lama perjalanan</label><input data-z="'+i+'" data-k="time" value="'+z.time+'"></div></div></div>'
+  }).join('');
+  document.querySelectorAll('#zoneBody input').forEach(function(inp){inp.addEventListener('input',function(){var i=+inp.dataset.z,k=inp.dataset.k;zones[i][k]=(k==='name'||k==='time')?inp.value:(parseFloat(inp.value)||0);buildRules()})});
+}
+function buildRules(){
+  var freeTh=num('freeThreshold'),maxKm=num('maxKm');
+  var lines=['🚚 *ONGKIR & PENGANTARAN — LAPAK DAPUR*',''];
+  zones.forEach(function(z,i){lines.push('• Zona '+(i+1)+' ('+z.from+'–'+z.to+' km) — '+z.name+': *'+rp(z.fee)+'* • sekitar '+z.time)});
+  lines.push('');if(freeTh>0)lines.push('🎉 *GRATIS ONGKIR* untuk belanja minimal '+rp(freeTh)+'.');
+  lines.push('📍 Kami antar paling jauh '+maxKm+' km. Lebih jauh dari itu, silakan ambil sendiri atau pakai ojol.');
+  lines.push('🕐 Jam antar: 11.00 & 16.00 (pesan sebelum jam 10.00 ikut antar siang).');
+  lines.push('🏠 Ambil sendiri di dapur: gratis. Kabari 15 menit sebelumnya ya.');
+  lines.push('','Ongkir dihitung dari dapur kami. Terima kasih! 🍽️');
+  var txt=lines.join('\n');$('rulesText').value=txt;$('waRulesBtn').href='https://wa.me/?text='+encodeURIComponent(txt);
+}
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2600)}
+function copyText(txt,msg){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast(msg)},function(){fallbackCopy(txt,msg)})}else fallbackCopy(txt,msg)}
+function fallbackCopy(txt,msg){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Gagal menyalin — tekan lama teksnya lalu salin manual ya')}document.body.removeChild(ta)}
+['baseFee','perKm','minFee','roundTo','freeThreshold','maxKm','orderTotal','ordersCount','fuelPrice','fuelEff','timeValue','address'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+$('subsidy').addEventListener('input',calc);
+$('distanceNum').addEventListener('input',function(){calc()});
+$('distanceNum').addEventListener('change',function(){setDist(parseFloat($('distanceNum').value)||0)});
+$('distMinus').addEventListener('click',function(){setDist(num('distanceNum')-0.5)});
+$('distPlus').addEventListener('click',function(){setDist(num('distanceNum')+0.5)});
+document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){setDist(parseFloat(c.dataset.km))})});
+document.querySelectorAll('.sub-btn').forEach(function(b){b.addEventListener('click',function(){$('subsidy').value=b.dataset.sub;calc();toast(b.dataset.sub==='0'?'Pembeli bayar ongkir penuh':b.dataset.sub==='50'?'Kamu bantu setengah ongkir':'Ongkir gratis untuk pembeli')})});
+document.querySelectorAll('.method-btn').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.method-btn').forEach(function(x){x.classList.remove('active')});b.classList.add('active');state.method=b.dataset.method;$('methodHint').textContent=state.method==='sendiri'?'Kamu antar sendiri pakai tarif yang sudah diatur di bawah.':state.method==='ojol'?'Pakai ojol: harga asli mengikuti aplikasi ojol (Gojek/Grab). Angka ongkir di sini hanya perkiraan — sepakati dulu harganya dengan pembeli.':'Pembeli ambil sendiri: ongkir Rp0. Sepakati jam ambilnya ya.';calc()})});
+$('copyQuoteBtn').addEventListener('click',function(){copyText($('waBtn').dataset.quote||'','✅ Berhasil disalin! Sekarang tempel di chat pembeli.')});
+$('copyRulesBtn').addEventListener('click',function(){copyText($('rulesText').value,'✅ Aturan ongkir berhasil disalin!')});
+$('addZoneBtn').addEventListener('click',function(){var last=zones[zones.length-1]||{to:0,fee:10000};zones.push({color:'#9E1410',name:'Zona baru — tulis nama daerahnya di sini',from:last.to,to:last.to+5,fee:last.fee+5000,time:'60 menit lebih'});renderZones();buildRules();toast('Zona baru ditambah — isi nama daerah & harganya ya')});
+renderZones();calc();
+</script>
+</body>
+</html>
